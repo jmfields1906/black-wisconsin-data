@@ -28,8 +28,8 @@ def span(a, b, s=1):
 # measure: table, lines added together, lines they are a share of, then the same for everyone
 MEASURES = {
     "uninsured": ("C27001", [4, 7, 10], [1], "B27001", span(5, 29, 3) + span(33, 57, 3), [1]),
-    "bachelors": ("C15002", [6, 11], [1], "B15003", span(22, 25), [1]),
-    "nodiploma": ("C15002", [3, 8], [1], "B15003", span(2, 16), [1]),
+    "bachelors": ("C15002", [6, 11], [1], "B15003", "degree", [1]),
+    "nodiploma": ("C15002", [3, 8], [1], "B15003", "no diploma", [1]),
     "unemployed": ("C23002", [8, 13, 21, 26], [7, 8, 12, 13, 20, 21, 25, 26], "B23025", [5], [3]),
     "income": ("B19013", [1], None, "B19013", [1], None),
     "poverty": ("B17001", [2], [1], "B17001", [2], [1]),
@@ -41,7 +41,6 @@ MEASURES = {
 KIDS = {3: "under 6", 4: "6 to 11", 5: "12 to 17", 11: "under 6", 12: "6 to 11", 13: "12 to 17"}
 LABELS = {"C27001": {i: "no health insurance" for i in (4, 7, 10)}, "B27001": {i: "no health insurance" for i in span(5, 29, 3) + span(33, 57, 3)},
           "C15002": {3: "less than high school", 6: "bachelor", 8: "less than high school", 11: "bachelor"},
-          "B15003": {2: "no schooling", 16: "12th grade, no diploma", 22: "bachelor", 25: "doctorate"},
           "C23002": {7: "employed", 8: "unemployed", 12: "employed", 13: "unemployed", 20: "employed", 21: "unemployed", 25: "employed", 26: "unemployed"},
           "B23025": {3: "civilian labor force", 5: "unemployed"}, "B19013": {1: "median household income"},
           "B17001": {2: "income in the past 12 months below"}, "B17020": KIDS, "B25003": {2: "owner"},
@@ -102,6 +101,23 @@ def check(labels, name):
         raise Stop(f"the layout of Census table {name} changed")
 
 
+GRADES = ["1st grade", "2nd grade", "3rd grade"] + [f"{n}th grade" for n in range(4, 12)] + ["12th grade, no diploma"]
+BELOW_DIPLOMA = (["no schooling completed", "nursery school", "kindergarten"] + GRADES, ["less than grade 1"] + GRADES)  # up to 2024, and from 2025
+
+
+def schooling(labels):
+    """Lines of table B15003, found by label. The Census Bureau dropped two of them in 2025, so the numbers moved.
+    Every category has to be there, in order. One missing from the middle would make the count too low without any other sign."""
+    x = labels.get("B15003", {})
+    t = [x.get(i, "").lower() for i in range(1, max(x, default=0) + 1)]
+    at = lambda w: [i for i, y in enumerate(t, 1) if y.startswith(w)]
+    diploma, bachelor = at("regular high school diploma"), at("bachelor")
+    if (len(diploma) != 1 or len(bachelor) != 1 or t[0] != "total" or t[1:diploma[0] - 1] not in BELOW_DIPLOMA
+            or [y.split()[:1] for y in t[bachelor[0] - 1:]] != [["bachelor's"], ["master's"], ["professional"], ["doctorate"]]):
+        raise Stop("the layout of Census table B15003 changed")
+    return {"no diploma": span(2, diploma[0] - 1), "degree": span(bachelor[0], len(t))}
+
+
 def total(row, lines):
     e = m = 0
     for i in lines:
@@ -146,6 +162,7 @@ def newest():
 def census():
     year, pop = newest()
     labels = shells(year)
+    school = schooling(labels)
     names = {g["id"]: g["name"] for g in build.census()["places"]}
     got = {}
     for t, _, _, e, _, _ in MEASURES.values():
@@ -164,7 +181,7 @@ def census():
         for mid, (t, part, whole, e, ep, ew) in MEASURES.items():
             f = {x: keep(figure(got[t + r].get(k), part, whole)) for x, r in RACES.items()}
             f["b"] = f["b"] or dict(LOW)
-            f["all"] = keep(figure(got[e].get(k), ep, ew))
+            f["all"] = keep(figure(got[e].get(k), school[ep] if isinstance(ep, str) else ep, ew))
             f["pb"] = None if mid == "income" else keep(figure(old[t].get(k), part, whole))
             out[mid] = f
         return out
