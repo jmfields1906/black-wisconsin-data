@@ -1,13 +1,14 @@
 """Refresh the numbers from their official sources. No key or password is needed.
 
 Run:  python update.py            (everything)
-      python update.py census     (one part: census, diaspora, business, jobs, loans, schools, survey, people, sales, lending, health, reading, families, professions, trials, or a part listed under KIT below)
+      python update.py census     (one part: census, diaspora, business, jobs, loans, schools, survey, people, sales, lending, health, reading, families, professions, trials, oneyear, estimates, or a part listed under KIT below)
 Each part is saved only if it downloads and passes its checks. A part that fails is left as it was.
 """
 import csv, datetime, gzip, io, json, math, os, re, sys, urllib.error, urllib.parse, urllib.request, zipfile
 import subprocess
 import build
 import kit_merge
+import update_newest
 import update_people
 import update_schools
 import update_trials
@@ -410,7 +411,8 @@ KIT = {"survey": "acs", "people": "people", "sales": "business", "lending": "hmd
        "parents": "families", "childcare": "childcare", "supply": "supply", "births": "births", "cancer": "cancer", "deaths": "deaths", "tracking": "tracking", "trialrace": "trials",
        "homeless": "homeless", "nationality": "nationality", "orientation": "orientation"}
 PARTS = {"census": census, "loans": loans, "diaspora": diaspora, "business": business, "jobs": jobs, "schools": schools, **{k: kit(k, v) for k, v in KIT.items()},
-         "families": update_people.families, "professions": update_people.professions, "trials": update_trials.update}
+         "families": update_people.families, "professions": update_people.professions, "trials": update_trials.update,
+         "oneyear": update_newest.one_year, "estimates": update_newest.estimates}
 
 
 def no_older(part, year):
@@ -439,7 +441,7 @@ def stamp(part, year):
 
 def snapshot():
     """Every data file as it is now, so a source that fails halfway cannot leave some of its numbers behind."""
-    data = ["census.json", "figures.csv", "diaspora.csv", "sources.csv", "more.json", "people.json", "trials.json", "lists.json"]
+    data = ["census.json", "figures.csv", "diaspora.csv", "sources.csv", "more.json", "people.json", "trials.json", "lists.json", "newest.json"]
     paths = [os.path.join(HERE, n) for n in data] + [e.path for e in os.scandir(os.path.join(HERE, "kit", "data")) if e.is_file()]
     out = {}
     for p in paths:

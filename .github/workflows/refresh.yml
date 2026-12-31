@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add census.json figures.csv diaspora.csv sources.csv more.json people.json trials.json lists.json kit/data
+          git add census.json figures.csv diaspora.csv sources.csv more.json people.json trials.json lists.json newest.json kit/data
           title="Review new numbers, $(date +'%B %Y')"
           if git diff --cached --quiet; then
             grep -q "Not updated" "$RUNNER_TEMP/log.txt" && gh issue create --title "Some sources did not update, $(date +'%B %Y')" --body-file "$RUNNER_TEMP/body.md"
