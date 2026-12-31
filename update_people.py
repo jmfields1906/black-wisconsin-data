@@ -54,8 +54,8 @@ def families():
     rows = {}
     for title, (_, t, part, whole, _) in FAMILY.items():
         def one(row):
-            f = u.figure(row, part, whole)
-            return [round(100 * f["v"], 1), round(100 * f["m"], 1), round(u.total(row, part)[0]), f["q"]] if f else None
+            f = u.figure(row, part, whole, 9)  # near full precision, so the percent below is the only real rounding
+            return [build.up(100 * f["v"], 1), build.up(100 * f["m"], 1), round(u.total(row, part)[0]), f["q"]] if f else None
         r = {"us": one(now[t]["us"]), "before": one(old[t]["55"]) if old[t] else None}
         for g in build.census()["places"]:
             x = one(now[t].get("55" if g["id"] == "state" else "55" + g["id"]))

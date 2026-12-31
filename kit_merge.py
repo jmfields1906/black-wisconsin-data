@@ -51,7 +51,7 @@ def merge():
         v, lo, hi = (float(r[k]) for k in ("black, not hispanic (%)", "low (95%)", "high (95%)"))
         rse = (hi - lo) / 3.92 / min(v, 100 - v)
         if rse <= .30:
-            fig.append({"area": "health" if title.startswith(("Adults who smoke", "Adults who skipped", "Adults who had")) else "diseases", "measure": title, "place": "Wisconsin", "year": r["year"], "black": round(v, 1), "better": better, "unit": "%", "caution": "yes" if rse > .15 else "",
+            fig.append({"area": "health" if title.startswith(("Adults who smoke", "Adults who skipped", "Adults who had")) else "diseases", "measure": title, "place": "Wisconsin", "year": r["year"], "black": build.up(v, 1), "better": better, "unit": "%", "caution": "yes" if rse > .15 else "",
                         "note": f"Statewide phone survey of Black adults who are not Hispanic. Likely range: {lo:.0f}% to {hi:.0f}%.", "source": "CDC, Behavioral Risk Factor Surveillance System", "link": r["link"]})
     tests = {(r["subject"], r["grade"], r["year"], r["place"], r["group"]): r for r in read("school_reading_math.csv")}
     for s, name in (("reading", "reading"), ("mathematics", "math")):

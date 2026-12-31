@@ -28,7 +28,6 @@ Parts: acs        Census survey: measures, African and Caribbean groups, birthpl
        families   single mothers, single fathers, couples
        homeless   yearly homeless count by race
        orientation adult sexual orientation, four survey years together (large downloads)
-       churches   historically Black churches by county (changes once a decade)
        links      link and API check
 No keys are needed. Files go in data/. A failed part is reported and its old file is kept.
 Python 3.8 or newer; nothing to install.
@@ -173,8 +172,6 @@ def about(name, r):
         return 147, "sexual orientation", f"Wisconsin adults 18 and older, {r['group']}, who answered the question", "Bulk download"
     if name == "homelessness.csv":
         return 261, "condition", "People homeless on one night in January. " + ("Black, including people who are also Hispanic; people of two or more races are counted separately" if int(r["january of"]) >= 2024 else "Black alone, any ethnicity"), "Bulk download"
-    if name == "churches_and_faiths.csv":
-        return 262, "religion", "Members, children and regular attenders reported by congregations, where they worship; race of members not stated", "Bulk download"
     if name == "child_care_supply.csv":
         return 244, "service supply", "Licensed child care programs and the children they are licensed to hold; not a count of children served, race not stated", "Bulk download"
     if name == "child_care_subsidy.csv":
@@ -1026,7 +1023,7 @@ def supply():
     save("child_care_subsidy.csv", ["place", "month", "families served", "children served", "subsidy issued ($)", "source", "link"], rows)
 
 
-# ---- Citizenship, work, families, homelessness, churches ------------------
+# ---- Citizenship, work, families, homelessness --------------------------
 def census_people():
     """Newest Census person file: year, column positions, row reader, code labels, address."""
     u = lambda y: f"{W2}/acs/data/pums/{y}/5-Year/csv_pwi.zip"
@@ -1458,28 +1455,6 @@ def homeless():
     save("homelessness.csv", ["place", "place type", "january of", "where", "black people counted", "white people counted", "everyone counted", "black share (%)", "also hispanic", "black and not hispanic", "note", "source", "link", "data file"], rows)
 
 
-BLACK_CHURCH = r"African Methodist Episcopal|Christian Methodist Episcopal|Church of God in Christ|National Baptist Convention|National Missionary Baptist|Progressive National Baptist|Full Gospel Baptist|Pentecostal Assemblies of the World|Church of our Lord Jesus Christ|Bible Way|United Holy Church|Union American Methodist|African Orthodox|African Union|Apostolic Overcoming|Mount Sinai Holy|United American Free Will|National Association of Free Will.*Black"
-AFRICAN_CHURCH = r"Ethiopian|Eritrean|Coptic|Nigeria|Redeemed Christian Church of God|Celestial Church|Muslim"
-
-
-def churches():
-    page = "https://www.usreligioncensus.org/node/1639"
-    u = next(m for m in re.findall(r'href="([^"]*Group_Detail\.xlsx)"', get("https://www.usreligioncensus.org/index.php/node/1639").decode("utf-8", "replace")))
-    y = int(re.search(r"/(20\d\d)_USRC", u).group(1))
-    rows = []
-    for sheet, k in ((1, "State"), (2, "County")):
-        for r in bigsheet(u, sheet):
-            if "Wisconsin" not in r[:3]:
-                continue
-            r = r + [""] * 9
-            place, g, c, a = ("Wisconsin", r[3], r[4], r[5]) if k == "State" else (r[2], r[4], r[5], r[6])
-            fam = "Historically Black Protestant church" if re.search(BLACK_CHURCH, g) and not re.search("International Pentecostal Holiness", g) else "Other faith followed by some African and Caribbean residents; members' race not stated" if re.search(AFRICAN_CHURCH, g) else ""
-            if fam:
-                rows.append([fam, g, place, k, y, int(float(c or 0)), int(float(a)) if a not in ("", "None") else "NOT AVAILABLE", "U.S. Religion Census", page, u])
-    rows.sort(key=lambda r: (r[3] != "State", r[0][0] != "H", r[2], -r[5]))
-    save("churches_and_faiths.csv", ["kind", "faith group", "place", "place type", "year", "congregations", "members and regular attenders", "source", "link", "data file"], rows)
-
-
 # ---- Adult sexual orientation, from CDC survey records --------------------
 def xport(f, want, keep):
     """Read chosen numeric columns from a SAS transport file, keeping rows where keep(column) is true."""
@@ -1593,7 +1568,7 @@ def links():
     save("link_check.csv", ["source_id", "name", "which link", "address", "code", "result", "note", "checked"], rows)
 
 
-PARTS = {"acs": acs, "people": people, "census2020": census2020, "business": business, "hmda": hmda, "brfss": brfss, "naep": naep, "bls": bls, "births": births, "deaths": deaths, "disease": disease, "cancer": cancer, "tracking": tracking, "vaccines": vaccines, "trials": trials, "childcare": childcare, "supply": supply, "nationality": nationality, "work": work, "joblevels": joblevels, "families": families, "homeless": homeless, "churches": churches, "orientation": orientation, "links": links}
+PARTS = {"acs": acs, "people": people, "census2020": census2020, "business": business, "hmda": hmda, "brfss": brfss, "naep": naep, "bls": bls, "births": births, "deaths": deaths, "disease": disease, "cancer": cancer, "tracking": tracking, "vaccines": vaccines, "trials": trials, "childcare": childcare, "supply": supply, "nationality": nationality, "work": work, "joblevels": joblevels, "families": families, "homeless": homeless, "orientation": orientation, "links": links}
 if __name__ == "__main__":
     pick = sys.argv[1:] or list(PARTS)
     bad = [p for p in pick if p not in PARTS]
