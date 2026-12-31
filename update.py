@@ -54,7 +54,7 @@ def get(url, tries=2):
         try:
             return urllib.request.urlopen(req, timeout=120)
         except urllib.error.HTTPError as e:
-            if e.code in (400, 403, 404):
+            if e.code in (400, 401, 403, 404):  # the Census site answers 401 for a file that is not there yet
                 return None
             err = e
         except (urllib.error.URLError, OSError) as e:
