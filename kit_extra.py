@@ -1,7 +1,7 @@
 """More figures and tables from Pep's kit: family, work, health, childcare, trials. Run by kit_merge.py.
 
 figures.csv gets the main figures. lists.json gets the longer tables, by page section."""
-import collections, json, os
+import collections, datetime, json, os
 import build
 from kit_merge import read, swap
 
@@ -20,6 +20,16 @@ def star(text, r):
 
 def count(x):
     return f"{round(num(x)):,}"
+
+
+def month(day):
+    """12/31/26 becomes December 2026. Anything that is not a date like that is left alone."""
+    for form in ("%m/%d/%y", "%m/%d/%Y"):
+        try:
+            return datetime.datetime.strptime(day.strip(), form).strftime("%B %Y")
+        except ValueError:
+            pass
+    return day
 
 
 def run():
@@ -88,7 +98,7 @@ def run():
     P = {(r["place"], r["type of care"][:5]): r for r in read("child_care_prices.csv") if r["age of child"] == "Under 2"}
     cost = lambda c, k: "$" + count(P[c, k]["middle price, weekly ($)"]) if (c, k) in P and P[c, k]["middle price, weekly ($)"].replace(".", "").isdigit() else "-"
     day = S[W]["directory date"]
-    years["supply"] = "December 2026" if day == "12/30/26" else day
+    years["supply"] = month(day)
     rows = [[W, count(S[W]["programs"]), count(S[W]["licensed capacity"]), "-", "-"]] + [[c, count(S[k]["programs"]), count(S[k]["licensed capacity"]), cost(k, "Group"), cost(k, "Famil")] for c in top for k in [c.replace(" County", "")] if k in S]
     table("childcare", "Licensed childcare by county", ["All families", "Programs", "Spaces for children", "Weekly price, center", "Weekly price, family home"], rows,
           "The 15 counties with the most Black residents. Prices are the middle price for a child under 2 in December 2025. A dash means no price is listed.",
