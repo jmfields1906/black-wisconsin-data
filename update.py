@@ -391,7 +391,7 @@ def kit(name, part):
 
 KIT = {"survey": "acs", "people": "people", "sales": "business", "lending": "hmda", "health": "brfss", "reading": "naep", "joblevels": "joblevels", "work": "work",
        "parents": "families", "childcare": "childcare", "supply": "supply", "births": "births", "cancer": "cancer", "deaths": "deaths", "tracking": "tracking", "trialrace": "trials",
-       "homeless": "homeless", "nationality": "nationality", "churches": "churches", "orientation": "orientation"}
+       "homeless": "homeless", "nationality": "nationality", "orientation": "orientation"}
 PARTS = {"census": census, "loans": loans, "diaspora": diaspora, "business": business, "jobs": jobs, "schools": schools, **{k: kit(k, v) for k, v in KIT.items()},
          "families": update_people.families, "professions": update_people.professions, "trials": update_trials.update}
 
@@ -413,7 +413,7 @@ def stamp(part, year):
 
 
 def main():
-    want = [a for a in sys.argv[1:] if a in PARTS] or [p for p in PARTS if p not in ("churches", "orientation")]
+    want = [a for a in sys.argv[1:] if a in PARTS] or [p for p in PARTS if p != "orientation"]
     failed = 0
     for part in want:
         print(f"Updating {part}...")

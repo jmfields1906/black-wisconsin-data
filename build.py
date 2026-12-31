@@ -34,7 +34,7 @@ TOPICS = [
     {"id": "money", "t": "Income and Lending", "blurb": "Household income and home loans", "lead": "income"},
     {"id": "business", "t": "Business", "blurb": "Black-owned businesses", "lead": "Black-owned businesses with employees"},
     {"id": "diaspora", "t": "Black Diaspora", "blurb": "African, Caribbean and Afro-Latino communities"},
-    {"id": "faith", "t": "Faith", "blurb": "Religion among Black adults", "note": "No survey we found reports the religion of Black Wisconsin residents. Here are churches in historically Black denominations, and national figures on Black adults."},
+    {"id": "faith", "t": "Faith", "blurb": "Religion among Black adults", "note": "No survey we found reports the religion of Black Wisconsin residents. Here are national figures on Black adults."},
     {"id": "lgbtq", "t": "LGBTQ+", "blurb": "Sexual orientation and gender identity", "note": "These estimates come from surveys of a small number of people, so use the ranges. The Census surveyed too few Black same-sex couples to give a reliable count."},
     {"id": "incarceration", "t": "Incarceration", "blurb": "State prisons and coming home"},
 ]
@@ -139,6 +139,21 @@ def figures(places):
                     "pb": num("black before"), "pyear": r.get("before year", ""), "all": num("everyone"), "h": num("hispanic"), "a": num("asian"),
                     "w": num("white"), "us": num("black nationwide"), "q": "care" if r.get("caution", "").lower() in ("yes", "y", "x") else "ok",
                     "unit": r.get("unit", ""), "note": r.get("note", ""), "src": r["source"], "u": r["link"]})
+    extra = more_sources({(x["t"], x["place"]) for x in out})
+    for x in out:
+        if (x["t"], x["place"]) in extra:
+            x["also"] = extra[x["t"], x["place"]]
+    return out
+
+
+def more_sources(found):
+    """Second links for figures that take a number from more than one report. Kept apart so the updaters cannot drop them."""
+    out = {}
+    for r in sheet("more_sources.csv"):
+        k = (r["measure"], "state" if r["place"].lower() == "wisconsin" else r["place"])
+        if k not in found:
+            raise Problem(f"more_sources.csv, row {r['row']}: no figure has this measure and place.")
+        out.setdefault(k, []).append({"w": r["what it covers"], "t": r["source"], "u": r["link"]})
     return out
 
 
