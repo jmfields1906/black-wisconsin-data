@@ -35,7 +35,7 @@ Keep identity, birthplace, ancestry and arrival counts separate. They overlap, s
 2. Settings > Pages > Source: GitHub Actions.
 3. Actions > Publish the platform > Run workflow. After that, every merge to `main` publishes.
 
-On the 5th of each month, `refresh.yml` gets the newest numbers and opens a pull request, or an issue with a link to make one, listing old and new figures (`review.py`). **Nothing reaches the live site until a person merges it.** If a source fails, its old numbers are kept and it is listed.
+On the 5th of each month, `refresh.yml` gets the newest numbers and opens a pull request, or an issue with a link to make one, listing old and new figures, including the longer tables (`review.py`). To check the report after changing it, run `python -m unittest discover tests`. **Nothing reaches the live site until a person merges it.** If a source fails, its old numbers are kept and it is listed.
 
 To set up the address:
 4. In Pages settings, set the custom domain to `data.fieldsinstitute.org`. Add the CNAME record GitHub shows wherever the domain's DNS is managed.
