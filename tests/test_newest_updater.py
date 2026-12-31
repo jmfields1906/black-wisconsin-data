@@ -1,0 +1,116 @@
+"""Checks for the updater of the home page figures. Run: python -m unittest discover tests
+
+checked_2025.csv holds the 21 figures that Pep, Alfred and Claude each checked against the Census files."""
+import contextlib, csv, io, os, sys, unittest
+from unittest import mock
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import build, pull_current as pull, review, update, update_newest
+
+FILES = [update_newest.PATH, os.path.join(build.HERE, "sources.csv")]
+
+
+def checked():
+    with open(os.path.join(HERE, "checked_2025.csv"), encoding="utf-8", newline="") as f:
+        return list(csv.reader(f))[1:]
+
+
+def raw():
+    out = []
+    for p in FILES:
+        with open(p, "rb") as f:
+            out.append(f.read())
+    return out
+
+
+class Updater(unittest.TestCase):
+    def setUp(self):
+        self.start = raw()
+        self.addCleanup(self.put_back)
+        d = update_newest.load()  # start from other numbers, so a pass means that the updater wrote them
+        d["year"], d["population"]["count"] = 2024, 1
+        for m in d["measures"]:
+            m["cells"] = [{"value": [1, 1]} for _ in d["places"]]
+        update_newest.save(d)
+
+    def put_back(self):
+        for p, b in zip(FILES, self.start):
+            with open(p, "wb") as f:
+                f.write(b)
+
+    def run_with(self, rows, year=2025):
+        with mock.patch.object(pull, "acs", lambda span, today: (year, rows)), mock.patch.object(pull, "pep", lambda today: (year, rows)):
+            return update_newest.one_year(), update_newest.estimates()
+
+    def through_update(self, part, **fakes):
+        """Runs update.py itself for one part, and gives its message."""
+        said = io.StringIO()
+        with mock.patch.multiple(pull, **fakes), mock.patch.object(sys, "argv", ["update.py", part]), mock.patch.object(build, "main", lambda: 0), contextlib.redirect_stdout(said):
+            update.main()
+        return said.getvalue()
+
+    def test_all_21_checked_figures_come_through_with_their_margins(self):
+        self.assertEqual(self.run_with(checked()), ("2025", "July 1, 2025"))
+        page, want = build.newest(), {(r[10], r[2]): (float(r[3]), float(r[4])) for r in checked() if r[0].startswith("acs1")}
+        got = {(r["table"], update_newest.PLACES[p[0]]): (c["v"], c["m"]) for r in page["rows"] for p, c in zip(page["places"], r["c"])}
+        self.assertEqual(len(want), 20)
+        self.assertEqual(got, want)
+        self.assertEqual(page["pop"]["count"], 493180)
+        self.assertEqual(page["pop"]["label"], "Black alone or in combination, July 1, 2025 Census Population Estimates")
+
+    def test_any_missing_value_or_margin_keeps_every_old_number(self):
+        before = raw()
+        for i, r in enumerate(checked()):
+            for col in (3, 4) if r[0].startswith("acs1") else (3,):
+                rows = checked()
+                rows[i][col] = "NOT AVAILABLE"
+                fake = lambda *a: (2025, rows)
+                said = self.through_update("oneyear" if col == 4 or r[0].startswith("acs1") else "estimates", acs=fake, pep=fake)
+                self.assertIn("the old numbers were kept", said)
+                self.assertEqual(raw(), before, r[0])
+            rows = checked()
+            del rows[i]
+            fake = lambda *a: (2025, rows)
+            self.assertIn("the old numbers were kept", self.through_update("oneyear" if r[0].startswith("acs1") else "estimates", acs=fake, pep=fake))
+            self.assertEqual(raw(), before, r[0])
+
+    def test_a_source_that_fails_keeps_the_old_numbers(self):
+        before = raw()
+        for error in (pull.Stop("could not read the file"), OSError("timed out"), KeyError("B19013B_E001")):
+            def down(*a):
+                raise error
+            for part in ("oneyear", "estimates"):
+                self.assertIn("the old numbers were kept", self.through_update(part, acs=down, pep=down))
+        self.assertEqual(raw(), before)
+
+    def test_an_older_release_is_refused(self):
+        self.put_back()
+        rows = [[c.replace("2025", "2024") for c in r] for r in checked()]
+        fake = lambda *a: (2024, rows)
+        for part in ("oneyear", "estimates"):
+            self.assertIn("only older data was found", self.through_update(part, acs=fake, pep=fake))
+        self.assertEqual(raw(), self.start)
+
+    def test_unchecked_figures_never_reach_the_page_data(self):
+        extra = checked() + [["acs1.home_work_black.wisconsin", "Workers who worked from home", "Wisconsin", "98765.4", "2.2", *checked()[1][5:]],
+                             ["pep.voting_age.wisconsin", "Black population age 18 and over", "Wisconsin", "98765", *checked()[0][4:]]]
+        self.run_with(extra)
+        self.assertNotIn(b"98765", b"".join(raw()))
+
+    def test_a_changed_number_is_listed_for_review_and_saved_by_the_monthly_job(self):
+        self.run_with(checked())
+        with open(FILES[0], encoding="utf-8") as f:
+            old = f.read()
+        rows = checked()
+        next(r for r in rows if r[0] == "acs1.own_black.milwaukee_city")[3] = "31.9"
+        self.run_with(rows)
+        text = review.report(lambda n: old if n == "newest.json" else review.now(n), review.now, ["newest.json"])
+        self.assertIn("Households that own their home, City of Milwaukee | value | 31.1, 2.9 | 31.9, 2.9 |", text)
+        with open(os.path.join(build.HERE, ".github", "workflows", "refresh.yml"), encoding="utf-8") as f:
+            self.assertIn(" newest.json ", next(l for l in f if "git add census.json" in l))
+        self.assertIn(FILES[0], update.snapshot())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -3,5 +3,8 @@ index.html
 private/
 census_key.txt
 
+# Made by pull_current.py. Most of it has not had a second check, and this repository is public.
+current_figures.csv
+
 # U.S. Religion Census: do not repost without permission from ASARB
 kit/data/churches_and_faiths.csv
