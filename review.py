@@ -29,6 +29,8 @@ def rows(text, name):
 def census(text):
     d = json.loads(text)
     out = {("Years covered", "all"): {"period": d["period"], "loans": str(d["loans"])}}
+    for m, x in d["nation"].items():
+        out[m, "Nation"] = {k: str(v) for k, v in x.items()} if isinstance(x, dict) else {"Black nationwide": str(x)}
     for g in d["places"]:
         out["Population", g["name"]] = {"everyone": str(g["pop"]), "Black": str(g["black"])}
         for m, x in g["m"].items():
@@ -46,9 +48,16 @@ def main():
         gone += [", ".join(k) for k in a if k not in b]
         new += [", ".join(k) for k in b if k not in a]
         changed += [f"| {', '.join(k)} | {c} | {a[k][c] or 'blank'} | {b[k].get(c) or '**blank**'} |" for k in a if k in b for c in a[k] if a[k][c] != b[k].get(c, "")]
+    a, b = json.loads(before("more.json", ref)), json.loads(now("more.json"))
+    changed += [f"| Black residents, alone or with another race, Wisconsin | {c} | {a[k]} | {b[k]} |" for k, c in (("any", "count"), ("anyYear", "period")) if a[k] != b[k]]
     names = subprocess.run(["git", "diff", "--name-only", ref], capture_output=True, text=True, check=True, cwd=build.HERE).stdout.split()
     lines = log.splitlines()
-    failed = [f"- {lines[i - 1].removeprefix('Updating ').rstrip('.')}: {l.split('kept: ', 1)[-1].strip()}" for i, l in enumerate(lines) if "Not updated" in l]
+    failed, part = [], ""
+    for l in lines:
+        if l.startswith("Updating "):
+            part = l.removeprefix("Updating ").rstrip(".")
+        elif "Not updated" in l:
+            failed.append(f"- {part}: {l.split('kept: ', 1)[-1].strip()}")
     out = ["Merging this publishes the new numbers to the live site. Check the changes against their sources first.", "",
            f"**{len(changed)} changed, {len(new)} added, {len(gone)} removed** in the main figures. Files changed: {', '.join(names) or 'none'}.", ""]
     out += ["### Sources that did not update (old numbers kept)", *failed, ""] if failed else []
