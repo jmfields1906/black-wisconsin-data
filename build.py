@@ -4,6 +4,7 @@ Run:  python build.py          (add --no-open to skip opening it)
 To refresh the numbers from their sources first, run update.py. Needs only Python 3.8 or newer.
 """
 import csv, datetime, json, os, sys, webbrowser, re
+from decimal import Decimal, ROUND_HALF_UP
 
 # Change the platform name here. It appears everywhere on the page.
 NAME = "Black Wisconsin Data Project"
@@ -18,7 +19,7 @@ TOPICS = [
     {"id": "economy", "t": "Economy", "blurb": "Income, jobs, businesses and lending in one place", "lead": "Black share of all private-sector jobs",
      "parts": ["money", "jobs", "business", "poverty", "housing", "technology", "biohealth"], "skip": ["nobroadband"], "table": ["income", "unemployed", "poverty", "own", "denial"]},
     {"id": "housing", "t": "Housing", "blurb": "Owning a home", "lead": "own"},
-    {"id": "homelessness", "t": "Homelessness", "blurb": "People without a home", "lead": "Black residents counted as homeless on one night"},
+    {"id": "homelessness", "t": "Homelessness", "blurb": "People without a home", "lead": "Black residents, not Hispanic, counted as homeless on one night"},
     {"id": "poverty", "t": "Poverty", "blurb": "Families and children below the poverty line", "lead": "poverty"},
     {"id": "education", "t": "Education", "blurb": "From third-grade reading to college", "lead": "bachelors"},
     {"id": "families", "t": "Families", "blurb": "Parents, couples and children"},
@@ -56,6 +57,11 @@ MEASURES = [
 
 class Problem(Exception):
     pass
+
+
+def up(x, digits):
+    """Round once, with halves going up, the way the publishers do. Pass the full number, never one already rounded."""
+    return float(Decimal(repr(x)).quantize(Decimal(1).scaleb(-digits), ROUND_HALF_UP))
 
 
 def grade(v, moe, floor=None):

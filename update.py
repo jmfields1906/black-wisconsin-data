@@ -112,7 +112,7 @@ def total(row, lines):
     return e, math.sqrt(m)
 
 
-def figure(row, part, whole):
+def figure(row, part, whole, digits=4):
     a = total(row, part) if row else None
     if not a or not a[0]:
         return None
@@ -124,7 +124,7 @@ def figure(row, part, whole):
     p = a[0] / b[0]
     inside = a[1] ** 2 - (p * b[1]) ** 2
     m = math.sqrt(inside if inside >= 0 else a[1] ** 2 + (p * b[1]) ** 2) / b[0]
-    return dict(build.grade(p, m, min(p, 1 - p) if p < 1 else None), v=round(p, 4), m=round(m, 4), n=round(b[0]))
+    return dict(build.grade(p, m, min(p, 1 - p) if p < 1 else None), v=build.up(p, digits), m=build.up(m, digits), n=round(b[0]))
 
 
 def keep(f):
@@ -202,7 +202,7 @@ def loans():
         out = {}
         for k, race in races.items():
             t = sum(n.get((race, a), 0) for a in "123")
-            out[k] = {"v": round(n.get((race, "3"), 0) / t, 4), "m": None, "n": t, "q": "ok" if t >= 100 else "care"} if t >= 50 else None
+            out[k] = {"v": build.up(n.get((race, "3"), 0) / t, 4), "m": None, "n": t, "q": "ok" if t >= 100 else "care"} if t >= 50 else None
         return out
     this = datetime.date.today().year
     year = next((y for y in range(this - 1, this - 4, -1) if ask(y, {"states": "WI"}).get("b")), None)
@@ -314,7 +314,7 @@ def jobs():
         if not y:
             raise Stop("the jobs file has a new layout")
         now, was = ({r: year_of(detail.get((t, r)), codes) for r in ("A0", "A1", "A2", "A4")} for t in (y, y - 5))
-        share = lambda d: round(100 * d["A2"][0] / d["A0"][0], 1)
+        share = lambda d: build.up(100 * d["A2"][0] / d["A0"][0], 1)
         ok, done = bool(was["A0"] and was["A2"]), y
         word = "technology" if area == "technology" else "biohealth"
         a = fig(old, area, f"Black share of {word}-industry jobs", "Wisconsin", y, share(now), unit="%", before=(share(was), y - 5) if ok else ("", ""))
@@ -323,8 +323,8 @@ def jobs():
                        before=(round(was["A2"][1]), y - 5) if ok else ("", ""))]
     tot = lambda y, r: sum(x[2] for x in whole.get((y, r), []))
     title = "Black share of all private-sector jobs"
-    s = round(100 * tot(done, "A2") / tot(done, "A0"), 1)
-    new.append(fig(old, "jobs", title, "Wisconsin", done, s, unit="%", before=(round(100 * tot(done - 5, "A2") / tot(done - 5, "A0"), 1), done - 5)))
+    s = build.up(100 * tot(done, "A2") / tot(done, "A0"), 1)
+    new.append(fig(old, "jobs", title, "Wisconsin", done, s, unit="%", before=(build.up(100 * tot(done - 5, "A2") / tot(done - 5, "A0"), 1), done - 5)))
     for r in new[:-1]:
         r[15] = re.sub(r"hold [\d.]+% of all", f"hold {s}% of all", r[15])
     mine = {r[1] for r in new}

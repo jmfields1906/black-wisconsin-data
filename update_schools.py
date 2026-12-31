@@ -4,6 +4,7 @@ Run it once a year:  python update_schools.py     (or double-click "Update schoo
 The files are large, so it can take a few minutes. It replaces only the four school measures.
 """
 import csv, html, io, os, re, sys, urllib.error, urllib.parse, urllib.request, zipfile
+import build
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = "https://dpi.wi.gov/wisedash/public/download-files/year"
@@ -24,7 +25,7 @@ SKIP = {"Burnett"}
 
 
 def pct(pair):
-    return round(100 * pair[0] / pair[1], 1) if pair and pair[1] >= 50 else ""
+    return build.up(100 * pair[0] / pair[1], 1) if pair and pair[1] >= 50 else ""
 
 
 def row(key, place, year, students, hidden, vals, before="", before_year=""):

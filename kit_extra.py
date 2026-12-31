@@ -138,7 +138,7 @@ def run():
     def trial(title, keep, note):
         v = [x for k, x in area.items() if keep(k)]
         n, bl, al = (sum(x[i] for x in v) for i in range(3))
-        add("trials", title, years["trialrace"], round(100 * bl / al, 1), f"{bl:,} of {al:,} people in {n} finished studies held only in Wisconsin. {note}", ct, api, better="high", unit="%")
+        add("trials", title, years["trialrace"], build.up(100 * bl / al, 1), f"{bl:,} of {al:,} people in {n} finished studies held only in Wisconsin. {note}", ct, api, better="high", unit="%")
     trial("Black share of people in Wisconsin-only studies", lambda k: k != "Substance use", "Leaves out substance use studies, because a few very large ones would drown out the rest. With them, the share is " + f"{100 * sum(x[1] for x in area.values()) / sum(x[2] for x in area.values()):.1f} percent.")
     trial("Black share of people in Wisconsin-only cancer studies", lambda k: "ancer" in k, "One person can be in more than one study.")
     table("trials", "Who joined studies held only in Wisconsin", ["Health area", "Studies", "People", "Black share"], [[k, str(v[0]), f"{v[2]:,}", f"{100 * v[1] / v[2]:.1f}%"] for k, v in sorted(area.items(), key=lambda x: -x[1][2]) if v[2] >= 100],
