@@ -62,7 +62,7 @@ RULES FOR PUBLISHING
 Identity, birthplace, ancestry, arrivals and green cards are separate counts. Do not add them.
 Do not publish rows marked "not reliable." Add a note to rows marked "use with care."
 Refugee and green card tables do not state race.
-Child care supply, prices and subsidy totals do not state race. Church counts do not state members' race.
+Child care supply, prices and subsidy totals do not state race. The state directory also lists programs in other states; they have their own row and are not in the Wisconsin total. Church counts do not state members' race.
 Trial rows are Wisconsin counts only where "all sites in Wisconsin" is Yes.
 
 ADDING TO THE EXISTING PROJECT

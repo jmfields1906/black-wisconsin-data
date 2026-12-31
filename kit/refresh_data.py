@@ -975,6 +975,35 @@ def childcare():
     save("child_care.csv", ["measure", "years", "black", "margin of error (90%)", "unit", "people surveyed", "reliability", "white, not hispanic", "white margin of error (90%)", "everyone", "source", "link", "data file"], rows)
 
 
+ELSEWHERE = "Outside Wisconsin"
+
+
+def tally(h, rows):
+    """{(place, type of care): [programs, capacity, take babies, 4 or 5 stars, rated]} from the state's licensed directory.
+
+    The directory also lists programs in other states. They get a row of their own and stay out of the Wisconsin total."""
+    c = {k: h.index(k) for k in ("County", "Application Type", "Capacity", "From Age", "Star Level", "Facility Number")}
+    seen, t = set(), {}
+    for x in rows:
+        x = x + [""] * (len(h) - len(x))
+        if not x[c["Capacity"]].isdigit() or x[c["Facility Number"]] in seen:
+            continue
+        seen.add(x[c["Facility Number"]])
+        county = re.sub(r"^\d+\.\s*", "", x[c["County"]]).strip().title()
+        kind = x[c["Application Type"]].strip().capitalize()
+        away = kind.startswith("Out of state")
+        baby = x[c["From Age"]].startswith("0 Year")
+        star = x[c["Star Level"]][:1]
+        for key in [(ELSEWHERE, "Out of state program")] if away else [(p, k) for p in (["Wisconsin"] if county in ("", "No County") else ["Wisconsin", county]) for k in ("All licensed care", kind)]:
+            a = t.setdefault(key, [0, 0, 0, 0, 0])
+            a[0] += 1
+            a[1] += int(x[c["Capacity"]])
+            a[2] += baby
+            a[3] += star in ("4", "5")
+            a[4] += star in ("1", "2", "3", "4", "5")
+    return t
+
+
 def supply():
     page = "https://dcf.wisconsin.gov/cclicensing/lcc-directories"
     u = "https://dcf.wisconsin.gov/files/ccdir/lic/excel/LCC%20Directory.xlsx"
@@ -982,27 +1011,10 @@ def supply():
     i = next(i for i, x in enumerate(r) if "Capacity" in x and "County" in x)
     asof = next((re.search(r"\d+/\d+/\d+", c).group() for x in r[:i] for c in x if re.search(r"\d+/\d+/\d+", c)), "NOT AVAILABLE")
     h = r[i]
-    c = {k: h.index(k) for k in ("County", "Application Type", "Capacity", "From Age", "Star Level", "Facility Number")}
-    seen, t = set(), {}
-    for x in r[i + 1:]:
-        x = x + [""] * (len(h) - len(x))
-        if not x[c["Capacity"]].isdigit() or x[c["Facility Number"]] in seen:
-            continue
-        seen.add(x[c["Facility Number"]])
-        county = re.sub(r"^\d+\.\s*", "", x[c["County"]]).title()
-        baby = x[c["From Age"]].startswith("0 Year")
-        star = x[c["Star Level"]][:1]
-        for place in ("Wisconsin", county):
-            for kind in ("All licensed care", x[c["Application Type"]].capitalize()):
-                a = t.setdefault((place, kind), [0, 0, 0, 0, 0])
-                a[0] += 1
-                a[1] += int(x[c["Capacity"]])
-                a[2] += baby
-                a[3] += star in ("4", "5")
-                a[4] += star in ("1", "2", "3", "4", "5")
+    t = tally(h, r[i + 1:])
     if t[("Wisconsin", "All licensed care")][0] < 2000:
         raise RuntimeError("licensed directory looks incomplete")
-    rows = [[p, "State" if p == "Wisconsin" else "County", k, asof] + v + ["Wisconsin DCF, Licensed Child Care Directory", page, u] for (p, k), v in sorted(t.items(), key=lambda z: (z[0][0] != "Wisconsin", z[0]))]
+    rows = [[p, {"Wisconsin": "State", ELSEWHERE: "Other states"}.get(p, "County"), k, asof] + v + ["Wisconsin DCF, Licensed Child Care Directory", page, u] for (p, k), v in sorted(t.items(), key=lambda z: (z[0][0] != "Wisconsin", z[0]))]
     save("child_care_supply.csv", ["place", "place type", "type of care", "directory date", "programs", "licensed capacity", "programs that take babies under 1", "programs rated 4 or 5 stars", "programs with a star rating", "source", "link", "data file"], rows)
     u = "https://dcf.wisconsin.gov/wishares/stats"
     page_text = get(u).decode("utf-8", "replace")
