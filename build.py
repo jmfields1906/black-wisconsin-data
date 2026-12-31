@@ -3,7 +3,7 @@
 Run:  python build.py          (add --no-open to skip opening it)
 To refresh the numbers from their sources first, run update.py. Needs only Python 3.8 or newer.
 """
-import csv, datetime, json, os, sys, webbrowser, re
+import csv, datetime, json, math, os, sys, webbrowser, re
 from decimal import Decimal, ROUND_HALF_UP
 
 # Change the platform name here. It appears everywhere on the page.
@@ -220,6 +220,29 @@ def people():
         return json.load(f)
 
 
+def newest():
+    """The newest one-year Census survey figures, worked out from the counts and margins in newest.json."""
+    with open(os.path.join(HERE, "newest.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    rows = []
+    for m in d["measures"]:
+        if len(m["cells"]) != len(d["places"]):
+            raise Problem(f"newest.json: {m['title']} needs one entry for each place.")
+        cells = []
+        for c in m["cells"]:
+            if "value" in c:
+                cells.append(grade(*c["value"]))
+                continue
+            part, whole = sum(x[0] for x in c["parts"]), c["of"][0]
+            p, sq = part / whole, sum(x[1] ** 2 for x in c["parts"])
+            inside = sq - (p * c["of"][1]) ** 2
+            e = math.sqrt(inside if inside >= 0 else sq + (p * c["of"][1]) ** 2) / whole
+            cells.append(dict(grade(p, e, min(p, 1 - p)), v=up(100 * p, 1), m=up(100 * e, 1)))
+        geo = "_".join(x["g"] for x in d["places"])
+        rows.append({"t": m["title"], "unit": m["unit"], "who": m["who"], "table": m["table"], "u": f"https://data.census.gov/table/ACSDT1Y{d['year']}.{m['table']}?g={geo}", "c": cells})
+    return {"pop": d["population"], "year": d["year"], "places": [[x["name"], x["kind"]] for x in d["places"]], "rows": rows}
+
+
 def write(data):
     data["resources"] = resources()
     data["colleges"] = colleges()
@@ -228,6 +251,8 @@ def write(data):
     data["meta"]["built"] = datetime.date.today().strftime("%B %d, %Y").replace(" 0", " ")
     with open(os.path.join(HERE, "template.html"), encoding="utf-8") as f:
         page = f.read()
+    a, rest = page.split("/*NEWEST*/", 1)
+    page = a + json.dumps(newest()).replace("</", "<\\/") + rest.split("/*ENDNEWEST*/", 1)[1]
     head, rest = page.split("/*DATA*/", 1)
     tail = rest.split("/*END*/", 1)[1]
     out = os.path.join(HERE, "index.html")
