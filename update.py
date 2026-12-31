@@ -442,7 +442,7 @@ def main():
             year = PARTS[part]()
             stamp(part, year)
             print(f"  Done. Newest data: {year}.")
-        except (Stop, urllib.error.URLError, OSError, zipfile.BadZipFile, StopIteration, KeyError, IndexError, ValueError, TypeError) as e:
+        except Exception as e:  # any failure at all: put the old numbers back and go on to the next source
             failed += 1
             restore(saved)
             print(f"  Not updated, and the old numbers were kept: {e or type(e).__name__}")
