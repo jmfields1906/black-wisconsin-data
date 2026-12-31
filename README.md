@@ -21,6 +21,7 @@ No Census key or other password is needed.
 | `lists.json` | Longer tables on each topic page | Automatic, from `kit_extra.py` |
 | `kit/` | Pep's connection kit: 269 sources, data tables and their updater | `kit/refresh_data.py`, run by the main updater |
 | `kit_merge.py` | Moves figures from `kit/data` into the files above | Run by the main updater |
+| `more_sources.csv` | Second links, for figures that use more than one report | By hand |
 | `colleges.csv` | Technical college enrollment | By hand, once a year |
 | `resources.csv` | Help listings and other data sites | By hand. Update `checked` when you confirm one |
 | `sources.csv` | The Sources page: links, update method, dates | Dates are automatic. Add a row for each new source |

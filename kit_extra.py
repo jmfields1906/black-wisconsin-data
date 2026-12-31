@@ -1,4 +1,4 @@
-"""More figures and tables from Pep's kit: family, work, health, childcare, trials, churches. Run by kit_merge.py.
+"""More figures and tables from Pep's kit: family, work, health, childcare, trials. Run by kit_merge.py.
 
 figures.csv gets the main figures. lists.json gets the longer tables, by page section."""
 import collections, json, os
@@ -157,15 +157,6 @@ def run():
     order = ["Before 1990", "1990 to 1999", "2000 to 2009", "2010 to 2019"]
     rows.sort(key=lambda r: order.index(r[0]) if r[0] in order else 9)
     table("diaspora", "When Black residents born abroad came to the U.S.", ["Came", "People", "Share"], rows, f"{years['nationality']}.", PUMS)
-
-    # Faith
-    Q = [r for r in read("churches_and_faiths.csv") if r["kind"].startswith("Historically Black")]
-    years["churches"] = Q[0]["year"]
-    mke = {r["faith group"]: r for r in Q if r["place"].startswith("Milwaukee")}
-    n = lambda x: count(x) if str(x).replace(".", "").isdigit() else "-"
-    table("faith", "Historically Black denominations in Wisconsin", ["Denomination", "Churches", "Members and attendees", "Churches in Milwaukee County"],
-          [[r["faith group"], n(r["congregations"]), n(r["members and regular attenders"]), n(mke[r["faith group"]]["congregations"]) if r["faith group"] in mke else "-"] for r in sorted((r for r in Q if r["place"] == W), key=lambda r: -int(r["congregations"]))],
-          f"{years['churches']}. People of any race who belong or attend. Many independent churches are not counted.", {"t": "2020 U.S. Religion Census", "u": Q[0]["link"]})
 
     # Sexual orientation
     O = [r for r in read("adult_sexual_orientation.csv") if r["group"].startswith("Black") and ok(r) and not r["answer"].startswith("Straight")]
