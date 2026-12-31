@@ -49,7 +49,7 @@ LABELS = {"C27001": {i: "no health insurance" for i in (4, 7, 10)}, "B27001": {i
 
 
 def get(url, tries=2):
-    req = urllib.request.Request(url, headers={"User-Agent": "Fields-Institute-Data-Project/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Black Wisconsin Data Project)"})
     for i in range(tries):
         try:
             return urllib.request.urlopen(req, timeout=120)

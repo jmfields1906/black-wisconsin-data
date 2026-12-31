@@ -86,7 +86,7 @@ def tally(key, lines):
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Fields-Institute-Data-Project/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Black Wisconsin Data Project)"})
     with urllib.request.urlopen(req, timeout=300) as r:
         return r.read()
 
