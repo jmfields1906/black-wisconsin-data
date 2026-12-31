@@ -1,0 +1,53 @@
+name: Propose new numbers
+# Gets the newest numbers and asks a person to review them. It never changes main or the live site.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 11 5 * *'   # the 5th of each month
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: refresh
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: data-refresh-${{ github.run_id }}
+      COMPARE: ${{ github.server_url }}/${{ github.repository }}/compare/main...data-refresh-${{ github.run_id }}?expand=1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Get the newest numbers
+        run: |
+          set -o pipefail
+          python update.py --no-open 2>&1 | tee "$RUNNER_TEMP/log.txt" || echo "::warning::Some sources did not update. Their old numbers were kept."
+      - name: List what changed
+        run: python review.py "$RUNNER_TEMP/log.txt" > "$RUNNER_TEMP/body.md" && cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Ask for review
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add census.json figures.csv diaspora.csv sources.csv more.json people.json trials.json lists.json kit/data
+          title="Review new numbers, $(date +'%B %Y')"
+          if git diff --cached --quiet; then
+            grep -q "Not updated" "$RUNNER_TEMP/log.txt" && gh issue create --title "Some sources did not update, $(date +'%B %Y')" --body-file "$RUNNER_TEMP/body.md"
+            exit 0
+          fi
+          git switch -c "$BRANCH"
+          git commit -qm "Proposed data refresh"
+          git push origin "$BRANCH"
+          # GitHub blocks pull requests from workflows unless a setting allows them. Then an issue carries the link.
+          gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md" || {
+            printf '\n\n**To approve:** open %s, create the pull request, and merge it. Merging publishes the numbers.\n' "$COMPARE" >> "$RUNNER_TEMP/body.md"
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          }

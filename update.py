@@ -412,17 +412,39 @@ def stamp(part, year):
         w.writerows(rows)
 
 
+def snapshot():
+    """Every data file as it is now, so a source that fails halfway cannot leave some of its numbers behind."""
+    data = ["census.json", "figures.csv", "diaspora.csv", "sources.csv", "more.json", "people.json", "trials.json", "lists.json"]
+    paths = [os.path.join(HERE, n) for n in data] + [e.path for e in os.scandir(os.path.join(HERE, "kit", "data")) if e.is_file()]
+    out = {}
+    for p in paths:
+        with open(p, "rb") as f:
+            out[p] = f.read()
+    return out
+
+
+def restore(saved):
+    for e in os.scandir(os.path.join(HERE, "kit", "data")):
+        if e.is_file() and e.path not in saved:
+            os.remove(e.path)
+    for p, raw in saved.items():
+        with open(p, "wb") as f:
+            f.write(raw)
+
+
 def main():
     want = [a for a in sys.argv[1:] if a in PARTS] or [p for p in PARTS if p != "orientation"]
     failed = 0
     for part in want:
-        print(f"Updating {part}...")
+        print(f"Updating {part}...", flush=True)
+        saved = snapshot()
         try:
             year = PARTS[part]()
             stamp(part, year)
             print(f"  Done. Newest data: {year}.")
         except (Stop, urllib.error.URLError, OSError, zipfile.BadZipFile, StopIteration, KeyError, IndexError, ValueError, TypeError) as e:
             failed += 1
+            restore(saved)
             print(f"  Not updated, and the old numbers were kept: {e or type(e).__name__}")
     print("\nNow building the page..." if len(want) > failed else "\nNothing was updated.")
     return (build.main() if len(want) > failed else 1) or bool(failed)
