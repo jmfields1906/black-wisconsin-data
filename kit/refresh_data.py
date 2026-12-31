@@ -192,9 +192,39 @@ def stamp(name, head, rows):
     return head + ["source_id", "kind of measure", "population counted", "connection", "last successful update"], out
 
 
+def missing(e):
+    """True when the publisher says a file is not there. A slow or broken site is not the same thing as no file."""
+    return isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404)
+
+
+def latest(head, rows):
+    """The newest year for each source in a table, and for the whole table under ""."""
+    cols = [i for i, h in enumerate(head) if h in ("year", "years", "fiscal year", "january of", "years or season")]
+    src, out = head.index("source") if "source" in head else None, {}
+    for r in rows:
+        y = max((int(x) for i in cols for x in re.findall(r"(?:19|20)\d\d", str(r[i]))), default=0)
+        for k in {"", str(r[src]) if src is not None else ""}:
+            out[k] = max(out.get(k, 0), y)
+    return out
+
+
+def no_older(name, head, rows):
+    """Stops a refresh that would replace a table with data from earlier years."""
+    path = os.path.join(OUT, name)
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        old_head, *old = csv.reader(f)
+    a, b = latest(old_head, old), latest(head, rows)
+    for k in a:
+        if k in b and b[k] < a[k]:
+            raise RuntimeError(f"only older data was found, {b[k]} instead of {a[k]}, for {k or name}")
+
+
 def save(name, head, rows):
     if not rows:
         raise RuntimeError("no rows for " + name)
+    no_older(name, head, rows)
     head, rows = stamp(name, list(head), rows)
     os.makedirs(OUT, exist_ok=True)
     tmp = os.path.join(OUT, name + ".tmp")
@@ -209,9 +239,11 @@ def save(name, head, rows):
 def newest(make, back=5):
     for y in range(TODAY.year, TODAY.year - back, -1):
         try:
-            get(make(y), timeout=30, tries=1)
+            get(make(y), timeout=60)
             return y
-        except (OSError, urllib.error.HTTPError):
+        except OSError as e:
+            if not missing(e):
+                raise
             continue
     raise RuntimeError("no published year found")
 
@@ -292,7 +324,9 @@ def acs():
         try:
             nm = names(y)
             break
-        except urllib.error.HTTPError:
+        except urllib.error.HTTPError as e:
+            if not missing(e):
+                raise
             y -= 1
     period = f"{y - 4}-{y}"
     need = sorted({m[2] for m in M.values()})
@@ -365,7 +399,9 @@ def people():
         try:
             urllib.request.urlopen(urllib.request.Request(u(y), headers=UA, method="HEAD"), timeout=30)
             break
-        except (OSError, urllib.error.HTTPError):
+        except OSError as e:
+            if not missing(e):
+                raise
             continue
     else:
         raise RuntimeError("no person file found")
@@ -440,7 +476,9 @@ def business():
             urllib.request.urlopen(urllib.request.Request(base(t, "CSA"), headers=UA, method="HEAD"), timeout=30)
             y = t
             break
-        except (OSError, urllib.error.HTTPError):
+        except OSError as e:
+            if not missing(e):
+                raise
             continue
     if not y:
         raise RuntimeError("no business file found")
@@ -448,7 +486,9 @@ def business():
     for k, title in (("CSA", "Businesses with employees"), ("NESD", "Businesses without employees")):
         try:
             z = zipfile.ZipFile(big(base(y, k)))
-        except urllib.error.HTTPError:
+        except urllib.error.HTTPError as e:
+            if not missing(e):
+                raise
             print("  not published yet:", base(y, k))
             continue
         with z.open([n for n in z.namelist() if n.endswith(".dat")][0]) as raw:
@@ -899,7 +939,9 @@ def childcare():
         try:
             urllib.request.urlopen(urllib.request.Request(u(y), headers=UA, method="HEAD"), timeout=30)
             break
-        except (OSError, urllib.error.HTTPError):
+        except OSError as e:
+            if not missing(e):
+                raise
             continue
     else:
         raise RuntimeError("no person file found")
@@ -1043,7 +1085,9 @@ def census_people():
         try:
             urllib.request.urlopen(urllib.request.Request(u(y), headers=UA, method="HEAD"), timeout=30)
             break
-        except (OSError, urllib.error.HTTPError):
+        except OSError as e:
+            if not missing(e):
+                raise
             continue
     else:
         raise RuntimeError("no person file found")
@@ -1348,7 +1392,9 @@ def families():
     while nm is None:
         try:
             nm = names(ay)
-        except urllib.error.HTTPError:
+        except urllib.error.HTTPError as e:
+            if not missing(e):
+                raise
             ay -= 1
     L = labels(ay, "b17010b")
     T, pop = table(ay, "b17010b"), table(ay, "b02001")
@@ -1434,7 +1480,9 @@ def homeless():
         try:
             data = {k: get(f(y, k), timeout=180, tries=1) for k in ("State", "CoC")}
             break
-        except (OSError, urllib.error.HTTPError):
+        except OSError as e:
+            if not missing(e):
+                raise
             continue
     else:
         raise RuntimeError("no HUD file found")
@@ -1518,7 +1566,9 @@ def orientation():
     while len(years) < 4 and y > TODAY.year - 9:
         try:
             z = zipfile.ZipFile(big(f(y), plain=True))
-        except (OSError, urllib.error.HTTPError):
+        except OSError as e:
+            if not missing(e):
+                raise
             y -= 1
             continue
         race = "_RACE1" if y == 2022 else "_RACE"

@@ -396,6 +396,14 @@ PARTS = {"census": census, "loans": loans, "diaspora": diaspora, "business": bus
          "families": update_people.families, "professions": update_people.professions, "trials": update_trials.update}
 
 
+def no_older(part, year):
+    """Stops a source that found only data from earlier years than the site already shows."""
+    last = lambda t: max(map(int, re.findall(r"(?:19|20)\d\d", str(t))), default=0)
+    for r in build.sheet("sources.csv"):
+        if r["updater"] == part and last(year) < last(r["newest data"]):
+            raise Stop(f"only older data was found ({year}), and the site already has {r['newest data']}")
+
+
 def stamp(part, year):
     path = os.path.join(HERE, "sources.csv")
     with open(path, encoding="utf-8-sig", newline="") as f:
@@ -440,6 +448,7 @@ def main():
         saved = snapshot()
         try:
             year = PARTS[part]()
+            no_older(part, year)
             stamp(part, year)
             print(f"  Done. Newest data: {year}.")
         except Exception as e:  # any failure at all: put the old numbers back and go on to the next source
