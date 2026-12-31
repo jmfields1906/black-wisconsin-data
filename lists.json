@@ -1,0 +1,1080 @@
+{
+ "titles": [
+  "Asthma emergency visits per 10,000 people a year",
+  "Babies born at a low weight",
+  "Babies born too early",
+  "Black share of executives and senior managers at large employers",
+  "Black share of people in Wisconsin-only cancer studies",
+  "Black share of people in Wisconsin-only studies",
+  "Black share of preschool and kindergarten teachers",
+  "Children ages 3 and 4 in school or preschool",
+  "Children under 6 whose parents at home all work or are looking for work",
+  "Heart disease deaths per 100,000 adults ages 35 and older",
+  "Mothers who started prenatal care in the first three months"
+ ],
+ "infantDeaths": [
+  68,
+  "2024"
+ ],
+ "sections": {
+  "jobs": [
+   {
+    "title": "Black share of each job level at large employers",
+    "heads": [
+     "Job level",
+     "Black workers",
+     "Wisconsin",
+     "Milwaukee County",
+     "Dane County"
+    ],
+    "rows": [
+     [
+      "All jobs",
+      "114,337",
+      "7.5%",
+      "18.8%",
+      "6.7%"
+     ],
+     [
+      "Executives and senior managers",
+      "423",
+      "1.9%",
+      "-",
+      "2.0%"
+     ],
+     [
+      "First and mid-level managers",
+      "4,904",
+      "3.4%",
+      "8.0%",
+      "3.0%"
+     ],
+     [
+      "Professionals",
+      "11,170",
+      "3.6%",
+      "7.5%",
+      "2.9%"
+     ],
+     [
+      "Technicians",
+      "5,306",
+      "6.1%",
+      "17.8%",
+      "6.1%"
+     ],
+     [
+      "Sales workers",
+      "14,500",
+      "8.1%",
+      "23.9%",
+      "8.4%"
+     ],
+     [
+      "Office and clerical workers",
+      "12,682",
+      "7.9%",
+      "20.1%",
+      "8.2%"
+     ],
+     [
+      "Craft workers",
+      "3,363",
+      "3.6%",
+      "-",
+      "3.2%"
+     ],
+     [
+      "Operatives",
+      "20,013",
+      "9.2%",
+      "28.3%",
+      "10.3%"
+     ],
+     [
+      "Laborers and helpers",
+      "13,534",
+      "10.2%",
+      "28.0%",
+      "12.8%"
+     ],
+     [
+      "Service workers",
+      "28,442",
+      "15.5%",
+      "38.4%",
+      "16.0%"
+     ]
+    ],
+    "note": "2023. Private employers with 100 or more workers and some federal contractors. Black residents who are not Hispanic. A dash means not published.",
+    "sources": [
+     {
+      "t": "Equal Employment Opportunity Commission, EEO-1",
+      "u": "https://www.eeoc.gov/data/job-patterns-minorities-and-women-private-industry-eeo-1-0"
+     }
+    ]
+   },
+   {
+    "title": "Typical yearly pay for Black workers, by field",
+    "heads": [
+     "Field",
+     "Middle pay",
+     "Margin of error"
+    ],
+    "rows": [
+     [
+      "Architecture and engineering",
+      "$88,300",
+      "±$11,800"
+     ],
+     [
+      "Computers and math",
+      "$77,700 *",
+      "±$19,500"
+     ],
+     [
+      "Doctors, nurses and health technicians",
+      "$71,600",
+      "±$4,500"
+     ],
+     [
+      "Management",
+      "$68,200",
+      "±$9,500"
+     ],
+     [
+      "Finance",
+      "$63,000",
+      "±$10,200"
+     ],
+     [
+      "Police, fire and security",
+      "$58,700",
+      "±$9,400"
+     ],
+     [
+      "Business operations",
+      "$54,900",
+      "±$11,100"
+     ],
+     [
+      "Installation and repair",
+      "$54,600",
+      "±$6,500"
+     ],
+     [
+      "Community and social services, clergy",
+      "$52,500",
+      "±$2,900"
+     ],
+     [
+      "Construction",
+      "$48,900",
+      "±$5,400"
+     ],
+     [
+      "All full-time, year-round workers",
+      "$47,200",
+      "±$1,400"
+     ],
+     [
+      "Education and libraries",
+      "$45,100",
+      "±$8,600"
+     ],
+     [
+      "Production and factory work",
+      "$44,100",
+      "±$3,900"
+     ],
+     [
+      "Transportation and warehousing",
+      "$43,000",
+      "±$3,500"
+     ],
+     [
+      "Office and administrative support",
+      "$43,000",
+      "±$2,700"
+     ],
+     [
+      "Sales",
+      "$42,000",
+      "±$5,000"
+     ],
+     [
+      "Building cleaning and grounds",
+      "$35,800",
+      "±$4,200"
+     ],
+     [
+      "Personal care and service",
+      "$33,500 *",
+      "±$9,400"
+     ],
+     [
+      "Health aides and support",
+      "$33,100",
+      "±$4,300"
+     ],
+     [
+      "Food preparation and serving",
+      "$27,400",
+      "±$3,100"
+     ]
+    ],
+    "note": "2020-2024. Full-time, year-round workers.",
+    "sources": [
+     {
+      "t": "Census Bureau, survey person records",
+      "u": "https://www.census.gov/programs-surveys/acs/microdata.html"
+     }
+    ]
+   }
+  ],
+  "diaspora": [
+   {
+    "title": "Work among Black residents born in Africa",
+    "heads": [
+     "Measure",
+     "Number",
+     "Share of workers"
+    ],
+    "rows": [
+     [
+      "Workers in management, business and professional jobs",
+      "4,329",
+      "40%"
+     ],
+     [
+      "Workers in service jobs",
+      "2,796 *",
+      "26%"
+     ],
+     [
+      "Workers in production and transportation jobs",
+      "2,031 *",
+      "19%"
+     ],
+     [
+      "Middle yearly pay, full-time workers",
+      "$54,700",
+      "-"
+     ]
+    ],
+    "note": "2020-2024. Too few people born in the Caribbean were surveyed to show the same table.",
+    "sources": [
+     {
+      "t": "Census Bureau, survey person records",
+      "u": "https://www.census.gov/programs-surveys/acs/microdata.html"
+     }
+    ]
+   },
+   {
+    "title": "When Black residents born abroad came to the U.S.",
+    "heads": [
+     "Came",
+     "People",
+     "Share"
+    ],
+    "rows": [
+     [
+      "Before 1990",
+      "2,353 *",
+      "11.0%"
+     ],
+     [
+      "1990 to 1999",
+      "2,356 *",
+      "11.0%"
+     ],
+     [
+      "2000 to 2009",
+      "5,278",
+      "24.7%"
+     ],
+     [
+      "2010 to 2019",
+      "9,186",
+      "43.0%"
+     ],
+     [
+      "2020 to 2024",
+      "2,181 *",
+      "10.2%"
+     ]
+    ],
+    "note": "2020-2024.",
+    "sources": [
+     {
+      "t": "Census Bureau, survey person records",
+      "u": "https://www.census.gov/programs-surveys/acs/microdata.html"
+     }
+    ]
+   }
+  ],
+  "families": [
+   {
+    "title": "Black homes with children, by who leads them",
+    "heads": [
+     "Led by",
+     "Homes",
+     "Share"
+    ],
+    "rows": [
+     [
+      "Married couple",
+      "12,806",
+      "26.8%"
+     ],
+     [
+      "Unmarried couple",
+      "5,542",
+      "11.6%"
+     ],
+     [
+      "Single mother, no partner at home",
+      "25,817",
+      "54.1%"
+     ],
+     [
+      "Single father, no partner at home",
+      "3,573",
+      "7.5%"
+     ]
+    ],
+    "note": "2020-2024. Counts people raising their own children under 18. Differs from the figures above, which also count relatives' children and do not separate unmarried couples.",
+    "sources": [
+     {
+      "t": "Census Bureau, survey person records",
+      "u": "https://www.census.gov/programs-surveys/acs/microdata.html"
+     }
+    ]
+   },
+   {
+    "title": "Black single parents",
+    "heads": [
+     "Measure",
+     "Share"
+    ],
+    "rows": [
+     [
+      "Single mothers who are working",
+      "77.2%"
+     ],
+     [
+      "Single mothers below the poverty line",
+      "39.6%"
+     ]
+    ],
+    "note": "2020-2024. No spouse or partner at home. Too few single fathers were surveyed to give reliable rates for them.",
+    "sources": [
+     {
+      "t": "Census Bureau, survey person records",
+      "u": "https://www.census.gov/programs-surveys/acs/microdata.html"
+     }
+    ]
+   },
+   {
+    "title": "Children and the child welfare system",
+    "heads": [
+     "Measure",
+     "Black residents",
+     "When",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Black children in foster or other out-of-home care",
+      "2,073",
+      "December 31, 2025",
+      {
+       "t": "Wisconsin DCF, Out-of-Home Care report 2025",
+       "u": "https://dcf.wisconsin.gov/publication/5692"
+      }
+     ],
+     [
+      "Black children who entered care",
+      "1,127",
+      "2025",
+      {
+       "t": "Wisconsin DCF, Out-of-Home Care report 2025",
+       "u": "https://dcf.wisconsin.gov/publication/5692"
+      }
+     ],
+     [
+      "Black children who left care",
+      "1,148",
+      "2025",
+      {
+       "t": "Wisconsin DCF, Out-of-Home Care report 2025",
+       "u": "https://dcf.wisconsin.gov/publication/5692"
+      }
+     ]
+    ],
+    "note": "Black children are 37 percent of children in care.",
+    "sources": []
+   }
+  ],
+  "childcare": [
+   {
+    "title": "Licensed childcare by county",
+    "heads": [
+     "All families",
+     "Programs",
+     "Spaces for children",
+     "Weekly price, center",
+     "Weekly price, family home"
+    ],
+    "rows": [
+     [
+      "Wisconsin",
+      "4,156",
+      "191,928",
+      "-",
+      "-"
+     ],
+     [
+      "Milwaukee County",
+      "1,523",
+      "52,659",
+      "$375",
+      "$305"
+     ],
+     [
+      "Dane County",
+      "445",
+      "26,212",
+      "$460",
+      "$325"
+     ],
+     [
+      "Racine County",
+      "81",
+      "4,777",
+      "$320",
+      "$210"
+     ],
+     [
+      "Kenosha County",
+      "98",
+      "5,685",
+      "$310",
+      "$210"
+     ],
+     [
+      "Rock County",
+      "85",
+      "3,977",
+      "$320",
+      "$200"
+     ],
+     [
+      "Brown County",
+      "127",
+      "7,945",
+      "$348",
+      "$200"
+     ],
+     [
+      "Waukesha County",
+      "190",
+      "15,330",
+      "$383",
+      "$310"
+     ],
+     [
+      "Winnebago County",
+      "77",
+      "4,312",
+      "$341",
+      "$250"
+     ],
+     [
+      "Outagamie County",
+      "96",
+      "5,922",
+      "$325",
+      "$250"
+     ],
+     [
+      "Sheboygan County",
+      "54",
+      "2,694",
+      "$320",
+      "$265"
+     ],
+     [
+      "Dodge County",
+      "29",
+      "1,843",
+      "$280",
+      "$200"
+     ],
+     [
+      "Washington County",
+      "67",
+      "3,554",
+      "$340",
+      "$260"
+     ],
+     [
+      "La Crosse County",
+      "71",
+      "3,617",
+      "$295",
+      "$200"
+     ],
+     [
+      "Eau Claire County",
+      "77",
+      "4,313",
+      "$320",
+      "$200"
+     ]
+    ],
+    "note": "The 15 counties with the most Black residents. Prices are the middle price for a child under 2 in December 2025. A dash means no price is listed.",
+    "sources": [
+     {
+      "t": "Department of Children and Families, licensed directory",
+      "u": "https://dcf.wisconsin.gov/cclicensing/lcc-directories"
+     },
+     {
+      "t": "2026 price survey",
+      "u": "https://dcf.wisconsin.gov/publication/5985"
+     }
+    ]
+   }
+  ],
+  "diseases": [
+   {
+    "title": "Cancer among Black residents, by type",
+    "heads": [
+     "Cancer",
+     "New cases",
+     "New cases nationwide",
+     "Deaths"
+    ],
+    "rows": [
+     [
+      "All cancers",
+      "566.8",
+      "458.1",
+      "206.3"
+     ],
+     [
+      "Prostate (men)",
+      "231.0",
+      "193.3",
+      "37.0"
+     ],
+     [
+      "Breast (women)",
+      "143.2",
+      "132.1",
+      "25.2"
+     ],
+     [
+      "Lung",
+      "80.6",
+      "53.4",
+      "45.7"
+     ],
+     [
+      "Colon and rectum",
+      "44.2",
+      "40.9",
+      "17.9"
+     ],
+     [
+      "Uterus (women)",
+      "31.4",
+      "29.9",
+      "11.4"
+     ],
+     [
+      "Kidney",
+      "27.2",
+      "19.4",
+      "3.8"
+     ],
+     [
+      "Pancreas",
+      "22.8",
+      "16.7",
+      "18.7"
+     ],
+     [
+      "Non-Hodgkin lymphoma",
+      "17.0",
+      "13.8",
+      "3.9"
+     ],
+     [
+      "Bladder",
+      "15.3",
+      "11.7",
+      "3.7"
+     ],
+     [
+      "Stomach",
+      "14.7",
+      "10.2",
+      "7.0"
+     ],
+     [
+      "Liver",
+      "14.2",
+      "9.7",
+      "10.5"
+     ],
+     [
+      "Leukemia",
+      "14.1",
+      "11.2",
+      "6.0"
+     ],
+     [
+      "Mouth and throat",
+      "11.7",
+      "8.5",
+      "2.9"
+     ],
+     [
+      "Cervix (women)",
+      "10.5",
+      "8.0",
+      "2.5"
+     ],
+     [
+      "Thyroid",
+      "8.4",
+      "7.8",
+      "-"
+     ],
+     [
+      "Ovary (women)",
+      "8.1",
+      "8.9",
+      "5.6"
+     ],
+     [
+      "Brain and nervous system",
+      "5.3",
+      "4.0",
+      "3.6"
+     ],
+     [
+      "Esophagus",
+      "5.1",
+      "3.3",
+      "3.8"
+     ]
+    ],
+    "note": "Yearly rates per 100,000 people, adjusted for age. Cancers of one sex are per 100,000 women or men. New cases are for 2019-2023 and deaths for 2020-2024. Nationwide means Black residents nationwide.",
+    "sources": [
+     {
+      "t": "National Cancer Institute, State Cancer Profiles",
+      "u": "https://statecancerprofiles.cancer.gov/quick-profiles/index.php?statename=wisconsin"
+     }
+    ]
+   }
+  ],
+  "trials": [
+   {
+    "title": "Who joined studies held only in Wisconsin",
+    "heads": [
+     "Health area",
+     "Studies",
+     "People",
+     "Black share"
+    ],
+    "rows": [
+     [
+      "Substance use",
+      "34",
+      "87,827",
+      "11.2%"
+     ],
+     [
+      "Other",
+      "99",
+      "5,274",
+      "15.6%"
+     ],
+     [
+      "Heart, stroke and blood pressure",
+      "30",
+      "2,802",
+      "9.9%"
+     ],
+     [
+      "Mental health",
+      "11",
+      "2,382",
+      "8.5%"
+     ],
+     [
+      "Pregnancy and birth",
+      "10",
+      "2,135",
+      "20.6%"
+     ],
+     [
+      "Other cancers",
+      "42",
+      "1,523",
+      "6.8%"
+     ],
+     [
+      "HIV and infections",
+      "18",
+      "1,381",
+      "11.4%"
+     ],
+     [
+      "Injury and pain",
+      "16",
+      "1,313",
+      "18.1%"
+     ],
+     [
+      "Diabetes and obesity",
+      "8",
+      "605",
+      "23.1%"
+     ],
+     [
+      "Prostate cancer",
+      "9",
+      "547",
+      "6.4%"
+     ],
+     [
+      "Breast cancer",
+      "14",
+      "531",
+      "3.2%"
+     ],
+     [
+      "Blood cancers",
+      "22",
+      "528",
+      "12.1%"
+     ],
+     [
+      "Alzheimer's and brain health",
+      "13",
+      "522",
+      "2.7%"
+     ],
+     [
+      "Asthma and lung disease",
+      "4",
+      "502",
+      "5.8%"
+     ],
+     [
+      "Transplant",
+      "2",
+      "251",
+      "0.4%"
+     ],
+     [
+      "Lung cancer",
+      "2",
+      "196",
+      "3.1%"
+     ],
+     [
+      "Kidney",
+      "9",
+      "132",
+      "13.6%"
+     ]
+    ],
+    "note": "Finished studies that posted race. Areas with fewer than 100 people are left out. Many large studies with sites in several states are not included, because they do not report race for Wisconsin alone.",
+    "sources": [
+     {
+      "t": "ClinicalTrials.gov, posted results",
+      "u": "https://clinicaltrials.gov/data-api/api"
+     }
+    ]
+   }
+  ],
+  "homelessness": [
+   {
+    "title": "Black residents counted on one January night, by year",
+    "heads": [
+     "Year",
+     "Black residents",
+     "Everyone",
+     "Black share"
+    ],
+    "rows": [
+     [
+      "2025",
+      "1,726",
+      "5,243",
+      "32.9%"
+     ],
+     [
+      "2024",
+      "1,607",
+      "5,049",
+      "31.8%"
+     ],
+     [
+      "2023",
+      "1,592",
+      "4,861",
+      "32.8%"
+     ],
+     [
+      "2022",
+      "1,391",
+      "4,775",
+      "29.1%"
+     ],
+     [
+      "2021",
+      "1,374",
+      "4,237",
+      "32.4%"
+     ],
+     [
+      "2020",
+      "1,572",
+      "4,515",
+      "34.8%"
+     ],
+     [
+      "2019",
+      "1,393",
+      "4,538",
+      "30.7%"
+     ],
+     [
+      "2018",
+      "1,570",
+      "4,907",
+      "32.0%"
+     ],
+     [
+      "2017",
+      "1,643",
+      "5,027",
+      "32.7%"
+     ],
+     [
+      "2016",
+      "2,041",
+      "5,685",
+      "35.9%"
+     ]
+    ],
+    "note": "This table includes Black Hispanic residents. The figure above does not, so it is 62 lower.",
+    "sources": [
+     {
+      "t": "HUD, yearly homeless counts",
+      "u": "https://www.huduser.gov/portal/datasets/ahar.html"
+     }
+    ]
+   }
+  ],
+  "faith": [
+   {
+    "title": "Historically Black denominations in Wisconsin",
+    "heads": [
+     "Denomination",
+     "Churches",
+     "Members and attendees",
+     "Churches in Milwaukee County"
+    ],
+    "rows": [
+     [
+      "National Missionary Baptist Convention, Inc.",
+      "60",
+      "20,258",
+      "50"
+     ],
+     [
+      "Church of God in Christ",
+      "40",
+      "18,124",
+      "36"
+     ],
+     [
+      "National Baptist Convention, USA, Inc.",
+      "19",
+      "11,246",
+      "16"
+     ],
+     [
+      "African Methodist Episcopal Church",
+      "11",
+      "3,662",
+      "6"
+     ],
+     [
+      "Christian Methodist Episcopal Church",
+      "11",
+      "3,168",
+      "8"
+     ],
+     [
+      "Full Gospel Baptist Church Fellowship",
+      "7",
+      "1,236",
+      "4"
+     ],
+     [
+      "United Holy Church of America, Inc.",
+      "2",
+      "57",
+      "-"
+     ],
+     [
+      "African Methodist Episcopal Zion Church",
+      "1",
+      "120",
+      "1"
+     ],
+     [
+      "National Baptist Convention of America, Inc.",
+      "1",
+      "600",
+      "1"
+     ],
+     [
+      "Progressive National Baptist Convention, Inc.",
+      "1",
+      "600",
+      "1"
+     ]
+    ],
+    "note": "2020. People of any race who belong or attend. Many independent churches are not counted.",
+    "sources": [
+     {
+      "t": "2020 U.S. Religion Census",
+      "u": "https://www.usreligioncensus.org/node/1639"
+     }
+    ]
+   }
+  ],
+  "lgbtq": [
+   {
+    "title": "Sexual orientation of Black adults in Wisconsin",
+    "heads": [
+     "Identify as",
+     "Estimate",
+     "Likely range"
+    ],
+    "rows": [
+     [
+      "Gay, lesbian or bisexual",
+      "6.0% *",
+      "4.4% to 8.1%"
+     ],
+     [
+      "Gay or lesbian",
+      "2.3% *",
+      "1.3% to 3.8%"
+     ],
+     [
+      "Bisexual",
+      "3.7% *",
+      "2.5% to 5.5%"
+     ],
+     [
+      "Something else",
+      "2.3% *",
+      "1.4% to 3.6%"
+     ]
+    ],
+    "note": "2022-2025. Our own analysis of 1,928 Black adults, not Hispanic, who answered the question. The CDC did not publish these figures.",
+    "sources": [
+     {
+      "t": "CDC, Behavioral Risk Factor Surveillance System",
+      "u": "https://www.cdc.gov/brfss/annual_data/annual_data.htm"
+     }
+    ]
+   }
+  ],
+  "babies": [
+   {
+    "title": "Mothers' health",
+    "heads": [
+     "Measure",
+     "Black residents",
+     "When",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Deaths tied to pregnancy, per 100,000 births",
+      "72.3",
+      "2020-2022",
+      {
+       "t": "Wisconsin DHS, Maternal Mortality Review 2025 issue brief",
+       "u": "https://www.dhs.wisconsin.gov/mmrt/2025-mmr-issue-brief.pdf"
+      }
+     ]
+    ],
+    "note": "Women who died during pregnancy or within a year of it.",
+    "sources": []
+   }
+  ],
+  "health": [
+   {
+    "title": "More on children's health and care",
+    "heads": [
+     "Measure",
+     "Black residents",
+     "When",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Children age 8 identified with autism, per 1,000 (eight southeast counties)",
+      "39.7",
+      "2022",
+      {
+       "t": "CDC, Autism and Developmental Disabilities Monitoring Network",
+       "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12011386/"
+      }
+     ],
+     [
+      "Children fully up to date on shots at age 2",
+      "55.1%",
+      "2019-2023",
+      {
+       "t": "Wisconsin DHS, Minority Health Report 2019-2023",
+       "u": "https://www.dhs.wisconsin.gov/publications/p03091.pdf"
+      }
+     ],
+     [
+      "Adults who saw a dentist in the past year",
+      "69%",
+      "2019-2023",
+      {
+       "t": "Wisconsin DHS, Minority Health Report 2019-2023",
+       "u": "https://www.dhs.wisconsin.gov/publications/p03091.pdf"
+      }
+     ],
+     [
+      "Patients at community health centers",
+      "51,717",
+      "2025",
+      {
+       "t": "HRSA, Uniform Data System",
+       "u": "https://data.hrsa.gov/topics/healthcenters/uds/overview/state/WI"
+      }
+     ]
+    ],
+    "note": "Copied from published reports and updated by hand.",
+    "sources": []
+   }
+  ]
+ }
+}

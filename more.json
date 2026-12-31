@@ -1,0 +1,270 @@
+{
+ "any": 456375,
+ "anyYear": "2020-2024",
+ "anyLink": "https://data.census.gov/table/ACSDT5Y2024.B02009?g=0400000US55",
+ "industry": [
+  [
+   "Transportation and warehousing",
+   [
+    7300,
+    false
+   ],
+   null
+  ],
+  [
+   "Other services (except public administration)",
+   [
+    4800,
+    false
+   ],
+   [
+    74,
+    false
+   ]
+  ],
+  [
+   "Health care and social assistance",
+   [
+    3500,
+    false
+   ],
+   null
+  ],
+  [
+   "Administrative and support and waste management and remediation services",
+   [
+    1800,
+    false
+   ],
+   [
+    109,
+    false
+   ]
+  ],
+  [
+   "Professional, scientific, and technical services",
+   [
+    1700,
+    false
+   ],
+   [
+    117,
+    true
+   ]
+  ],
+  [
+   "Retail trade",
+   [
+    1400,
+    false
+   ],
+   [
+    71,
+    false
+   ]
+  ],
+  [
+   "Arts, entertainment, and recreation",
+   [
+    1100,
+    false
+   ],
+   null
+  ],
+  [
+   "Construction",
+   [
+    900,
+    false
+   ],
+   [
+    57,
+    false
+   ]
+  ],
+  [
+   "Real estate and rental and leasing",
+   [
+    850,
+    false
+   ],
+   [
+    41,
+    false
+   ]
+  ],
+  [
+   "Accommodation and food services",
+   [
+    850,
+    false
+   ],
+   null
+  ],
+  [
+   "Educational services",
+   [
+    550,
+    false
+   ],
+   [
+    20,
+    false
+   ]
+  ],
+  [
+   "Finance and insurance",
+   [
+    250,
+    false
+   ],
+   null
+  ],
+  [
+   "Manufacturing",
+   [
+    200,
+    false
+   ],
+   [
+    15,
+    true
+   ]
+  ],
+  [
+   "Information",
+   [
+    200,
+    false
+   ],
+   [
+    12,
+    false
+   ]
+  ],
+  [
+   "Wholesale trade",
+   [
+    150,
+    false
+   ],
+   null
+  ],
+  [
+   "Agriculture, forestry, fishing and hunting",
+   [
+    40,
+    false
+   ],
+   null
+  ],
+  [
+   "Management of companies and enterprises",
+   null,
+   [
+    4,
+    true
+   ]
+  ]
+ ],
+ "industryYear": "2024",
+ "industryLink": "https://www.census.gov/programs-surveys/abs.html",
+ "loans": [
+  [
+   "2018",
+   4046,
+   2381,
+   291525000.0,
+   37.5
+  ],
+  [
+   "2019",
+   4895,
+   2926,
+   401630000.0,
+   36.7
+  ],
+  [
+   "2020",
+   6123,
+   4147,
+   658865000.0,
+   28.5
+  ],
+  [
+   "2021",
+   7978,
+   5451,
+   902095000.0,
+   28.4
+  ],
+  [
+   "2022",
+   6535,
+   4120,
+   644270000.0,
+   32.6
+  ],
+  [
+   "2023",
+   5395,
+   3111,
+   475255000.0,
+   37.8
+  ],
+  [
+   "2024",
+   5903,
+   3414,
+   566910000.0,
+   37.6
+  ],
+  [
+   "2025",
+   6209,
+   3651,
+   650695000.0,
+   36.8
+  ]
+ ],
+ "conditions": {
+  "Adults 25+ with a bachelor's degree or higher": {
+   "Born in Africa": [
+    45.1,
+    7.3,
+    false
+   ],
+   "Born in the Caribbean": [
+    30.0,
+    11.4,
+    true
+   ],
+   "Born in the U.S. or to U.S. parents abroad": [
+    16.2,
+    1.0,
+    false
+   ]
+  },
+  "Below the poverty line": {
+   "Born in the U.S. or to U.S. parents abroad": [
+    26.2,
+    1.5,
+    false
+   ],
+   "Born in Africa": [
+    21.4,
+    5.7,
+    true
+   ]
+  },
+  "Unemployment rate, age 16+": {
+   "Born in the U.S. or to U.S. parents abroad": [
+    8.4,
+    1.0,
+    false
+   ]
+  }
+ },
+ "conditionsYear": "2020-2024",
+ "conditionsLink": "https://www.census.gov/programs-surveys/acs/microdata.html"
+}

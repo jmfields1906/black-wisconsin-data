@@ -1,0 +1,71 @@
+﻿table,label,value,year,source,link
+deaths,Heart disease,227.5,2024,"Wisconsin Department of Health Services, State Health Assessment",https://www.dhs.wisconsin.gov/publications/p03169-2025.pdf
+deaths,Cancer,206.3,2024,"Wisconsin Department of Health Services, State Health Assessment",https://www.dhs.wisconsin.gov/publications/p03169-2025.pdf
+deaths,"Accidents, including overdoses",109.9,2024,"Wisconsin Department of Health Services, State Health Assessment",https://www.dhs.wisconsin.gov/publications/p03169-2025.pdf
+deaths,Stroke,66.1,2024,"Wisconsin Department of Health Services, State Health Assessment",https://www.dhs.wisconsin.gov/publications/p03169-2025.pdf
+deaths,Diabetes,41.4,2024,"Wisconsin Department of Health Services, State Health Assessment",https://www.dhs.wisconsin.gov/publications/p03169-2025.pdf
+deaths,Homicide,40.8,2024,"Wisconsin Department of Health Services, State Health Assessment",https://www.dhs.wisconsin.gov/publications/p03169-2025.pdf
+deaths,Chronic lung disease,38.9,2024,"Wisconsin Department of Health Services, State Health Assessment",https://www.dhs.wisconsin.gov/publications/p03169-2025.pdf
+deaths,Alzheimer's disease,28.8,2024,"Wisconsin Department of Health Services, State Health Assessment",https://www.dhs.wisconsin.gov/publications/p03169-2025.pdf
+deaths,Kidney disease,22.8,2024,"Wisconsin Department of Health Services, State Health Assessment",https://www.dhs.wisconsin.gov/publications/p03169-2025.pdf
+deaths,High blood pressure,18.3,2024,"Wisconsin Department of Health Services, State Health Assessment",https://www.dhs.wisconsin.gov/publications/p03169-2025.pdf
+infant,1985,17.5,1985,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1986,18.0,1986,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1987,17.3,1987,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1988,17.2,1988,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1989,18.9,1989,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1990,19.7,1990,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1991,14.0,1991,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1992,14.0,1992,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1993,14.9,1993,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1994,18.6,1994,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1995,17.9,1995,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1996,18.3,1996,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1997,13.4,1997,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1998,17.9,1998,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,1999,14.9,1999,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2000,16.8,2000,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2001,18.7,2001,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2002,18.3,2002,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2003,15.3,2003,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2004,19.2,2004,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2005,15.0,2005,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2006,17.2,2006,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2007,14.5,2007,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2008,13.8,2008,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2009,14.3,2009,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2010,13.9,2010,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2011,13.9,2011,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2012,13.2,2012,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2013,15.8,2013,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2014,12.5,2014,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2015,14.0,2015,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2016,15.2,2016,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2017,15.7,2017,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2018,12.8,2018,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2019,12.5,2019,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2020,14.3,2020,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2021,12.8,2021,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2022,11.4,2022,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2023,14.3,2023,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+infant,2024,12.5,2024,"Wisconsin Department of Health Services, WISH",https://www.dhs.wisconsin.gov/wish/infant-mortality/measures.htm
+childcare,Yearly price of full-time infant care at a center,17400,2026,"Department of Children and Families survey, reported by WKOW",https://www.wkow.com/news/dcf-report-child-care-costs-in-wisconsin-are-rising-faster-than-inflation/article_f5b8b84c-d4a5-4fb0-91c5-101da677b66d.html
+childcare,Yearly price of full-time infant care in a family home,13000,2026,"Department of Children and Families survey, reported by WKOW",https://www.wkow.com/news/dcf-report-child-care-costs-in-wisconsin-are-rising-faster-than-inflation/article_f5b8b84c-d4a5-4fb0-91c5-101da677b66d.html
+childcare,Children getting Wisconsin Shares help,38106,October 2026,"Department of Children and Families, Wisconsin Shares",https://dcf.wisconsin.gov/wishares/stats
+childcare,Families getting Wisconsin Shares help,21246,October 2026,"Department of Children and Families, Wisconsin Shares",https://dcf.wisconsin.gov/wishares/stats
+childcare,Children getting Wisconsin Shares help in Milwaukee County,25154,October 2026,"Department of Children and Families, Wisconsin Shares",https://dcf.wisconsin.gov/wishares/stats
+homeless,Emergency shelter,1396,January 2025,"HUD, 2025 homeless count for Wisconsin",https://files.hudexchange.info/reports/published/CoC_PopSub_State_WI_2025.pdf
+homeless,Transitional housing,185,January 2025,"HUD, 2025 homeless count for Wisconsin",https://files.hudexchange.info/reports/published/CoC_PopSub_State_WI_2025.pdf
+homeless,Outdoors or not in shelter,83,January 2025,"HUD, 2025 homeless count for Wisconsin",https://files.hudexchange.info/reports/published/CoC_PopSub_State_WI_2025.pdf
+faith,Historically Black Protestant churches,44,2023-2024,"Pew Research Center, Religious Landscape Study",https://www.pewresearch.org/religious-landscape-study/racial-and-ethnic-composition/black/
+faith,Nothing in particular,19,2023-2024,"Pew Research Center, Religious Landscape Study",https://www.pewresearch.org/religious-landscape-study/racial-and-ethnic-composition/black/
+faith,Evangelical Protestant churches,15,2023-2024,"Pew Research Center, Religious Landscape Study",https://www.pewresearch.org/religious-landscape-study/racial-and-ethnic-composition/black/
+faith,Mainline Protestant churches,6,2023-2024,"Pew Research Center, Religious Landscape Study",https://www.pewresearch.org/religious-landscape-study/racial-and-ethnic-composition/black/
+faith,Catholic,4,2023-2024,"Pew Research Center, Religious Landscape Study",https://www.pewresearch.org/religious-landscape-study/racial-and-ethnic-composition/black/
+faith,Agnostic,2,2023-2024,"Pew Research Center, Religious Landscape Study",https://www.pewresearch.org/religious-landscape-study/racial-and-ethnic-composition/black/
+faith,Muslim,2,2023-2024,"Pew Research Center, Religious Landscape Study",https://www.pewresearch.org/religious-landscape-study/racial-and-ethnic-composition/black/
+faith,Atheist,1,2023-2024,"Pew Research Center, Religious Landscape Study",https://www.pewresearch.org/religious-landscape-study/racial-and-ethnic-composition/black/
+faith,Jehovah's Witness,1,2023-2024,"Pew Research Center, Religious Landscape Study",https://www.pewresearch.org/religious-landscape-study/racial-and-ethnic-composition/black/
+faith,Orthodox Christian,1,2023-2024,"Pew Research Center, Religious Landscape Study",https://www.pewresearch.org/religious-landscape-study/racial-and-ethnic-composition/black/
+lgbtq,Share of all Wisconsin adults who are LGBT,6.4,2021-2023,"Williams Institute, UCLA",https://williamsinstitute.law.ucla.edu/wp-content/uploads/LGBT-Pop-Update-Dec-2026.pdf
+lgbtq,"LGBT adults in Wisconsin, all races",298200,2021-2023,"Williams Institute, UCLA",https://williamsinstitute.law.ucla.edu/wp-content/uploads/LGBT-Pop-Update-Dec-2026.pdf

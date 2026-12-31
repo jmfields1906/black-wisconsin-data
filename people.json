@@ -1,0 +1,348 @@
+{
+ "period": "2020-2024",
+ "link": "https://www.census.gov/programs-surveys/acs/microdata.html",
+ "file": "https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/csv_pwi.zip",
+ "occ": [
+  [
+   "Personal Care Aides",
+   9696,
+   1368,
+   false,
+   28.0
+  ],
+  [
+   "Customer Service Representatives",
+   6021,
+   1025,
+   false,
+   9.8
+  ],
+  [
+   "Laborers and Freight, Stock, and Material Movers",
+   5446,
+   1022,
+   false,
+   9.6
+  ],
+  [
+   "Truck and delivery drivers",
+   5395,
+   1124,
+   false,
+   7.0
+  ],
+  [
+   "Cashiers",
+   4680,
+   898,
+   false,
+   9.4
+  ],
+  [
+   "Miscellaneous Production Workers",
+   4534,
+   917,
+   false,
+   9.4
+  ],
+  [
+   "Nursing Assistants",
+   4428,
+   926,
+   false,
+   14.5
+  ],
+  [
+   "Cooks",
+   4383,
+   970,
+   false,
+   10.8
+  ],
+  [
+   "Stockers and Order Fillers",
+   3678,
+   931,
+   true,
+   9.6
+  ],
+  [
+   "Registered Nurses",
+   3443,
+   786,
+   false,
+   4.9
+  ],
+  [
+   "Janitors and Building Cleaners",
+   3377,
+   741,
+   false,
+   7.5
+  ],
+  [
+   "First-Line Supervisors of Retail Sales Workers",
+   3185,
+   910,
+   true,
+   5.8
+  ],
+  [
+   "Other Managers",
+   3074,
+   620,
+   false,
+   3.9
+  ],
+  [
+   "Teaching Assistants",
+   2769,
+   715,
+   true,
+   10.2
+  ],
+  [
+   "Other Assemblers and Fabricators",
+   2563,
+   705,
+   true,
+   7.4
+  ],
+  [
+   "Security Guards and Gambling Surveillance Officers",
+   2384,
+   693,
+   true,
+   24.6
+  ],
+  [
+   "Retail Salespersons",
+   2212,
+   541,
+   false,
+   4.5
+  ],
+  [
+   "Maids and Housekeeping Cleaners",
+   1950,
+   655,
+   true,
+   12.1
+  ],
+  [
+   "Human Resources Workers",
+   1946,
+   754,
+   true,
+   10.6
+  ],
+  [
+   "Waiters and Waitresses",
+   1912,
+   616,
+   true,
+   6.9
+  ],
+  [
+   "Industrial Truck and Tractor Operators",
+   1882,
+   637,
+   true,
+   10.4
+  ],
+  [
+   "Preschool and Kindergarten Teachers",
+   1830,
+   685,
+   true,
+   10.4
+  ],
+  [
+   "Education and Childcare Administrators",
+   1736,
+   651,
+   true,
+   10.6
+  ],
+  [
+   "Elementary and Middle School Teachers",
+   1719,
+   544,
+   true,
+   3.2
+  ],
+  [
+   "Food Preparation Workers",
+   1529,
+   493,
+   true,
+   8.4
+  ],
+  [
+   "Other Metal Workers and Plastic Workers",
+   1464,
+   432,
+   true,
+   10.1
+  ],
+  [
+   "Postsecondary Teachers",
+   1322,
+   496,
+   true,
+   5.0
+  ],
+  [
+   "Shipping, Receiving, and Inventory Clerks",
+   1034,
+   381,
+   true,
+   6.5
+  ],
+  [
+   "Receptionists and Information Clerks",
+   982,
+   408,
+   true,
+   4.3
+  ],
+  [
+   "Landscaping and Groundskeeping Workers",
+   893,
+   357,
+   true,
+   4.6
+  ]
+ ],
+ "cow": [
+  [
+   "Private companies",
+   124725,
+   3288,
+   false
+  ],
+  [
+   "Nonprofits",
+   22162,
+   2099,
+   false
+  ],
+  [
+   "Local government, including schools",
+   12909,
+   1474,
+   false
+  ],
+  [
+   "State government",
+   7144,
+   1075,
+   false
+  ],
+  [
+   "Federal government",
+   4231,
+   898,
+   false
+  ],
+  [
+   "Self-employed",
+   8076,
+   1284,
+   false
+  ]
+ ],
+ "cit": [
+  [
+   "All Black residents born abroad",
+   [
+    11672,
+    1914,
+    false
+   ],
+   [
+    9682,
+    1704,
+    false
+   ]
+  ],
+  [
+   "Born in Africa",
+   [
+    9602,
+    1855,
+    false
+   ],
+   [
+    7364,
+    1625,
+    false
+   ]
+  ],
+  [
+   "Born in the Caribbean",
+   [
+    1410,
+    404,
+    true
+   ],
+   [
+    870,
+    399,
+    true
+   ]
+  ]
+ ],
+ "kids": [
+  [
+   "Two parents",
+   41274,
+   3353,
+   false
+  ],
+  [
+   "Mother only",
+   90505,
+   4704,
+   false
+  ],
+  [
+   "Father only",
+   15738,
+   2293,
+   false
+  ],
+  [
+   "Grandparents, other relatives, foster care or other",
+   11863,
+   1942,
+   false
+  ],
+  [
+   "Have at least one parent born abroad",
+   11133,
+   1907,
+   false
+  ]
+ ],
+ "lan": [
+  [
+   "Spanish",
+   10570,
+   1712,
+   false
+  ],
+  [
+   "French",
+   2381,
+   1034,
+   true
+  ],
+  [
+   "Somali",
+   2278,
+   1067,
+   true
+  ]
+ ]
+}
