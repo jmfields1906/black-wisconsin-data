@@ -16,6 +16,24 @@ def checked():
         return list(csv.reader(f))[1:]
 
 
+def census_files(state_any=0, county_alone=0, counties=72):
+    """Small stand-ins for the five Census files. Everything adds up unless a number here moves a total off by that much."""
+    names = ["Wisconsin"] + [f"State {i}" for i in range(50)]
+    def state(any_):
+        out = []
+        for n in names:
+            for sex in "012":
+                for race in "123456":
+                    v = (493180 + state_any if any_ else 401663) if n == "Wisconsin" and race == "2" else 1000
+                    out.append({"NAME": n, "RACE": race, "ORIGIN": "0", "SEX": sex, "AGE": "30", "POPESTIMATE2025": str(v), "POPESTIMATE2020": str(v - 10)})
+        return out
+    metro = [{"SUMLEV": "310", "AGEGRP": "0", "YEAR": str(y), "CBSA": "33340", "TOT_POP": "1500000", "BA_MALE": "100", "BA_FEMALE": "100", "BAC_MALE": "150", "BAC_FEMALE": "150"} for y in (2, 7)]
+    first = {"BA_MALE": str(401663 - 71 + county_alone), "BA_FEMALE": "0", "BAC_MALE": str(493180 - 71), "BAC_FEMALE": "0"}
+    rest = {"BA_MALE": "1", "BA_FEMALE": "0", "BAC_MALE": "0", "BAC_FEMALE": "1"}
+    county = [{"AGEGRP": "0", "YEAR": "7", "CTYNAME": f"County {i}", **(rest if i else first)} for i in range(counties)]
+    return {"alldata6": state(False), "alldata5": state(True), "cbsa": metro, "cc-est": county, "sub-est": [{"SUMLEV": "162", "PLACE": "53000", "POPESTIMATE2025": "562407"}]}
+
+
 def raw():
     out = []
     for p in FILES:
@@ -83,6 +101,26 @@ class Updater(unittest.TestCase):
             for part in ("oneyear", "estimates"):
                 self.assertIn("the old numbers were kept", self.through_update(part, acs=down, pep=down))
         self.assertEqual(raw(), before)
+
+    def estimates_from(self, **wrong):
+        """Runs update.py with Pep's own code reading the stand-in files."""
+        files = census_files(**wrong)
+        return self.through_update("estimates", newest_pep=lambda: (2020, 2025), rows=lambda url: next(v for k, v in files.items() if k in url))
+
+    def test_counties_that_add_up_give_the_headline_count(self):
+        self.assertIn("Done. Newest data: July 1, 2025", self.estimates_from())
+        self.assertEqual(update_newest.load()["population"]["count"], 493180)
+
+    def test_counties_that_do_not_add_up_keep_the_last_verified_headline_count(self):
+        self.put_back()
+        kept = update_newest.load()["population"]
+        for wrong, message in (({"state_any": -5000}, "do not add up to the state total for Black alone or with another race"), ({"state_any": 1}, "for Black alone or with another race"),
+                               ({"county_alone": 1}, "do not add up to the state total for Black alone."), ({"counties": 71}, "has 71 Wisconsin counties, not 72")):
+            said = self.estimates_from(**wrong)
+            self.assertIn("the old numbers were kept", said)
+            self.assertIn(message.rstrip("."), said)
+            self.assertEqual(update_newest.load()["population"], kept)
+            self.assertEqual(raw(), self.start)
 
     def test_an_older_release_is_refused(self):
         self.put_back()

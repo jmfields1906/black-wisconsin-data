@@ -228,10 +228,13 @@ def pep(today):
         row(f"black_{k}_rank", "Rank among metro and micro areas by Black population", mk, 1 + sum(v > s["33340"] for v in s.values()), "rank", pop, "metro")
         row(f"black_{k}_change", "Change in Black population", mk, s["33340"] - s0["33340"], "people", pop, "metro", period=ch)
 
-    # the county file must add up to the state file, or neither is trusted
+    # the county file must add up to the state file for both counts, or neither is trusted
     c = [r for r in rows(F["county"]) if r["AGEGRP"] == "0" and int(r["YEAR"]) == last]
-    if len(c) != 72 or sum(int(r["BA_MALE"]) + int(r["BA_FEMALE"]) for r in c) != tot("alone", end)[W]:
-        raise Stop("Wisconsin's 72 counties do not add up to the state total")
+    if len(c) != 72:
+        raise Stop(f"the county file has {len(c)} Wisconsin counties, not 72")
+    for k, col, pop in (("alone", "BA", "Black alone"), ("any", "BAC", "Black alone or with another race")):
+        if sum(int(r[col + "_MALE"]) + int(r[col + "_FEMALE"]) for r in c) != tot(k, end)[W]:
+            raise Stop(f"Wisconsin's 72 counties do not add up to the state total for {pop}")
     for r in c:
         n = int(r["BA_MALE"]) + int(r["BA_FEMALE"]), int(r["BAC_MALE"]) + int(r["BAC_FEMALE"])
         row("black_alone", "Black population", r["CTYNAME"], n[0], "people", A, "county")
