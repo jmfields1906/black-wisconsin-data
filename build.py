@@ -240,7 +240,8 @@ def newest():
             cells.append(dict(grade(p, e, min(p, 1 - p)), v=up(100 * p, 1), m=up(100 * e, 1)))
         geo = "_".join(x["g"] for x in d["places"])
         rows.append({"t": m["title"], "unit": m["unit"], "who": m["who"], "table": m["table"], "u": f"https://data.census.gov/table/ACSDT1Y{d['year']}.{m['table']}?g={geo}", "c": cells})
-    return {"pop": d["population"], "year": d["year"], "places": [[x["name"], x["kind"]] for x in d["places"]], "rows": rows}
+    return {"pop": d["population"], "year": d["year"], "places": [[x["name"], x["kind"]] for x in d["places"]], "rows": rows,
+            "sources": [s for s in sheet("sources.csv") if s["sections"] == "home page"]}  # kept apart: other programs read the main list by its order
 
 
 def write(data):
@@ -264,7 +265,7 @@ def write(data):
 def data():
     d = census()
     return {"meta": {k: d[k] for k in ("year", "period", "prior", "loans", "loans_prior")}, "topics": TOPICS, "measures": MEASURES, "places": d["places"], "nation": d["nation"],
-            "featured": FEATURED, "published": figures(d["places"]), "diaspora": diaspora(), "sources": sheet("sources.csv")}
+            "featured": FEATURED, "published": figures(d["places"]), "diaspora": diaspora(), "sources": [s for s in sheet("sources.csv") if s["sections"] != "home page"]}
 
 
 def main():

@@ -33,6 +33,12 @@ class Newest(unittest.TestCase):
                 counts = [c["of"][0] for c in m["cells"]]
                 self.assertEqual(counts, sorted(counts, reverse=True), m["title"])
 
+    def test_sources_are_listed_apart_from_the_main_list(self):
+        self.assertEqual(len(self.n["sources"]), 2)
+        with open(os.path.join(build.HERE, "template.html"), encoding="utf-8") as f:
+            page = f.read()
+        self.assertIn("[...D.sources,...NEW.sources]", page)
+
     def test_report_shows_a_change(self):
         new = lambda n: review.now(n).replace("493180", "493181") if n == "newest.json" else review.now(n)
         self.assertIn("| Newest figures on the home page | Population | count | 493180 | 493181 |", review.report(review.now, new, ["newest.json"]))
