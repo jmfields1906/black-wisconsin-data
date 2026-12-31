@@ -101,15 +101,21 @@ def check(labels, name):
         raise Stop(f"the layout of Census table {name} changed")
 
 
+GRADES = ["1st grade", "2nd grade", "3rd grade"] + [f"{n}th grade" for n in range(4, 12)] + ["12th grade, no diploma"]
+BELOW_DIPLOMA = (["no schooling completed", "nursery school", "kindergarten"] + GRADES, ["less than grade 1"] + GRADES)  # up to 2024, and from 2025
+
+
 def schooling(labels):
-    """Lines of table B15003, found by label. The Census Bureau dropped two of them in 2025, so the numbers moved."""
-    t = [""] + [labels.get("B15003", {}).get(i, "").lower() for i in range(1, len(labels.get("B15003", {})) + 1)]
-    at = lambda w: [i for i, x in enumerate(t) if x.startswith(w)]
+    """Lines of table B15003, found by label. The Census Bureau dropped two of them in 2025, so the numbers moved.
+    Every category has to be there, in order. One missing from the middle would make the count too low without any other sign."""
+    x = labels.get("B15003", {})
+    t = [x.get(i, "").lower() for i in range(1, max(x, default=0) + 1)]
+    at = lambda w: [i for i, y in enumerate(t, 1) if y.startswith(w)]
     diploma, bachelor = at("regular high school diploma"), at("bachelor")
-    if (len(t) < 10 or t[1] != "total" or len(diploma) != 1 or len(bachelor) != 1 or not t[2].startswith(("no schooling", "less than grade 1"))
-            or t[diploma[0] - 1] != "12th grade, no diploma" or [x.split()[0] for x in t[bachelor[0]:]] != ["bachelor's", "master's", "professional", "doctorate"]):
+    if (len(diploma) != 1 or len(bachelor) != 1 or t[0] != "total" or t[1:diploma[0] - 1] not in BELOW_DIPLOMA
+            or [y.split()[:1] for y in t[bachelor[0] - 1:]] != [["bachelor's"], ["master's"], ["professional"], ["doctorate"]]):
         raise Stop("the layout of Census table B15003 changed")
-    return {"no diploma": span(2, diploma[0] - 1), "degree": span(bachelor[0], len(t) - 1)}
+    return {"no diploma": span(2, diploma[0] - 1), "degree": span(bachelor[0], len(t))}
 
 
 def total(row, lines):

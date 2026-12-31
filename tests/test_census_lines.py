@@ -22,6 +22,17 @@ class Schooling(unittest.TestCase):
             with self.assertRaises(update.Stop):
                 update.schooling(labels(bad))
 
+    def test_a_missing_middle_category_stops_the_update(self):
+        for text in (UP_TO_2024, FROM_2025):
+            names = text.split(";")
+            for i in range(1, names.index("Regular high school diploma")):
+                gone = names[:i] + names[i + 1:]                       # the category is dropped and the rest move up
+                blank = names[:i] + [""] + names[i + 1:]               # the line is there without a label
+                moved = names[:i] + [names[i + 1], names[i]] + names[i + 2:]
+                for bad in (gone, blank, moved):
+                    with self.subTest(category=names[i]), self.assertRaises(update.Stop):
+                        update.schooling(labels(";".join(bad)))
+
 
 if __name__ == "__main__":
     unittest.main()
