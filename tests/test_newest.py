@@ -39,6 +39,11 @@ class Newest(unittest.TestCase):
             page = f.read()
         self.assertIn("[...D.sources,...NEW.sources]", page)
 
+    def test_topic_boxes_say_which_years_they_cover(self):
+        with open(os.path.join(build.HERE, "template.html"), encoding="utf-8") as f:
+            page = f.read()
+        self.assertIn("Census survey rates in these boxes cover ${D.meta.period.replace('-','–')}. Newer one-year figures are below.", page)
+
     def test_report_shows_a_change(self):
         new = lambda n: review.now(n).replace("493180", "493181") if n == "newest.json" else review.now(n)
         self.assertIn("| Newest figures on the home page | Population | count | 493180 | 493181 |", review.report(review.now, new, ["newest.json"]))
