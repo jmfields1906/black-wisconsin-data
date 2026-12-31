@@ -144,10 +144,30 @@ class Updater(unittest.TestCase):
         next(r for r in rows if r[0] == "acs1.own_black.milwaukee_city")[3] = "31.9"
         self.run_with(rows)
         text = review.report(lambda n: old if n == "newest.json" else review.now(n), review.now, ["newest.json"])
-        self.assertIn("Households that own their home, City of Milwaukee | value | 31.1, 2.9 | 31.9, 2.9 |", text)
+        self.assertIn("Households that own their home, City of Milwaukee | figure, margin and year | 31.1% ±2.9 points, 2025 | 31.9% ±2.9 points, 2025 |", text)
         with open(os.path.join(build.HERE, ".github", "workflows", "refresh.yml"), encoding="utf-8") as f:
             self.assertIn(" newest.json ", next(l for l in f if "git add census.json" in l))
         self.assertIn(FILES[0], update.snapshot())
+
+    def test_a_new_census_year_shows_every_old_figure_next_to_the_new_one(self):
+        self.run_with(checked())
+        old = {n: review.now(n) for n in ("newest.json", "sources.csv")}
+        rows = [[c.replace("2025", "2026") for c in r] for r in checked()]
+        for r in rows:  # made-up 2026 numbers. The margins of the rates stay the same, and must be shown all the same
+            r[3] = str(int(r[3]) + 1000) if r[5] in ("dollars", "people") else f"{float(r[3]) + 1:.1f}"
+        self.run_with(rows, 2026)
+        text = review.report(lambda n: old.get(n) or review.now(n), review.now, ["newest.json", "sources.csv"])
+        for r, new in zip(checked(), rows):
+            if not r[0].startswith("acs1"):
+                self.assertIn(f"| Population | count | {r[3]} | {new[3]} |", text)
+                self.assertIn("July 1, 2025 Census Population Estimates | Black alone or in combination, July 1, 2026 Census Population Estimates |", text)
+                continue
+            show = lambda x, y: f"${int(x[3]):,} ±${int(x[4]):,}, {y}" if x[5] == "dollars" else f"{x[3]}% ±{x[4]} points, {y}"
+            self.assertIn(f"| {show(r, 2025)} | {show(new, 2026)} |", text)
+        self.assertEqual(text.count("| figure, margin and year |"), 20)
+        self.assertIn(" 0 added, 0 removed.", text.split("Longer tables")[1])
+        self.assertNotIn("### Removed", text)
+        self.assertNotIn("### Added", text)
 
 
 if __name__ == "__main__":

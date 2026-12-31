@@ -55,6 +55,13 @@ def put(out, table, row, cells):
     out[table, name] = {c: text(v) for c, v in cells.items()}
 
 
+def newest(unit, cell, year):
+    """A home page figure with its margin and year in one cell, so a new Census year shows all three, old next to new."""
+    if "value" not in cell:  # versions that kept the Census counts instead
+        return f"{cell}, {year}"
+    return "{} ±{}, {}".format(*(f"${x:,}" if unit == "$" else f"{x}{s}" for x, s in zip(cell["value"], ("%", " points"))), year)
+
+
 def longer(read):
     """Every row of the longer tables on the topic pages: (table, row) to its cells."""
     out, L, M, P = {}, *(json.loads(read(n)) for n in ("lists.json", "more.json", "people.json"))
@@ -84,7 +91,7 @@ def longer(read):
     put(out, "Newest figures on the home page", "Population", N["population"])
     for m in N["measures"]:
         for p, c in zip(N["places"], m["cells"]):
-            put(out, f"Newest figures on the home page, {N['year']}", f"{m['title']}, {p['name']}", {k: c[k] for k in c})
+            put(out, "Newest figures on the home page", f"{m['title']}, {p['name']}", {"figure, margin and year": newest(m["unit"], c, N["year"])})
     for r in csv.DictReader(io.StringIO(read("sources.csv"))):  # the date of the last update always moves, so it is left out
         put(out, "Sources page", f"{r['source']}: {r['what it gives']}", {k: v for k, v in r.items() if k and k not in ("source", "what it gives", "last updated")})
     return out
