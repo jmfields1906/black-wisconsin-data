@@ -77,6 +77,14 @@ def longer(read):
     put(out, "Years covered", "Jobs, citizenship, children and languages", {"period": P["period"]})
     for s in json.loads(read("trials.json"))["studies"]:
         put(out, "Health studies looking for volunteers", f"{s[0]}, {s[1]}", {"details": s[2:]})
+    try:
+        N = json.loads(read("newest.json"))
+    except (OSError, subprocess.CalledProcessError):  # versions before this file was added
+        N = {"population": {}, "year": "", "places": [], "measures": []}
+    put(out, "Newest figures on the home page", "Population", N["population"])
+    for m in N["measures"]:
+        for p, c in zip(N["places"], m["cells"]):
+            put(out, f"Newest figures on the home page, {N['year']}", f"{m['title']}, {p['name']}", {k: c[k] for k in c})
     for r in csv.DictReader(io.StringIO(read("sources.csv"))):  # the date of the last update always moves, so it is left out
         put(out, "Sources page", f"{r['source']}: {r['what it gives']}", {k: v for k, v in r.items() if k and k not in ("source", "what it gives", "last updated")})
     return out
