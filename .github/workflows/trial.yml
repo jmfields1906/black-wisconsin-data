@@ -1,0 +1,44 @@
+name: Trial, save the sources and replay the live release
+on:
+  push:
+    branches: [trial-source-archive]
+permissions:
+  contents: read
+env:
+  TZ: America/Chicago
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: 2539500c0c7a316bb888151cdd319c50e0e05412
+          path: release
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.16'
+      - name: Capture
+        run: python quality-of-life/replay/capture_sources.py release/quality-of-life 2539500c0c7a316bb888151cdd319c50e0e05412 2026-12-31 archive
+      - name: Sizes
+        if: always()
+        run: |
+          du -sh archive; ls -lS archive/sources | head -40
+          tar czf a.tgz archive; ls -l a.tgz; tar cJf a.txz archive; ls -l a.txz
+          sed 's/^/MANIFEST:/' archive/manifest.json
+      - name: Replay
+        run: python quality-of-life/replay/replay_release.py release/quality-of-life archive/manifest.json
+      - name: Replay as if it were 2028
+        run: |
+          sudo apt-get install -y faketime >/dev/null
+          faketime '2028-03-01' python quality-of-life/replay/replay_release.py release/quality-of-life archive/manifest.json
+      - name: Alfred's original command as if it were 2027
+        run: |
+          python - <<'X'
+          import json; m=json.load(open('archive/manifest.json')); json.dump(m,open('archive/m2.json','w'))
+          X
+          faketime '2027-01-02' python alfred_replay.py release/quality-of-life archive/m2.json || echo "ORIGINAL COMMAND FAILED"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sources
+          path: archive
