@@ -1,0 +1,363 @@
+{
+ "python_version": "3.12.15",
+ "build_date": "2026-12-31",
+ "requests": [
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2026/table-based-SF/data/5YRData/acsdt5y2026-b19013b.dat",
+   "limit": 200,
+   "status": "unavailable",
+   "retrieved_utc": "2027-01-01T05:50:42+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/5YRData/acsdt5y2025-b19013b.dat",
+   "limit": 200,
+   "status": "unavailable",
+   "retrieved_utc": "2027-01-01T05:50:42+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013b.dat",
+   "limit": 200,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:42+00:00",
+   "file": "files/ebfe126a007eb71e21ab7333b8296733902d29e71c347552040ea5ac76f03a56",
+   "sha256": "ebfe126a007eb71e21ab7333b8296733902d29e71c347552040ea5ac76f03a56",
+   "bytes": 201
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:42+00:00",
+   "file": "files/5b46f4af873744a415c4974204010db976e2a61ff916674732f81c496a6b517d",
+   "sha256": "5b46f4af873744a415c4974204010db976e2a61ff916674732f81c496a6b517d",
+   "bytes": 5622840
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013b.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:42+00:00",
+   "file": "files/e217b0f2f63049099305d5952daaf627eeed1cb833ca1a8d082dbe11e5943ed6",
+   "sha256": "e217b0f2f63049099305d5952daaf627eeed1cb833ca1a8d082dbe11e5943ed6",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013h.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:43+00:00",
+   "file": "files/6932012b27b8c8aeb267ff1ae15a0c0a52ca7997e4d3908438de4ec635607d13",
+   "sha256": "6932012b27b8c8aeb267ff1ae15a0c0a52ca7997e4d3908438de4ec635607d13",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003b.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:43+00:00",
+   "file": "files/679832e636c9f55692a8fb9f31e28bded676fa730fabd649700f18a02bfa68cc",
+   "sha256": "679832e636c9f55692a8fb9f31e28bded676fa730fabd649700f18a02bfa68cc",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003h.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:43+00:00",
+   "file": "files/d5c0eb587fc1688291a50ec21058a071541bb671c6213a312760567cb7c4bc13",
+   "sha256": "d5c0eb587fc1688291a50ec21058a071541bb671c6213a312760567cb7c4bc13",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001b.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:43+00:00",
+   "file": "files/3e974a3863ef2c64d7cbc1a11bbc533c834f7fef58ee331f1c613ef0e57c3127",
+   "sha256": "3e974a3863ef2c64d7cbc1a11bbc533c834f7fef58ee331f1c613ef0e57c3127",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001h.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:44+00:00",
+   "file": "files/4c2c8fb79d408296792fa1c8e8debfa09b02bc5c66b7f47560f8756037baabe1",
+   "sha256": "4c2c8fb79d408296792fa1c8e8debfa09b02bc5c66b7f47560f8756037baabe1",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c23002b.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:44+00:00",
+   "file": "files/8cf1cd4c786c30a81475fb5a8b1701e77c8f29fd8f2abcdf3461e7f477d20e19",
+   "sha256": "8cf1cd4c786c30a81475fb5a8b1701e77c8f29fd8f2abcdf3461e7f477d20e19",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c23002h.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:44+00:00",
+   "file": "files/6d9c11dc241ce01943c02ac5ea446ec001cacb992c57003f4a6ebf0751c4b6c2",
+   "sha256": "6d9c11dc241ce01943c02ac5ea446ec001cacb992c57003f4a6ebf0751c4b6c2",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c15002b.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:44+00:00",
+   "file": "files/e7e6907cee82c46d0832d711406297634e20290c906ed6733d5e958742a219c4",
+   "sha256": "e7e6907cee82c46d0832d711406297634e20290c906ed6733d5e958742a219c4",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c15002h.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:44+00:00",
+   "file": "files/935f703cdb01c86e0979ec2ed9ef1ab7c57d4142644352f9a65b79c5030b4937",
+   "sha256": "935f703cdb01c86e0979ec2ed9ef1ab7c57d4142644352f9a65b79c5030b4937",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c27001b.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:44+00:00",
+   "file": "files/80df4307ce03ff4d3ea487d1f2ca92d788ad58b31a562006bf0697a39cd3578f",
+   "sha256": "80df4307ce03ff4d3ea487d1f2ca92d788ad58b31a562006bf0697a39cd3578f",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c27001h.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:44+00:00",
+   "file": "files/4a1beebfa0dbe03295499d2a94d5cfddb3cd8c646e3a1b9864871b31a0adef35",
+   "sha256": "4a1beebfa0dbe03295499d2a94d5cfddb3cd8c646e3a1b9864871b31a0adef35",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b02009.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:45+00:00",
+   "file": "files/608642b72ee9a23a2d80b81bedcec362fbab02c2befb05fa801dd71112cbbafb",
+   "sha256": "608642b72ee9a23a2d80b81bedcec362fbab02c2befb05fa801dd71112cbbafb",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b03002.dat",
+   "limit": 6000000,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:45+00:00",
+   "file": "files/2dfd8660a528d383a180f5e3a8b62eb2b696602f6966e2487344b5255f176ccb",
+   "sha256": "2dfd8660a528d383a180f5e3a8b62eb2b696602f6966e2487344b5255f176ccb",
+   "bytes": 6000001
+  },
+  {
+   "url": "https://apps.bea.gov/regional/zip/SARPP.zip",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:45+00:00",
+   "file": "files/41de98591cd98b9b89127f576c62ccfc39a23847ade62b97d2db33997bfb492e",
+   "sha256": "41de98591cd98b9b89127f576c62ccfc39a23847ade62b97d2db33997bfb492e",
+   "bytes": 40979
+  },
+  {
+   "url": "https://bjs.ojp.gov/document/p26st.zip",
+   "limit": 200,
+   "status": "unavailable",
+   "retrieved_utc": "2027-01-01T05:50:45+00:00"
+  },
+  {
+   "url": "https://bjs.ojp.gov/document/p25st.zip",
+   "limit": 200,
+   "status": "unavailable",
+   "retrieved_utc": "2027-01-01T05:50:45+00:00"
+  },
+  {
+   "url": "https://bjs.ojp.gov/document/p24st.zip",
+   "limit": 200,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:46+00:00",
+   "file": "files/20d72cc4aab7500a864e0e3c60c7190587a4a27efa667de7a458193882de4130",
+   "sha256": "20d72cc4aab7500a864e0e3c60c7190587a4a27efa667de7a458193882de4130",
+   "bytes": 46030
+  },
+  {
+   "url": "https://bjs.ojp.gov/document/p23st.zip",
+   "limit": 200,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:46+00:00",
+   "file": "files/a6ae4ea7ee82ebd89c57c176e9c78997514d19e8bd676db1cb1e562998ecf3c1",
+   "sha256": "a6ae4ea7ee82ebd89c57c176e9c78997514d19e8bd676db1cb1e562998ecf3c1",
+   "bytes": 201
+  },
+  {
+   "url": "https://bjs.ojp.gov/document/p23st.zip",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:46+00:00",
+   "file": "files/8c34e9d02069d6824544963ad31ce28b5404d3c58816e7f1fded240ccfc5ceac",
+   "sha256": "8c34e9d02069d6824544963ad31ce28b5404d3c58816e7f1fded240ccfc5ceac",
+   "bytes": 57377
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/cps/tables/p20/",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:46+00:00",
+   "file": "files/4eee8673202645430b161fb38be8abe6326caacaec6c3a523659edafa2b68044",
+   "sha256": "4eee8673202645430b161fb38be8abe6326caacaec6c3a523659edafa2b68044",
+   "bytes": 21361
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/cps/tables/p20/587/",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:46+00:00",
+   "file": "files/f1b675d32ad9971fa5baf63412c9fbf527fb8e754e9112a6b32d6e9d21409cd8",
+   "sha256": "f1b675d32ad9971fa5baf63412c9fbf527fb8e754e9112a6b32d6e9d21409cd8",
+   "bytes": 21351
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/cps/tables/p20/587/vote04b_2024.xlsx",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:46+00:00",
+   "file": "files/fa33c7db6986e49eab1b1930fa1e9bd64f966b9be74a056d0e237cbc1431155b",
+   "sha256": "fa33c7db6986e49eab1b1930fa1e9bd64f966b9be74a056d0e237cbc1431155b",
+   "bytes": 61561
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/abs/data/2026/AB2600CSA01.zip",
+   "limit": 200,
+   "status": "unavailable",
+   "retrieved_utc": "2027-01-01T05:50:46+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/abs/data/2025/AB2500CSA01.zip",
+   "limit": 200,
+   "status": "unavailable",
+   "retrieved_utc": "2027-01-01T05:50:46+00:00"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/abs/data/2024/AB2400CSA01.zip",
+   "limit": 200,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:47+00:00",
+   "file": "files/8e20c9d0f7a1afcccbbc7559ad0e530ea025f3e3e95d927a1619aa34ccf831b5",
+   "sha256": "8e20c9d0f7a1afcccbbc7559ad0e530ea025f3e3e95d927a1619aa34ccf831b5",
+   "bytes": 201
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/abs/data/2024/AB2400CSA01.zip",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:47+00:00",
+   "file": "files/48ef1ad1fe39958ed72625277e5b9b92bcf472ccad3eec95160b49f29f229812",
+   "sha256": "48ef1ad1fe39958ed72625277e5b9b92bcf472ccad3eec95160b49f29f229812",
+   "bytes": 76138568
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:54+00:00",
+   "file": "files/c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+   "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+   "bytes": 113954
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=2015:2026",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:54+00:00",
+   "file": "files/d39a6143008fca8c1d5eefd457d7f26a5b23928bfd1a7d33d39ecab7071900a8",
+   "sha256": "d39a6143008fca8c1d5eefd457d7f26a5b23928bfd1a7d33d39ecab7071900a8",
+   "bytes": 666548
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.IMRT.IN?format=json&per_page=20000&date=2015:2026",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:54+00:00",
+   "file": "files/c0a7cdc86a47231a83825d2372d45e295204479566c78857a3bc3c75e0c9d29a",
+   "sha256": "c0a7cdc86a47231a83825d2372d45e295204479566c78857a3bc3c75e0c9d29a",
+   "bytes": 675104
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SH.STA.MMRT?format=json&per_page=20000&date=2015:2026",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:54+00:00",
+   "file": "files/b317935affe951558ff7a67b8b1e35efa454e99a7784807697f4069bc78c1b12",
+   "sha256": "b317935affe951558ff7a67b8b1e35efa454e99a7784807697f4069bc78c1b12",
+   "bytes": 723823
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GNP.PCAP.PP.CD?format=json&per_page=20000&date=2015:2026",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:54+00:00",
+   "file": "files/7d7a5480d76de8841a4853f7e51a863ef516c5848d99fa09bcbeadd9fb3540aa",
+   "sha256": "7d7a5480d76de8841a4853f7e51a863ef516c5848d99fa09bcbeadd9fb3540aa",
+   "bytes": 685604
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SL.EMP.TOTL.SP.ZS?format=json&per_page=20000&date=2015:2026",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:54+00:00",
+   "file": "files/9b29312779380348692c618cdb8c223cb3cb505d647ef983b3b656a3b60e734d",
+   "sha256": "9b29312779380348692c618cdb8c223cb3cb505d647ef983b3b656a3b60e734d",
+   "bytes": 758254
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/all/indicator/VC.IHR.PSRC.P5?format=json&per_page=20000&date=2015:2026",
+   "limit": null,
+   "status": "ok",
+   "retrieved_utc": "2027-01-01T05:50:54+00:00",
+   "file": "files/0a4322cd1e11d6c3cba2dd22f6e985e88b5527fdb814a42ad4bd1ed18daa656e",
+   "sha256": "0a4322cd1e11d6c3cba2dd22f6e985e88b5527fdb814a42ad4bd1ed18daa656e",
+   "bytes": 673350
+  }
+ ],
+ "expected": {
+  "state_scores.csv": "6e687d76e0ae793683fda125d040d42e61f2d36c7cd081cb2da7cba418e7087d",
+  "state_inputs.csv": "e203eccf0cd56e26bd14a2f460dbbe9e411afb4a7144424c46f66489dacaa8e8",
+  "places.json": "1f277e4b294176d4c5570350aaf6fd4d0de8a562dbf7f572cba71add0dc20b00"
+ },
+ "provenance": "Fresh downloads recorded 2027-01-01 UTC (2026-12-31 Chicago). Not the original release job bytes. Rebuilt outputs are byte-identical to the pinned commit.",
+ "commit": "2539500c0c7a316bb888151cdd319c50e0e05412",
+ "pinned_files": {
+  "quality-of-life/AMENDMENTS.md": "7cf9308aeb5317a383326e6c8792afea8cb014cc7a6b78ac7528eedcf097cd2a",
+  "quality-of-life/README.md": "926f80408fea780af08a8fc8307c170ae261c2ef614d25d3fb7dfa7dfb8db1a1",
+  "quality-of-life/SCORING_MARKS.md": "d7ea47e51b9d8b469df24af95dae1d33516f0221b2545cc2fac6b044cccbe843",
+  "quality-of-life/build_index.py": "e7fdd5b284ae1c2770cf2976d66e079525afbaa547894c6caf965d1aab9fefca",
+  "quality-of-life/chooser.js": "68afd5a49a88e1f063c33f54f3b0dd745a0809582ce0bfc3d2a8de05086ac218",
+  "quality-of-life/data/county_health_rankings_states_final_edition.csv": "65eb1f7651b83a7a8426ca3e4054413496dd18871aed35efa8c589d1d90aaea9",
+  "quality-of-life/data/fra_black_residents_2022.csv": "7a3845dd7e9db01509c917fea9b90a4a5cb377f05d20beb064f6c36d244708e9",
+  "quality-of-life/data/releases.json": "d83ec2bae91e188bfb89f13e23fb736ea6b354bdcb9c8b1809df012362089a69",
+  "quality-of-life/places.json": "1f277e4b294176d4c5570350aaf6fd4d0de8a562dbf7f572cba71add0dc20b00",
+  "quality-of-life/robustness.py": "995d775ab8ecfe42c2ac106641a625c2921d7b369a171ea3cbe8511678f4989d",
+  "quality-of-life/robustness_results.json": "210796430bcc09ba7e0f199d538718379df8ddf1246d69847af0ac62ba547570",
+  "quality-of-life/rules.json": "070082b9ce16458a702838ed155593284df5383f22968f3690c0648907c44eaa",
+  "quality-of-life/rules.sha256": "69e4ff896fc9f61c316b995741990114caf523617d06f62011de7d736d320882",
+  "quality-of-life/rules_world.json": "3ad28e987f1f7f2045f74691efc9e9dc6fa419cd6545cd739dd126473945eb7c",
+  "quality-of-life/sources.csv": "15e7f2341f34086db08593eef702ae34084936c7056248c938488f37493d1e85",
+  "quality-of-life/state_inputs.csv": "e203eccf0cd56e26bd14a2f460dbbe9e411afb4a7144424c46f66489dacaa8e8",
+  "quality-of-life/state_scores.csv": "6e687d76e0ae793683fda125d040d42e61f2d36c7cd081cb2da7cba418e7087d",
+  "quality-of-life/template.html": "acab421a9912c9fd13fc98b040cfa6127185e12698be2477feb36cb1237d16f2",
+  "quality-of-life/test_all.py": "6eabd343e7d293026a1d92b4fa2ea4de77b51b4d72352be34eb941e8505c7d66",
+  "quality-of-life/test_plan.json": "f13bd50cb33322b30e0748fcf0b001306517d992626e714e13c820915f568b90",
+  "quality-of-life/test_plan.sha256": "a4cbd622c28d6443788bf86804ebd2c040ccc8bb1b5fe8991578514cee293f1d",
+  "quality-of-life/turnout_test.csv": "7601b3679cd915cdc068f4bdbf12e2b1fe16631ef7cdd2322632bd1e706f957a",
+  "quality-of-life/white_benchmarks.csv": "df6b017ce5445df811e82a3fb3f3226dbbdb46616cf64086a5caf886056be365",
+  "quality-of-life/world_measures.csv": "23e7698a386c49df774da368a851178b9b7a7e00f8012b15ad0607c246ddde95"
+ }
+}
