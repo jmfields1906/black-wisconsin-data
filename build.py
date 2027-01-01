@@ -65,7 +65,8 @@ def up(x, digits):
 
 
 def grade(v, moe, floor=None):
-    if v is None or moe is None or (floor or v) <= 0:
+    # A margin of zero means the Census Bureau could not measure one, such as when all 3 households counted own their home.
+    if not v or not moe or moe < 0 or (floor or v) <= 0:
         return {"v": v or 0, "m": moe or 0, "q": "low"}
     cv = moe / 1.645 / (floor or v)
     return {"v": v, "m": moe, "q": "ok" if cv <= .15 else "care" if cv <= .30 else "low"}
