@@ -217,6 +217,11 @@ def points(rule, v):
     return max(0.0, min(100.0, 100 * (v - rule["zero"]) / (rule["hundred"] - rule["zero"])))
 
 
+def too_wide(R, i, margin):
+    """Checked on the full figure, before any rounding. A margin exactly at the limit is scored."""
+    return 100 * margin / abs(R["inputs"][i]["hundred"] - R["inputs"][i]["zero"]) > R["max_margin_in_points"]
+
+
 def index(R, which, vals):
     """Average within each part, then across parts. None if any part has under half its inputs."""
     parts = {}
@@ -312,7 +317,7 @@ def main():
             ok = t is not None
             if not ok and not note:
                 note = "Not published for both elections." if i == "voted" else "Not published for this state."
-            if ok and 100 * t[1] / abs(r["hundred"] - r["zero"]) > R["max_margin_in_points"]:
+            if ok and too_wide(R, i, t[1]):
                 ok, note = False, "Published, but the margin of error is too wide to score."
             if ok and i == "prison":
                 note = flags[s]

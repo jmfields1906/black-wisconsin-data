@@ -74,28 +74,5 @@ for _ in range(5000):
 g = lambda L: f"{sorted(L)[int(.05*len(L))]} to {sorted(L)[int(.95*len(L))]}"
 out["shifted"] = {"A": {s: g(ra[s]) for s in o0[:5] + o0[-5:]}, "WI_last_share": sum(x == 51 for x in ra["WI"]) / 5000, "HI_first_share": sum(x == 1 for x in ra["HI"]) / 5000,
                   "combined": {s: g(rc[s]) for s in sorted(rc, key=lambda s: sum(rc[s]))}, "MD_combined_first_share": sum(x == 1 for x in rc["MD"]) / 5000}
-# turnout
-old = {}; st = ""
-for r in b.sheet(b.get("https://www2.census.gov/programs-surveys/cps/tables/p20/585/table04b.xlsx")):
-    st = (r.get("A") or st).strip(); s = b.AB.get(st.title().replace(" Of ", " of "))
-    if s and (r.get("B") or "").strip() == "Black alone":
-        try: old[s] = float(r["M"]), float(r["N"])
-        except (KeyError, ValueError): pass
-rows, v2 = [], {s: dict(val[s]) for s in val}
-for s in sorted(val):
-    n = moe[s].get("voted"); o = old.get(s); v2[s].pop("voted", None)
-    m = ((n[0] + o[0]) / 2, math.hypot(n[1], o[1]) / 2) if n and o else None
-    ok = bool(m) and 2 * m[1] <= R["max_margin_in_points"]
-    if ok: v2[s]["voted"] = m[0]
-    rows.append([b.NAME[s], s, *(o or (b.NA,) * 2), *(n or (b.NA,) * 2), *([f"{x:.1f}" for x in m] if m else (b.NA,) * 2), "yes" if "voted" in val[s] else "no", "yes" if ok else "no"])
-def comb(v): return {s: b.together(b.index(R, "A", v[s]), b.index(R, "B", v[s]), .5) for s in v if b.index(R, "B", v[s]) is not None}
-c0, c1 = comb(val), comb(v2); q0, q1 = order(c0), order(c1); same = [s for s in q1 if s in c0]
-both_ok = [s for s in val if "voted" in val[s] and "voted" in v2[s]]
-out["turnout"] = {"covered_before": len(c0), "covered_after": len(c1), "added": sorted(set(c1) - set(c0)), "lost": sorted(set(c0) - set(c1)), "WI": [r for r in rows if r[1] == "WI"][0],
-                  "WI_combined": c1.get("WI"), "WI_rank": q1.index("WI") + 1 if "WI" in c1 else None, "first": f(q1[:5], c1), "last": f(q1[-4:], c1),
-                  "largest_rank_change_same_states": max(((abs(q0.index(s) - same.index(s)), s) for s in same)) if len(same) == len(q0) else "n/a",
-                  "median_margin_before": sorted(moe[s]["voted"][1] for s in both_ok)[len(both_ok) // 2], "median_margin_after": round(sorted(math.hypot(moe[s]["voted"][1], old[s][1]) / 2 for s in both_ok)[len(both_ok) // 2], 1)}
-with open(P("turnout_test.csv"), "w", newline="") as fh:
-    w = csv.writer(fh); w.writerow("state,code,turnout_2020,margin_2020,turnout_2024,margin_2024,pooled_test,pooled_margin,scored_now,scored_if_pooled".split(",")); w.writerows(rows)
 json.dump(out, open(P("robustness_results.json"), "w"), indent=1)
 print(json.dumps(out))

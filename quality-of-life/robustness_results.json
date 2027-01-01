@@ -89,7 +89,7 @@
   "first": null,
   "last": null
  },
- "combined_places_with_all_12": 25,
+ "combined_places_with_all_12": 30,
  "combined_missing": {
   "CT": [
    "prison"
@@ -170,13 +170,13 @@
    "MD",
    "NJ",
    "DE",
-   "MA",
-   "VA"
+   "VA",
+   "MN"
   ],
   "combined_last": [
-   "KY",
-   "LA",
-   "AR"
+   "OK",
+   "AR",
+   "WI"
   ],
   "WI_A_rank": 51,
   "HI_A_rank": 1
@@ -197,13 +197,13 @@
   "combined_first": [
    "MD",
    "NJ",
-   "DE",
    "VA",
-   "MA"
+   "DE",
+   "CA"
   ],
   "combined_last": [
-   "LA",
-   "KY",
+   "OK",
+   "WI",
    "AR"
   ],
   "WI_A_rank": 51,
@@ -227,78 +227,38 @@
   "combined": {
    "MD": "1 to 1",
    "NJ": "2 to 3",
-   "DE": "2 to 6",
-   "MA": "2 to 5",
    "VA": "3 to 5",
-   "NY": "5 to 7",
-   "GA": "6 to 8",
-   "CA": "7 to 8",
-   "NC": "9 to 10",
-   "TX": "10 to 12",
-   "FL": "10 to 13",
-   "PA": "12 to 16",
-   "SC": "12 to 16",
-   "CT": "10 to 21",
-   "DC": "10 to 21",
-   "MS": "12 to 18",
-   "NV": "14 to 17",
-   "KS": "16 to 20",
-   "IL": "17 to 21",
-   "MI": "18 to 21",
-   "OH": "17 to 22",
-   "TN": "20 to 23",
-   "AL": "22 to 23",
-   "MO": "23 to 27",
-   "KY": "24 to 27",
-   "LA": "24 to 27",
-   "IN": "25 to 27",
-   "AR": "28 to 28"
+   "DE": "2 to 7",
+   "NY": "4 to 7",
+   "MN": "4 to 8",
+   "GA": "6 to 10",
+   "MA": "4 to 13",
+   "CA": "7 to 11",
+   "WA": "8 to 12",
+   "CT": "5 to 15",
+   "AZ": "8 to 13",
+   "NC": "10 to 13",
+   "TX": "13 to 16",
+   "FL": "14 to 16",
+   "DC": "13 to 22",
+   "PA": "16 to 18",
+   "MS": "16 to 21",
+   "SC": "16 to 22",
+   "NV": "17 to 21",
+   "TN": "19 to 21",
+   "IL": "21 to 25",
+   "KS": "21 to 25",
+   "MI": "22 to 25",
+   "OH": "24 to 27",
+   "MO": "25 to 28",
+   "AL": "25 to 28",
+   "KY": "26 to 28",
+   "IN": "29 to 30",
+   "LA": "29 to 30",
+   "OK": "31 to 31",
+   "AR": "32 to 32",
+   "WI": "33 to 33"
   },
   "MD_combined_first_share": 1.0
- },
- "turnout": {
-  "covered_before": 28,
-  "covered_after": 33,
-  "added": [
-   "AZ",
-   "MN",
-   "OK",
-   "WA",
-   "WI"
-  ],
-  "lost": [],
-  "WI": [
-   "Wisconsin",
-   "WI",
-   43.5,
-   12.0,
-   48.0,
-   15.5,
-   "45.8",
-   "9.8",
-   "no",
-   "yes"
-  ],
-  "WI_combined": 28.75821551080559,
-  "WI_rank": 33,
-  "first": [
-   "MD 61.4",
-   "NJ 56.4",
-   "DE 54.3",
-   "VA 53.9",
-   "NY 52.7"
-  ],
-  "last": [
-   "LA 37.8",
-   "OK 33.4",
-   "AR 31.5",
-   "WI 28.8"
-  ],
-  "largest_rank_change_same_states": [
-   4,
-   "TN"
-  ],
-  "median_margin_before": 7.5,
-  "median_margin_after": 4.7
  }
 }
