@@ -95,7 +95,9 @@ Ordered by the shared score: income, poverty, jobs, homeownership, bachelor's de
 
 Close scores should not be read as real differences. The ranges reflect survey error only, not the choice of measures or marks.
 
-**What can be said about Wisconsin:** "Among the 41 places with all eight material measures, Wisconsin scores lowest for Black residents." The page must also say it is 47th of 51 on the six shared measures.
+**What can be said about Wisconsin:** "Among the 41 places with all eight material measures, Wisconsin scores lowest for Black residents." The page must also say it is 47th of 51 on the six shared measures, likely 45th to 49th.
+
+**How the likely place is worked out:** the build redraws every state's six figures 4,000 times within their published margins of error, rescores all 51 places each time and ranks them. The likely place leaves out the lowest 5 percent and highest 5 percent of Wisconsin's results. The score range, 46.0 to 47.5, comes from the same runs. These are two different things: one is a range of scores, the other a range of places. Neither covers changes to the measures or marks.
 
 **What can be said about Maryland:** it has the highest combined score of the 28 places that have one. It also leads among the 25 with all 12 measures, and when prison is left out for all 28. Those two checks were added after the test plan was locked.
 

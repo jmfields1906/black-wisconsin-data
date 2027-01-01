@@ -326,7 +326,7 @@ def main():
     sb, sw = ({s: index(RS, "A", {i: d[s][i] for i in shared}) for s in NAME} for d in (B, w_all))
     srank = {s: 1 + sum(sb[t] > sb[s] for t in NAME) for s in NAME}
     both = [s for s in NAME if a[s] is not None and b[s] is not None]
-    rng, sim = random.Random(R["seed"]), {s: {"A": [], "B": [], "C": [], "S": [], "rank": {w: [] for w in R["weights_shown"]}} for s in NAME}
+    rng, sim = random.Random(R["seed"]), {s: {"A": [], "B": [], "C": [], "S": [], "Srank": [], "rank": {w: [] for w in R["weights_shown"]}} for s in NAME}
     for _ in range(R["simulations"]):
         ab = {}
         for s in NAME:
@@ -337,6 +337,8 @@ def main():
             sim[s]["S"].append(index(RS, "A", d))
             sim[s]["A"].append(ab[s][0]); sim[s]["B"].append(ab[s][1])
             sim[s]["C"].append(together(*ab[s], .5))
+        for n, s in enumerate(sorted(NAME, key=lambda s: -sim[s]["S"][-1]), 1):
+            sim[s]["Srank"].append(n)
         for w, x in R["weights_shown"].items():
             for n, s in enumerate(sorted(both, key=lambda s: -together(*ab[s], x)), 1):
                 sim[s]["rank"][w].append(n)
@@ -350,7 +352,7 @@ def main():
         out.append([NAME[s], s, f1(a[s]), *lohi(S["A"]), f1(b[s]), *lohi(S["B"]), *[f1(together(a[s], b[s], x)) for x in R["weights_shown"].values()], *lohi(S["C"]),
                     f"{min(q(S['rank'][w], .05) for w in S['rank'])} to {max(q(S['rank'][w], .95) for w in S['rank'])} of {len(both)}" if allr else NA,
                     f1(W[s]), f1(None if W[s] is None or a[s] is None else W[s] - a[s]), sum(v is not None for v in used[s].values()), len(R["inputs"]), f"{pop[s]['any']:.0f}", flags[s], today, "proposed",
-                    f1(sb[s]), *lohi(S["S"]), srank[s], f1(sw[s]), f1(sw[s] - sb[s]), "; ".join(shared)])
+                    f1(sb[s]), *lohi(S["S"]), srank[s], f"{q(S['Srank'], .05)} to {q(S['Srank'], .95)} of {len(NAME)}", f1(sw[s]), f1(sw[s] - sb[s]), "; ".join(shared)])
     G, world = globe(RW)
     us = [{"name": NAME[s], "code": s, "black_residents": round(pop[s]["any"]), "note": flags[s],
            "measures": {i: {"value": round(v[0], 1), "points": round(points(R["inputs"][i], v[0]), 1), "period": SRC[i][0],
@@ -361,7 +363,7 @@ def main():
         raise Stop("a source went back to an older release")
     files = {"state_scores.csv": (["state", "code", "index_a_material", "a_low", "a_high", "index_b_safety_voice_ownership", "b_low", "b_high", "combined_50_50", "combined_70_30", "combined_30_70",
              "combined_low", "combined_high", "likely_rank_range_all_weights", "index_a_white_residents", "index_a_gap", "inputs_scored", "inputs_total", "black_residents_alone_or_with_another_race", "note", "retrieved", "status",
-             "same_measures_score", "same_measures_low", "same_measures_high", "same_measures_order_of_51", "same_measures_white_residents", "same_measures_gap", "same_measures_used"], out),
+             "same_measures_score", "same_measures_low", "same_measures_high", "same_measures_order_of_51", "same_measures_likely_place", "same_measures_white_residents", "same_measures_gap", "same_measures_used"], out),
              "state_inputs.csv": (["state", "code", "index", "part", "measure", "value", "margin_of_error_90", "unit", "population", "period", "link", "points_0_to_100", "note", "retrieved", "status"], inputs),
              "world_measures.csv": (["country", "code", "region", "measure", "value", "unit", "year", "population", "link", "note", "status"], G)}
     for n, (h, rows) in files.items():
