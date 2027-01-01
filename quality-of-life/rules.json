@@ -1,0 +1,23 @@
+{
+ "version": "1.1-proposed", "locked": "2026-12-31", "amended": "2026-12-31, amendment 1, see AMENDMENTS.md",
+ "inputs": {
+  "income":        {"index":"A","part":"Money","name":"Median household income, adjusted for state prices","unit":"dollars","zero":20000,"hundred":100000},
+  "poverty":       {"index":"A","part":"Money","name":"People below the poverty line","unit":"percent","zero":40,"hundred":5},
+  "employment":    {"index":"A","part":"Money","name":"People age 16 to 64 with a job","unit":"percent","zero":40,"hundred":85},
+  "homeowners":    {"index":"A","part":"Home and school","name":"Households that own their home","unit":"percent","zero":10,"hundred":80},
+  "bachelors":     {"index":"A","part":"Home and school","name":"Adults 25 and over with a bachelor's degree or higher","unit":"percent","zero":5,"hundred":50},
+  "life":          {"index":"A","part":"Health","name":"Life expectancy at birth","unit":"years","zero":65,"hundred":85},
+  "infant":        {"index":"A","part":"Health","name":"Infant deaths per 1,000 births","unit":"per 1,000","zero":15,"hundred":2},
+  "uninsured":     {"index":"A","part":"Health","name":"People with no health insurance","unit":"percent","zero":30,"hundred":0},
+  "homicide":      {"index":"B","part":"Safety and justice","name":"Homicide deaths per 100,000","unit":"per 100,000","zero":65,"hundred":0},
+  "prison":        {"index":"B","part":"Safety and justice","name":"People in prison per 100,000","unit":"per 100,000","zero":3100,"hundred":50},
+  "voted":         {"index":"B","part":"Voice","name":"Adult citizens who said they voted","unit":"percent","zero":30,"hundred":80},
+  "firms":         {"index":"B","part":"Ownership","name":"Black-owned firms with employees, per 1,000 Black residents","unit":"per 1,000","zero":0,"hundred":30}
+ },
+ "max_margin_in_points": 25,
+ "min_share_of_inputs_per_part": 0.5,
+ "prison_unknown_race_flag_percent": 5,
+ "prison_not_comparable": ["AK","CT","DE","HI","RI","VT","DC"],
+ "weights_shown": {"50/50":0.5,"70/30":0.7,"30/70":0.3},
+ "simulations": 4000, "seed": 20261231
+}

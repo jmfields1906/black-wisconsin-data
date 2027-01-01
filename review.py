@@ -92,6 +92,16 @@ def longer(read):
     for m in N["measures"]:
         for p, c in zip(N["places"], m["cells"]):
             put(out, "Newest figures on the home page", f"{m['title']}, {p['name']}", {"figure, margin and year": newest(m["unit"], c, N["year"])})
+    try:
+        scores, inputs = (list(csv.DictReader(io.StringIO(read(f"quality-of-life/{n}")))) for n in ("state_scores.csv", "state_inputs.csv"))
+    except (OSError, subprocess.CalledProcessError):  # versions before the explorer was added
+        scores = inputs = []
+    span = lambda r, a, lo, hi: f"{r[a]} ({r[lo]} to {r[hi]})"
+    for r in scores:
+        put(out, "Quality of Life Explorer, scores", r["state"], {"shared": f"{r.get('same_measures_score', '')}, gap {r.get('same_measures_gap', '')}", "material": span(r, "index_a_material", "a_low", "a_high"), "combined": span(r, "combined_50_50", "combined_low", "combined_high"),
+                                                                  "measures scored": r["inputs_scored"], "note": r["note"]})
+    for r in inputs:
+        put(out, "Quality of Life Explorer, figures", f"{r['measure']}, {r['state']}", {"figure, margin and years": f"{r['value']} ±{r['margin_of_error_90']}, {r['period']}", "points": r["points_0_to_100"], "note": r["note"], "link": r["link"]})
     for r in csv.DictReader(io.StringIO(read("sources.csv"))):  # the date of the last update always moves, so it is left out
         put(out, "Sources page", f"{r['source']}: {r['what it gives']}", {k: v for k, v in r.items() if k and k not in ("source", "what it gives", "last updated")})
     return out
@@ -136,7 +146,7 @@ def report(old, new, names, log=""):
     t_changed = [f"| {t} | {r} | {c} | {pair(x, y)} |" for t, r, c, x, y in cells]
     kit = []
     for name in names:
-        if name.startswith("kit/data/") and name.endswith(".csv"):
+        if name.endswith(".csv") and (name.startswith("kit/data/") or name == "quality-of-life/world_measures.csv"):
             out, in_ = kit_rows(old(name), new(name))
             kit.append(f"- {name}: {out} rows replaced or removed, {in_} rows new or replaced" if out or in_ else f"- {name}: only the date of the last update")
     failed, part = [], ""

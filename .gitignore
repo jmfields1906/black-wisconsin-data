@@ -1,6 +1,7 @@
 __pycache__/
 index.html
 private/
+quality-of-life/site/
 census_key.txt
 
 # Made by pull_current.py. Most of it has not had a second check, and this repository is public.

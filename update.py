@@ -1,7 +1,7 @@
 """Refresh the numbers from their official sources. No key or password is needed.
 
 Run:  python update.py            (everything)
-      python update.py census     (one part: census, diaspora, business, jobs, loans, schools, survey, people, sales, lending, health, reading, families, professions, trials, oneyear, estimates, or a part listed under KIT below)
+      python update.py census     (one part: census, diaspora, business, jobs, loans, schools, survey, people, sales, lending, health, reading, families, professions, trials, oneyear, estimates, quality, or a part listed under KIT below)
 Each part is saved only if it downloads and passes its checks. A part that fails is left as it was.
 """
 import csv, datetime, gzip, io, json, math, os, re, sys, urllib.error, urllib.parse, urllib.request, zipfile
@@ -407,12 +407,22 @@ def kit(name, part):
     return run
 
 
+def quality():
+    """Pep's state scores for the Quality of Life Explorer. His script saves nothing if a source fails, and its tests must pass."""
+    folder = os.path.join(HERE, "quality-of-life")
+    for command in (["build_index.py"], ["-m", "unittest", "test_all"]):
+        if subprocess.call([sys.executable, *command], cwd=folder):
+            raise Stop("see the message above")
+    with open(os.path.join(folder, "data", "releases.json")) as f:
+        return f"Census survey through {json.load(f)['acs']}"
+
+
 KIT = {"survey": "acs", "people": "people", "sales": "business", "lending": "hmda", "health": "brfss", "reading": "naep", "joblevels": "joblevels", "work": "work",
        "parents": "families", "childcare": "childcare", "supply": "supply", "births": "births", "cancer": "cancer", "deaths": "deaths", "tracking": "tracking", "trialrace": "trials",
        "homeless": "homeless", "nationality": "nationality", "orientation": "orientation"}
 PARTS = {"census": census, "loans": loans, "diaspora": diaspora, "business": business, "jobs": jobs, "schools": schools, **{k: kit(k, v) for k, v in KIT.items()},
          "families": update_people.families, "professions": update_people.professions, "trials": update_trials.update,
-         "oneyear": update_newest.one_year, "estimates": update_newest.estimates}
+         "oneyear": update_newest.one_year, "estimates": update_newest.estimates, "quality": quality}
 
 
 def no_older(part, year):
@@ -439,10 +449,13 @@ def stamp(part, year):
         w.writerows(rows)
 
 
+DATA_FOLDERS = [os.path.join(HERE, *p) for p in (("kit", "data"), ("quality-of-life",), ("quality-of-life", "data"))]
+
+
 def snapshot():
     """Every data file as it is now, so a source that fails halfway cannot leave some of its numbers behind."""
     data = ["census.json", "figures.csv", "diaspora.csv", "sources.csv", "more.json", "people.json", "trials.json", "lists.json", "newest.json"]
-    paths = [os.path.join(HERE, n) for n in data] + [e.path for e in os.scandir(os.path.join(HERE, "kit", "data")) if e.is_file()]
+    paths = [os.path.join(HERE, n) for n in data] + [e.path for d in DATA_FOLDERS for e in os.scandir(d) if e.is_file()]
     out = {}
     for p in paths:
         with open(p, "rb") as f:
@@ -451,9 +464,10 @@ def snapshot():
 
 
 def restore(saved):
-    for e in os.scandir(os.path.join(HERE, "kit", "data")):
-        if e.is_file() and e.path not in saved:
-            os.remove(e.path)
+    for d in DATA_FOLDERS:
+        for e in os.scandir(d):
+            if e.is_file() and e.path not in saved:
+                os.remove(e.path)
     for p, raw in saved.items():
         with open(p, "wb") as f:
             f.write(raw)

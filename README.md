@@ -21,6 +21,7 @@ No Census key or other password is needed.
 | `lists.json` | Longer tables on each topic page | Automatic, from `kit_extra.py` |
 | `kit/` | Pep's connection kit: 269 sources, data tables and their updater | `kit/refresh_data.py`, run by the main updater |
 | `kit_merge.py` | Moves figures from `kit/data` into the files above | Run by the main updater |
+| `quality-of-life/` | The Black Quality of Life Explorer: Pep's state scores, the page and its rules. World averages are kept here but not shown | `quality-of-life/build_index.py`, run by `update.py`. Publishing copies `quality-of-life/site` |
 | `newest.json` | The 20 one-year Census figures and the population estimate on the home page | `update_newest.py`, which uses `pull_current.py`. Only the figures it lists reach the site |
 | `more_sources.csv` | Second links, for figures that use more than one report | By hand |
 | `colleges.csv` | Technical college enrollment | By hand, once a year |
