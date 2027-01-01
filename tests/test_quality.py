@@ -44,6 +44,7 @@ class Explorer(unittest.TestCase):
         self.assertEqual({c for c in ("CO", "OR") if places[c]["m"]["voted"][2] is not None}, set())
         self.assertEqual(sum(p["n"] == 12 for p in places.values()), 30)
         self.assertIn("Likely too high", self.page)
+        self.assertIn("assumes the two surveys are unrelated", self.page)
 
     def test_world_averages_are_not_on_the_page(self):
         world = json.load(open(os.path.join(build.QUALITY, "places.json"), encoding="utf-8"))["world"]

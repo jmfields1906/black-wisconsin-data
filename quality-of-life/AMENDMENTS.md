@@ -98,6 +98,8 @@ Equal scores share a place. These come from a full run of `build_index.py` on fr
 - Both tables use 90 percent margins.
 - A Census [accuracy statement](https://www2.census.gov/library/publications/2017/demo/p60-259sa.pdf) for income reports from the same survey says to assume zero correlation between years that are not back to back. The [voting survey's own document](https://www2.census.gov/programs-surveys/cps/techdocs/cpsnov24.pdf) gives no number for 2020 and 2024. So this is a reasonable assumption, not a confirmed one.
 - How much correlation each new place could have before it went over the limit: Arizona 0.97, Minnesota 0.86, Oklahoma 0.81, Wisconsin 0.65, Washington 0.33. Iowa's is only 0.06, but Iowa is not scored.
+- At a correlation of 0.50, Washington drops out (margin 13.2) and the other 29 places stay, including Wisconsin (margin 11.9). Alfred checked this separately.
+- The page states this assumption under "How it works."
 
 **What to weigh**
 
