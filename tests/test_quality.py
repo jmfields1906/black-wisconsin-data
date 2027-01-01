@@ -30,7 +30,8 @@ class Explorer(unittest.TestCase):
         self.assertEqual(re.findall(r"/\*[A-Z]+\*/", page), [])  # every blank is filled
         for m in self.q["measures"]:
             self.assertIn(build.html.escape(m["name"]), page)
-            self.assertIn(build.html.escape(m["u"]), page)
+            for u in m["u"].split("; "):
+                self.assertIn(build.html.escape(u), page)
         self.assertEqual(set(build.HOW), {m["k"] for m in self.q["measures"]})
         worked, published = re.search(r"= ([\d.]+)\. The published score is ([\d.]+)", page).groups()
         self.assertAlmostEqual(float(worked), float(published), delta=.11)
@@ -38,11 +39,34 @@ class Explorer(unittest.TestCase):
         self.assertIn('href="methodology/"', self.page)
 
     def test_saved_release_is_described_correctly(self):
-        saved = json.load(open(os.path.join(build.QUALITY, "replay", "releases", "2026-12-31", "manifest.json"), encoding="utf-8"))
+        saved = json.load(open(os.path.join(build.QUALITY, "replay", "2027-01-01.json"), encoding="utf-8"))
         now = all(hashlib.sha256(open(os.path.join(build.QUALITY, n), "rb").read()).hexdigest() == h for n, h in saved["expected"].items())
         page = open(os.path.join(build.QUALITY, "site", "methodology", "index.html"), encoding="utf-8").read()
-        self.assertEqual("are the December 31, 2026 release" in page, now)
+        self.assertEqual("are the January 1, 2027 release" in page, now)
         self.assertEqual(saved["build_date"], "2026-12-31")
+        for text in ("33 combined scores and 51 material scores", "30 and 41", "÷ 100 ×", "normal curve", "2024 price level"):
+            self.assertIn(text, page)
+
+    def test_turnout_averages_two_elections(self):
+        sys.path.insert(0, build.QUALITY)
+        import build_index as b
+        rules = json.load(open(os.path.join(build.QUALITY, "rules.json"), encoding="utf-8"))
+        rate, margin = b.average((43.5, 12.0), (48.0, 15.5))  # Wisconsin, November 2020 and 2024
+        self.assertAlmostEqual(rate, 45.75)
+        self.assertAlmostEqual(margin, 9.8011, places=4)
+        self.assertFalse(b.too_wide(rules, "voted", margin))
+        self.assertIsNone(b.average(None, (48.8, 23.0)))  # both elections are needed
+        self.assertIsNone(b.average((48.8, 23.0), None))
+        self.assertFalse(b.too_wide(rules, "voted", b.average((50, 15), (50, 20))[1]))  # exactly 12.5
+        self.assertTrue(b.too_wide(rules, "voted", b.average((50, 15), (50, 20.001))[1]))
+        places = {p["code"]: p for p in self.q["places"]}
+        self.assertEqual(places["WI"]["c"][0], 28.7)
+        self.assertIsNotNone(places["IA"]["m"]["voted"][2])  # Iowa clears turnout but has no firms figure
+        self.assertEqual((places["IA"]["n"], places["IA"]["m"]["firms"][2]), (11, None))
+        self.assertEqual({c for c in ("CO", "OR") if places[c]["m"]["voted"][2] is not None}, set())
+        self.assertEqual(sum(p["n"] == 12 for p in places.values()), 30)
+        self.assertIn("Likely too high", self.page)
+        self.assertIn("assumes the two surveys are unrelated", self.page)
 
     def test_world_averages_are_not_on_the_page(self):
         world = json.load(open(os.path.join(build.QUALITY, "places.json"), encoding="utf-8"))["world"]

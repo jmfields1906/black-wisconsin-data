@@ -9,3 +9,6 @@ current_figures.csv
 
 # U.S. Religion Census: do not repost without permission from ASARB
 kit/data/churches_and_faiths.csv
+# the saved source files, except the small one the release archive does not hold
+quality-of-life/replay/sources/*
+!quality-of-life/replay/sources/15fbea6d-table04b.xlsx

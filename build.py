@@ -272,8 +272,8 @@ def quality():
     for r in rows:
         by.setdefault(r["code"], {})[key[r["measure"]]] = r
     first = next(iter(by.values()))
-    src = lambda k, u: "County Health Rankings" if "countyhealth" in u else "Bureau of Justice Statistics" if "bjs.ojp" in u else "Census Bureau" + (f", table {u.rsplit('.', 1)[1]}" if "data.census" in u else "")
-    note = {"prison": "Not comparable for Alaska, Connecticut, Delaware, D.C., Hawaii, Rhode Island and Vermont", "voted": "One election only, so many states have no reliable figure"}
+    src = lambda k, u: "County Health Rankings" if "countyhealth" in u else "Bureau of Justice Statistics" if "bjs.ojp" in u else "Census Bureau, 2024; Census Bureau, 2020" if "; " in u else "Census Bureau" + (f", table {u.rsplit('.', 1)[1]}" if "data.census" in u else "")
+    note = {"prison": "Not comparable for Alaska, Connecticut, Delaware, D.C., Hawaii, Rhode Island and Vermont", "voted": "Some states have no reliable figure for both elections"}
     n = lambda x: None if x in ("NOT AVAILABLE", "none published") else float(x)
     whole = lambda x: None if x is None else int(x) if x == int(x) and x >= 1000 else x
     places = []
@@ -296,19 +296,20 @@ def quality():
             "eu": sorted(([names[r["code"]], float(r["percent"]) if float(r["percent"]) % 1 else int(float(r["percent"])), names[r["code"]] in EU_CAREFUL] for r in eu), key=lambda x: (x[1], x[0]))}
 
 
+RELEASE = "2027-01-01.json"  # the newest release that can be rebuilt exactly, in quality-of-life/replay
 HOW = {  # how each Explorer figure is made, for the methodology page
-    "income": "Median household income and its margin, divided by the state's price level (all items, U.S. = 100), times 100. {bea}",
+    "income": "Median household income and its margin, divided by the state's {price} price level (all items, U.S. = 100), times 100. {bea}",
     "poverty": "People below the poverty level ÷ everyone whose poverty status is known.",
     "employment": "People age 16 to 64 who are employed or in the armed forces ÷ all people age 16 to 64. Men and women are added.",
     "homeowners": "Homes lived in by their owner ÷ all occupied homes.",
     "bachelors": "Adults 25 and over with a bachelor's degree or higher ÷ all adults 25 and over. Men and women are added.",
     "life": "Used as published for each state ({chr}).",
-    "infant": "Used as published for each state ({chr}).",
+    "infant": "Used as published for each state ({chr}). Infant deaths come from death records and births from birth records. The two are not CDC's linked records.",
     "uninsured": "People with no coverage, all ages added ÷ everyone in the table.",
     "homicide": "Used as published for each state ({chr}).",
     "prison": "Black, non-Hispanic people under the state's prison authority ÷ Black, non-Hispanic residents ({b03002}), times 100,000. The source gives no margin.",
-    "voted": "Percent of citizens age 18 and over who said they voted, used as published.",
-    "firms": "Firms with employees, all industries ÷ residents who are Black alone or with another race ({b02009}), times 1,000. The margin is 1.645 × the survey's published relative standard error.",
+    "voted": "Percent of citizens age 18 and over who said they voted, averaged equally over two elections. Both must be published. Margin: √(first margin² + second margin²) ÷ 2.",
+    "firms": "Firms with employees, all industries ÷ residents who are Black alone or with another race ({b02009}), times 1,000. Margin: 1.645 × relative standard error ÷ 100 × the figure. The survey publishes the relative standard error as a percent.",
 }
 
 
@@ -320,10 +321,10 @@ def write_methodology(q, site):
     repo = "https://github.com/jmfields1906/black-wisconsin-data"
     M, acs = {m["k"]: m for m in q["measures"]}, next(m["u"] for m in q["measures"] if m["k"] == "income").rsplit(".", 1)[0]
     links = {"bea": link("https://apps.bea.gov/regional/zip/SARPP.zip", "Bureau of Economic Analysis price data"), "b03002": link(acs + ".B03002", "table B03002"), "b02009": link(acs + ".B02009", "table B02009"),
-             "chr": link(repo + "/blob/main/quality-of-life/data/county_health_rankings_states_final_edition.csv", "the saved file")}
+             "chr": link(repo + "/blob/main/quality-of-life/data/county_health_rankings_states_final_edition.csv", "the saved file"), "price": M["income"]["when"][-4:]}
     source = {"voted": ", voting survey, Table 4b", "firms": ", Annual Business Survey"}
     show = lambda m, v: f"${v:,.0f}" if m["unit"] == "dollars" else f"{v:g}%" if m["unit"] == "percent" else f"{v:,g} years" if m["unit"] == "years" else f"{v:,g}"
-    rows = "".join(f'<tr><td><strong>{esc(m["name"])}</strong></td><td>{esc(m["who"])}</td><td>{esc(m["when"])}</td><td>{show(m, m["zero"])} and {show(m, m["hundred"])}</td><td>{HOW[k].format(**links)}</td><td>{link(m["u"], m["src"] + source.get(k, ""))}</td></tr>' for k, m in M.items())
+    rows = "".join(f'<tr><td><strong>{esc(m["name"])}</strong></td><td>{esc(m["who"])}</td><td>{esc(m["when"])}</td><td>{show(m, m["zero"])} and {show(m, m["hundred"])}</td><td>{HOW[k].format(**links)}</td><td>{"<br>".join(link(u, t + source.get(k, "")) for u, t in zip(m["u"].split("; "), m["src"].split("; ")))}</td></tr>' for k, m in M.items())
     full = [p for p in q["places"] if all(v[2] is not None for v in p["m"].values())]
     ex, parts, lines = max(full, key=lambda p: p["black"]), {}, ""
     for k, m in M.items():
@@ -337,14 +338,17 @@ def write_methodology(q, site):
     add = lambda L: " + ".join(f"{x:.1f}" for x in L)
     text = (f'<ul><li><strong>Material score:</strong> ({add(side("A"))}) ÷ 3 = {a:.1f}</li><li><strong>Safety, voice and ownership score:</strong> ({add(side("B"))}) ÷ 3 = {b:.1f}</li>'
             f'<li><strong>Combined score:</strong> √({a:.1f} × {b:.1f}) = {(a * b) ** .5:.1f}. The published score is {ex["c"][0]:.1f}, with a range of {ex["c"][1]:.1f} to {ex["c"][2]:.1f}.</li></ul>')
-    saved, archive = (json.load(open(os.path.join(QUALITY, "replay", "releases", "2026-12-31", n), encoding="utf-8")) for n in ("manifest.json", "archive.json"))
+    with open(os.path.join(QUALITY, "replay", RELEASE), encoding="utf-8") as f:
+        saved = json.load(f)
     same = all(hashlib.sha256(open(os.path.join(QUALITY, n), "rb").read()).hexdigest() == h for n, h in saved["expected"].items())
-    status = ("<p><strong>The numbers now on the Explorer are the December 31, 2026 release.</strong> Every score, range and likely place in it, for all 51 places, has been rebuilt exactly.</p>" if same else
-              "<p><strong>The Explorer has been updated since the last release that can be rebuilt exactly.</strong> The steps below rebuild the December 31, 2026 release, not the numbers now on the page.</p>")
+    status = (f"<p><strong>The numbers now on the Explorer are the {saved['name']} release.</strong> Every score, range and likely place in it, for all 51 places, has been rebuilt exactly.</p>" if same else
+              "<p><strong>The Explorer has been updated since the last release that can be rebuilt exactly.</strong> " f"The steps below rebuild the {saved['name']} release, not the numbers now on the page.</p>")
+    raw = quality_rows("state_scores.csv")
     page = open(os.path.join(QUALITY, "methodology.html"), encoding="utf-8").read()
     fill = {"STYLE": open(os.path.join(HERE, "template.html"), encoding="utf-8").read().split("<style>", 1)[1].split("</style>", 1)[0], "REPO": repo + "/blob/main/quality-of-life/", "GIT": repo, "NSHARED": len(q["shared"].split(", ")),
             "SHARED": esc(q["shared"]), "NFULL": len(full), "RUNS": f'{q["runs"]:,}', "SEED": q["seed"], "RETRIEVED": q["retrieved"], "ROWS": rows, "EXNAME": esc(ex["name"]), "EXROWS": lines, "EXTEXT": text,
-            "STATUS": status, "COMMIT": saved["commit"], "ARCHIVE": archive["url"], "MB": round(archive["bytes"] / 1e6), "SHA": archive["sha256"]}
+            "STATUS": status, "RELEASE": RELEASE, "ARCHIVE": saved["archive"]["url"], "MB": round(saved["archive"]["bytes"] / 1e6), "SHA": saved["archive"]["sha256"],
+            "RAWC": sum(r["combined_50_50"] != "NOT AVAILABLE" for r in raw), "RAWM": sum(r["index_a_material"] != "NOT AVAILABLE" for r in raw), "NMAT": sum(all(p["m"][k][2] is not None for k, m in M.items() if m["index"] == "A") for p in q["places"])}
     for k, v in fill.items():
         page = page.replace(f"/*{k}*/", str(v))
     os.makedirs(os.path.join(site, "methodology"), exist_ok=True)

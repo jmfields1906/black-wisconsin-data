@@ -139,6 +139,8 @@ Prison needs the most attention: five states sit at zero. Wisconsin's infant dea
 
 ### Pooled turnout test
 
+**Update, January 1, 2027:** adopted as amendment 2. See `AMENDMENTS.md` for every score before and after. The tables in this README describe the scores before it. Current scores are in `state_scores.csv`.
+
 This averages the November 2020 and November 2024 presidential elections. It is not adopted.
 
 | | One election (now) | Two elections (test) |
@@ -215,7 +217,7 @@ Launch the U.S. side first. Lead with outcomes for Black residents and compariso
 - [ ] Repeat the shared scores and the three same-measure tests independently.
 - [x] Record a reason for each scoring mark, or change it by dated amendment. Three marks changed on December 31, 2026: see `AMENDMENTS.md`.
 - [ ] Run the CDC WONDER comparison and settle life expectancy.
-- [ ] Adopt or reject pooled turnout, by dated amendment.
+- [x] Adopt or reject pooled turnout, by dated amendment. Adopted January 1, 2027.
 
 ## Limits
 
@@ -227,4 +229,4 @@ Launch the U.S. side first. Lead with outcomes for Black residents and compariso
 
 ## Files
 
-`state_scores.csv` and `state_inputs.csv` (states), `robustness.py`, `robustness_results.json`, `turnout_test.csv`, `test_plan.json`, `test_plan.sha256` (tests), `world_measures.csv` (countries), `places.json` (feeds the page), `chooser.js`, `build_index.py`, `test_all.py`, `rules.json`, `rules_world.json`, `rules.sha256`, `sources.csv`, `data/`.
+`state_scores.csv` and `state_inputs.csv` (states), `robustness.py`, `robustness_results.json`, `turnout_test.csv` (the saved first test), `test_plan.json`, `test_plan.sha256` (tests), `world_measures.csv` (countries), `places.json` (feeds the page), `chooser.js`, `build_index.py`, `test_all.py`, `rules.json`, `rules_world.json`, `rules.sha256`, `sources.csv`, `data/`.

@@ -162,24 +162,15 @@ def sheet(b):
         yield o
 
 
-def voted():
-    # Look in the Census file server for the newest presidential election table, so turnout is compared like with like
-    base, b = "https://www2.census.gov/programs-surveys/cps/tables/p20/", None
-    listing = get(base)
-    for n in sorted({int(x) for x in re.findall(rb'href="(\d{3})/"', listing or b"")}, reverse=True):
-        m = re.search(rb'href="(vote04b_(\d{4})\.xlsx)"', get(f"{base}{n}/") or b"") if n > 585 else None
-        if m and int(m[2]) % 4 == 0:
-            y, u = int(m[2]), f"{base}{n}/{m[1].decode()}"
-            b = get(u)
-            if b and b[:2] == b"PK":
-                break
-            b = None
-    if not b:
-        raise Stop("no voting table found")
-    d, st = {}, None
+def voting_table(u, year):
+    """Black alone citizen turnout and its 90 percent margin from one Census Table 4b."""
+    b, d, st, head, years = get(u), {}, None, False, False
+    if not b or b[:2] != b"PK":
+        raise Stop(f"no voting table for {year}")
     for r in sheet(b):
-        if r.get("M", "").startswith("Percent") and "Citizen" not in r["M"]:
-            raise Stop("voting table columns changed")
+        years |= f"November {year}" in (r.get("A") or "")
+        if r.get("M", "").startswith("Percent"):
+            head = "Citizen" in r["M"]
         st = (r.get("A") or st or "").strip()
         s = AB.get(st.title().replace(" Of ", " of "))
         if s and (r.get("B") or "").strip() == "Black alone":
@@ -187,7 +178,20 @@ def voted():
                 d[s] = (float(r["M"]), float(r["N"]))
             except (KeyError, ValueError):
                 d[s] = None
-    return y, u, everyone(d, "voting")
+    if not head or not years:
+        raise Stop(f"voting table for {year} changed")
+    return everyone(d, "voting")
+
+
+def average(a, b):
+    """Equal average of two elections. Both must be published. The margin treats the two surveys as separate samples."""
+    return ((a[0] + b[0]) / 2, math.hypot(a[1], b[1]) / 2) if a and b else None
+
+
+def voted(tables):
+    y = sorted(tables)
+    one, two = (voting_table(tables[t], t) for t in y)
+    return int(y[1]), "; ".join(tables[t] for t in reversed(y)), {s: average(one[s], two[s]) for s in NAME}
 
 
 def firms():
@@ -211,6 +215,11 @@ def firms():
 # ---- scoring ----
 def points(rule, v):
     return max(0.0, min(100.0, 100 * (v - rule["zero"]) / (rule["hundred"] - rule["zero"])))
+
+
+def too_wide(R, i, margin):
+    """Checked on the full figure, before any rounding. A margin exactly at the limit is scored."""
+    return 100 * margin / abs(R["inputs"][i]["hundred"] - R["inputs"][i]["zero"]) > R["max_margin_in_points"]
 
 
 def index(R, which, vals):
@@ -276,15 +285,15 @@ def main():
     y, A, pop = acs()
     rpp, H = prices(y), health()
     py, pu, PR = prison()
-    vy, vu, V = voted()
+    vy, vu, V = voted(R["turnout_tables"])
     fy, fu, F = firms()
     today = datetime.date.today().isoformat()
     acsrow = lambda t: (f"{y - 4}-{y}", f"https://data.census.gov/table/ACSDT5Y{y}.{t}")
     SRC = {"income": acsrow("B19013B"), "poverty": acsrow("B17001B"), "employment": acsrow("C23002B"), "homeowners": acsrow("B25003B"), "bachelors": acsrow("C15002B"),
            "uninsured": acsrow("C27001B"), "life": ("2021-2023", CHR), "infant": ("2017-2023", CHR), "homicide": ("2017-2023", CHR),
-           "prison": (f"December 31, {py}", pu), "voted": (f"November {vy}", vu), "firms": (str(fy), fu)}
+           "prison": (f"December 31, {py}", pu), "voted": (f"November {" and ".join(sorted(R["turnout_tables"]))}, averaged", vu), "firms": (str(fy), fu)}
     POP = dict.fromkeys(R["inputs"], "Black alone")
-    POP.update(income="Households headed by someone Black alone", homeowners="Households headed by someone Black alone", life="Black, not Hispanic", infant="Babies of Black, not Hispanic, mothers",
+    POP.update(income="Households headed by someone Black alone", homeowners="Households headed by someone Black alone", life="Black, not Hispanic", infant="Black, not Hispanic, from separate death and birth records",
                homicide="Black, not Hispanic", prison="Black, not Hispanic", voted="Black alone citizens age 18 and over", firms="Firms majority-owned by Black people, per Black residents alone or with another race")
     B, W, inputs, used, flags, hi, w_all = {}, {}, [], {}, {}, {}, {}
     for s in NAME:
@@ -307,8 +316,8 @@ def main():
             t, note = b.get(i), why.get(i, "")
             ok = t is not None
             if not ok and not note:
-                note = "Not published for this state."
-            if ok and 100 * t[1] / abs(r["hundred"] - r["zero"]) > R["max_margin_in_points"]:
+                note = "Not published for both elections." if i == "voted" else "Not published for this state."
+            if ok and too_wide(R, i, t[1]):
                 ok, note = False, "Published, but the margin of error is too wide to score."
             if ok and i == "prison":
                 note = flags[s]
