@@ -1,0 +1,36 @@
+name: Replay the Explorer releases
+# Rebuilds each published release from its saved source files and fails if anything differs. It changes nothing.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['quality-of-life/replay/**', '.github/workflows/replay.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPLAY: quality-of-life/replay
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.16'
+      - name: Get the source archive and check it
+        run: |
+          gh release download explorer-sources-2026-12-31 --pattern 'explorer-sources-*.zip' --output "$RUNNER_TEMP/sources.zip"
+          echo "$(jq -r .archive.sha256 "$REPLAY/2027-01-01.json")  $RUNNER_TEMP/sources.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/sources.zip" -d "$REPLAY"
+      - name: December 31, 2026
+        run: |
+          git worktree add -q "$RUNNER_TEMP/first" 2539500c0c7a316bb888151cdd319c50e0e05412
+          python "$REPLAY/replay_release.py" "$RUNNER_TEMP/first/quality-of-life" "$REPLAY/2026-12-31.json"
+      - name: January 1, 2027
+        run: |
+          git worktree add -q "$RUNNER_TEMP/second" "$(git log -1 --no-merges --format=%h -- "$REPLAY/2027-01-01.json")"
+          python "$REPLAY/replay_release.py" "$RUNNER_TEMP/second/quality-of-life" "$REPLAY/2027-01-01.json"

@@ -293,7 +293,7 @@ def main():
            "uninsured": acsrow("C27001B"), "life": ("2021-2023", CHR), "infant": ("2017-2023", CHR), "homicide": ("2017-2023", CHR),
            "prison": (f"December 31, {py}", pu), "voted": (f"November {" and ".join(sorted(R["turnout_tables"]))}, averaged", vu), "firms": (str(fy), fu)}
     POP = dict.fromkeys(R["inputs"], "Black alone")
-    POP.update(income="Households headed by someone Black alone", homeowners="Households headed by someone Black alone", life="Black, not Hispanic", infant="Babies of Black, not Hispanic, mothers",
+    POP.update(income="Households headed by someone Black alone", homeowners="Households headed by someone Black alone", life="Black, not Hispanic", infant="Black, not Hispanic, from separate death and birth records",
                homicide="Black, not Hispanic", prison="Black, not Hispanic", voted="Black alone citizens age 18 and over", firms="Firms majority-owned by Black people, per Black residents alone or with another race")
     B, W, inputs, used, flags, hi, w_all = {}, {}, [], {}, {}, {}, {}
     for s in NAME:
