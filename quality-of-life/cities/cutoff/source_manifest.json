@@ -1,0 +1,44 @@
+{
+ "what": "Sources for the jobs-margin test in decision CM-1",
+ "hashed_files": {
+  "C23002B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c23002b.dat",
+   "sha256": "58fbfd0112ecb721e95fbebaf46921ec77bc50b5c1daafb563d3370ece9757e9",
+   "bytes": 52113290
+  },
+  "B02009": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b02009.dat",
+   "sha256": "c13447e13312db5013fa6457e1d2810037d3310b6e989c63785d88918ce8caa8",
+   "bytes": 14717601
+  },
+  "B02001": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b02001.dat",
+   "sha256": "986de39e0b80716a925ee916db65bfd85efc62e0b532ea570c25bd1c3a074f8e",
+   "bytes": 54179219
+  },
+  "geos": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/Geos20245YR.txt",
+   "sha256": "b87a1d1a4db9f826d0d133d20cbf7d011932f9ec2cfa74eacf8c9cf387aea344",
+   "bytes": 90707242
+  }
+ },
+ "where_each_is_used": {
+  "C23002B": "The 54 cells in cells.csv",
+  "B02009": "Black alone or in combination, for the 10,000 line",
+  "B02001": "Black alone, shown only",
+  "geos": "Names"
+ },
+ "published_margins": {
+  "table": "S2301, line S2301_C03_013M: employed share of Black-alone people 16 and over, ACS 2020-2024 five-year",
+  "url_pattern": "https://data.census.gov/api/access/data/table?id=ACSST5Y2024.S2301&g={GEOID}",
+  "geoid_note": "For cities, replace 1600000US with 160XX00US",
+  "retrieved": "2027-01-01, about 1:22 PM Central",
+  "limit": "These came one place at a time from a web service, and the raw replies were not saved or fingerprinted. The values are in cells.csv. An earlier separate download the same day returned 965 of them, and 0 differed.",
+  "raw_replies": "Not in this folder. The replies used on January 1, 2027 were not saved. Any replies fetched later are a separate check. They must be stored and labeled apart from these files, with their own date and fingerprints, and they did not set the limit."
+ },
+ "code_as_run": [
+  "employment_margin_rule.py",
+  "city_coverage_audit.py"
+ ],
+ "reproduce": "python reproduce_cutoff.py"
+}

@@ -1,0 +1,63 @@
+
+== city 447
+correlation of each measure points with score {'income': 0.88, 'poverty': 0.84, 'employment': 0.67, 'homeowners': 0.57, 'bachelors': 0.77, 'uninsured': 0.51} | insurance with mean of other five 0.15
+spread (SD) of points {'income': 19.3, 'poverty': 24.9, 'employment': 16.5, 'homeowners': 19.2, 'bachelors': 20.5, 'uninsured': 13.6}
+share of score variance by measure {'income': 0.15, 'poverty': 0.19, 'employment': 0.1, 'homeowners': 0.15, 'bachelors': 0.22, 'uninsured': 0.19}
+equal six              rank corr 0.968 median move 19 90th pct 55 max 120 top10 kept 9 bottom10 kept 3 {'Madison city': (206, 246), 'Racine city': (275, 304), 'Milwaukee city': (347, 376)}
+insurance half weight  rank corr 0.974 median move 17 90th pct 49 max 120 top10 kept 9 bottom10 kept 3 
+no insurance           rank corr 0.920 median move 31 90th pct 86 max 208 top10 kept 9 bottom10 kept 3 {'Madison city': (206, 279), 'Racine city': (275, 349), 'Milwaukee city': (347, 403)}
+drop income            rank corr 0.995 median move 7 90th pct 20 max 60 top10 kept 9 bottom10 kept 9 
+drop poverty           rank corr 0.993 median move 9 90th pct 25 max 56 top10 kept 9 bottom10 kept 6 
+drop employment        rank corr 0.995 median move 7 90th pct 20 max 77 top10 kept 10 bottom10 kept 7 
+drop homeowners        rank corr 0.958 median move 21 90th pct 67 max 131 top10 kept 5 bottom10 kept 7 
+drop bachelors         rank corr 0.928 median move 24 90th pct 79 max 180 top10 kept 8 bottom10 kept 6 
+random part weights 13-73%: median width of 90% rank range 76.0 first place share {'Bowie city, Maryland': 1.0} {'Madison city': (147, 259), 'Racine city': (190, 345), 'Milwaukee city': (256, 388)}
+draw correlation 0 median rank width 63.0 middle third 88.0 | score SD typical 2.11 reliability 0.965
+pairs of places whose scores differ beyond survey error (90%) 0.77
+neighbors in the list that differ 1 of 446
+draw correlation 0.3 median rank width 92.0 middle third 125.0 | score SD typical 3.08 reliability 0.926
+survey error + weights together: median width 112.0 {'Madison city': (136, 279), 'Racine city': (181, 364), 'Milwaukee city': (257, 389)}
+scoring marks moved up to 20%: median rank move [5.0, 10.0]
+first differences: unadjusted income rank corr 0.999 median move 4.0 max 23
+
+== metro 238
+correlation of each measure points with score {'income': 0.81, 'poverty': 0.8, 'employment': 0.63, 'homeowners': 0.31, 'bachelors': 0.74, 'uninsured': 0.51} | insurance with mean of other five 0.03
+spread (SD) of points {'income': 13.2, 'poverty': 18.7, 'employment': 13.3, 'homeowners': 13.5, 'bachelors': 14.8, 'uninsured': 12.3}
+share of score variance by measure {'income': 0.14, 'poverty': 0.2, 'employment': 0.11, 'homeowners': 0.08, 'bachelors': 0.22, 'uninsured': 0.25}
+equal six              rank corr 0.955 median move 12 90th pct 33 max 63 top10 kept 7 bottom10 kept 5 {'Madison': (85, 111), 'Kenosha': (91, 114), 'Racine-Mount Pleasant': (132, 158), 'Milwaukee-Waukesha': (187, 201)}
+insurance half weight  rank corr 0.959 median move 12 90th pct 31 max 54 top10 kept 7 bottom10 kept 5 
+no insurance           rank corr 0.880 median move 23 90th pct 52 max 97 top10 kept 7 bottom10 kept 4 {'Madison': (85, 152), 'Kenosha': (91, 157), 'Racine-Mount Pleasant': (132, 187), 'Milwaukee-Waukesha': (187, 214)}
+drop income            rank corr 0.994 median move 4 90th pct 11 max 48 top10 kept 9 bottom10 kept 8 
+drop poverty           rank corr 0.988 median move 4 90th pct 16 max 55 top10 kept 10 bottom10 kept 8 
+drop employment        rank corr 0.990 median move 5 90th pct 14 max 40 top10 kept 9 bottom10 kept 9 
+drop homeowners        rank corr 0.933 median move 13 90th pct 42 max 96 top10 kept 7 bottom10 kept 6 
+drop bachelors         rank corr 0.905 median move 16 90th pct 51 max 114 top10 kept 6 bottom10 kept 6 
+random part weights 13-73%: median width of 90% rank range 45.5 first place share {'Oxnard-Thousand Oaks-Ventura, CA Metro Area': 0.95, 'Washington-Arlington-Alexandria, DC-VA-MD-WV Metro Area': 0.05} {'Madison': (40, 146), 'Kenosha': (46, 153), 'Racine-Mount Pleasant': (71, 182), 'Milwaukee-Waukesha': (135, 214)}
+draw correlation 0 median rank width 35.0 middle third 49.05 | score SD typical 1.41 reliability 0.958
+pairs of places whose scores differ beyond survey error (90%) 0.76
+neighbors in the list that differ 0 of 237
+draw correlation 0.3 median rank width 50.5 middle third 72.0 | score SD typical 2.13 reliability 0.911
+survey error + weights together: median width 65.525 {'Madison': (39, 152), 'Kenosha': (33, 167), 'Racine-Mount Pleasant': (65, 190), 'Milwaukee-Waukesha': (133, 213)}
+scoring marks moved up to 20%: median rank move [3.0, 6.0]
+first differences: unadjusted income rank corr 0.999 median move 2.0 max 20
+
+== micro 65
+correlation of each measure points with score {'income': 0.74, 'poverty': 0.72, 'employment': 0.45, 'homeowners': 0.58, 'bachelors': 0.53, 'uninsured': 0.55} | insurance with mean of other five 0.07
+spread (SD) of points {'income': 12.4, 'poverty': 17.4, 'employment': 13.5, 'homeowners': 13.4, 'bachelors': 11.8, 'uninsured': 10.7}
+share of score variance by measure {'income': 0.14, 'poverty': 0.19, 'employment': 0.09, 'homeowners': 0.17, 'bachelors': 0.14, 'uninsured': 0.27}
+equal six              rank corr 0.928 median move 4 90th pct 12 max 19 top10 kept 8 bottom10 kept 6 {}
+insurance half weight  rank corr 0.942 median move 4 90th pct 11 max 19 top10 kept 8 bottom10 kept 7 
+no insurance           rank corr 0.831 median move 8 90th pct 17 max 34 top10 kept 7 bottom10 kept 3 {}
+drop income            rank corr 0.989 median move 1 90th pct 5 max 9 top10 kept 10 bottom10 kept 8 
+drop poverty           rank corr 0.978 median move 2 90th pct 6 max 11 top10 kept 9 bottom10 kept 9 
+drop employment        rank corr 0.960 median move 2 90th pct 7 max 27 top10 kept 9 bottom10 kept 8 
+drop homeowners        rank corr 0.883 median move 3 90th pct 14 max 28 top10 kept 8 bottom10 kept 8 
+drop bachelors         rank corr 0.938 median move 4 90th pct 11 max 21 top10 kept 7 bottom10 kept 7 
+random part weights 13-73%: median width of 90% rank range 16.0 first place share {'East Stroudsburg, PA Micro Area': 1.0} {}
+draw correlation 0 median rank width 20.0 middle third 24.0 | score SD typical 1.99 reliability 0.907
+pairs of places whose scores differ beyond survey error (90%) 0.6
+neighbors in the list that differ 1 of 64
+draw correlation 0.3 median rank width 28.0 middle third 33.0 | score SD typical 2.94 reliability 0.805
+survey error + weights together: median width 27.05 {}
+scoring marks moved up to 20%: median rank move [1.0, 2.0]
+first differences: unadjusted income rank corr 0.999 median move 0.0 max 3

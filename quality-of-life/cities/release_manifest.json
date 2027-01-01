@@ -1,0 +1,226 @@
+{
+ "release": "cities-1.0",
+ "method_version": "city-draft-1-correction-1",
+ "scores_calculated": "2027-01-01",
+ "method_recorded_at_utc": "2027-01-01T19:51:47+00:00",
+ "decisions": {
+  "CM-1": "Jobs margin, January 1, 2027, in methodology/index.html#margin-decision"
+ },
+ "python": "3.12",
+ "numpy_for_extended_tests": "2.5.3",
+ "seed": 20261231,
+ "draws": 4000,
+ "correction_1": {
+  "date": "2027-01-01",
+  "rule": "Cells with a zero count add only their single largest margin, for every measure.",
+  "displayed_changes": [
+   "Bartlett city, Tennessee: lower score bound 80.3 to 80.4",
+   "Ozark, AL Micro Area: health insurance margin 2.2 to 2.1 points"
+  ],
+  "scores_ranks_or_eligibility_changed": 0
+ },
+ "trial_disclosure": {
+  "trial_seen_before_final_rules": true,
+  "trial_population": "Black alone or in combination",
+  "release_places_in_trial": 685,
+  "of_release_places": 750,
+  "identical_scores": 685,
+  "marks_and_weights_from": "State rules",
+  "final_black_alone_choice": "After the trial. It changed coverage.",
+  "source_of_trial_counts": "The research tool's own check of its trial file. The release code author has not seen that file.",
+  "trial_tool_recommended_coverage_rules": true,
+  "release_code_author_saw_city_scores_before_first_recorded_rules": false,
+  "first_recorded_at_utc": "2027-01-01T19:42:50+00:00",
+  "correction_1_written_after_scores_were_seen": true,
+  "where": "methodology/index.html#trial"
+ },
+ "records": {
+  "ranked": 750,
+  "not_ranked": 31
+ },
+ "data_inside_index_html": {
+  "block": "the bytes between the tags of the block marked id=data",
+  "sha256": "1b6a243311db68ae273b2dd6af07a62b09acad343a9d0d94e19bc5d3137683e2",
+  "bytes": 196900
+ },
+ "full_scoring_output": {
+  "file": "city_scores_draft_correction_1.csv",
+  "sha256": "3fbb845ccc99760c6a16605db0c1dac2cc40ed4817254eccef98fcf29e2a1368",
+  "bytes": 2693811,
+  "geoids": 3713,
+  "note": "Made by the scoring code. Not on the public site, because it also lists figures for places that are not ranked."
+ },
+ "published_files": {
+  "index.html": {
+   "sha256": "6882a4939c61e07fa6de96853b2f8b3ff1942262e83306c13eda20e0ad5c6216",
+   "bytes": 247659
+  },
+  "methodology/index.html": {
+   "sha256": "22552e685211452c503b6d6c951d2a9cd5a9f1b10200ebb8bf432d489cab855b",
+   "bytes": 31722
+  },
+  "city_scores.csv": {
+   "sha256": "65e882bcc8a48a5ada739d88f5911a8a0c3ea55af94c05539f327bea7626d220",
+   "bytes": 324333
+  },
+  "cutoff/reproduce_cutoff.py": {
+   "sha256": "67161842628ee8a4a13d2d1766d3c83f3197d289714669292e1b32d60589c1d0",
+   "bytes": 5048
+  },
+  "cutoff/cells.csv": {
+   "sha256": "550c809937c81b64ed12de1a3684ae12507999c5f7192e1b6a5d9f31407565b8",
+   "bytes": 283756
+  },
+  "cutoff/employment-margin-test.csv": {
+   "sha256": "d980bb11f6365f881c06b8f88af5198b643d749dfc90cddf178e641b649b673d",
+   "bytes": 99028
+  },
+  "cutoff/source_manifest.json": {
+   "sha256": "30a7997b3cf65967536ae21e56dd70f1e62ffb4d7a2d62334e437729d109171c",
+   "bytes": 2240
+  },
+  "cutoff/employment_margin_rule.py": {
+   "sha256": "1f61407b3bae043b456add29404b3b17635c8116d01fbd285889df0d6d95d891",
+   "bytes": 5532
+  },
+  "cutoff/city_coverage_audit.py": {
+   "sha256": "d61676b51739bfaa4ba97c60cc29b07a48fbb4bd05f713d47ed3c337ddc36cbd",
+   "bytes": 12075
+  }
+ },
+ "supporting_files": {
+  "README.md": {
+   "sha256": "377a7ecc695bb3c004e12142af4c778fcec93e123c59422243768ac88bb76db3",
+   "bytes": 2533
+  },
+  "cutoff/README.md": {
+   "sha256": "8d604e7b9ed5778710d9680f16d8c6168718769e6b2d9c6862960d8da1d7f30d",
+   "bytes": 1397
+  },
+  "build_page.py": {
+   "sha256": "e48280aad7423c02c4c9f01792af5612d5055ec20f3d61733f971af00353f551",
+   "bytes": 11673
+  },
+  "city_manifest_correction_1.json": {
+   "sha256": "981dafcae8b665adeae28557f7f25595ec7ebad208943af6d24774014760ceac",
+   "bytes": 3393
+  },
+  "city_method_correction_1.json": {
+   "sha256": "1182a05b9e514756eea1418dc3440fe483e6f28358b866df1592888bc27e9a37",
+   "bytes": 5729
+  },
+  "city_scores_correction_1.py": {
+   "sha256": "20f6bc3745d476b5007f2c98cf5b1d1df96eadfe1a1d25df5bc0ba62fa52a1d1",
+   "bytes": 13646
+  },
+  "methodology_template.html": {
+   "sha256": "7d2eeddfa5f1edc3aa0c434180675d009567c69567eb8066589bb9e21e6c77ff",
+   "bytes": 21629
+  },
+  "page_template.html": {
+   "sha256": "f2e332b3d1586efe1cc3da3e17b7cb4144e9492b0f2b9bb59c66c61e4998f750",
+   "bytes": 22780
+  },
+  "sensitivity_extended.py": {
+   "sha256": "238fd5a4e5ecc68e9925f10b41c63cc407fd525d81a76501ee044e8d13d765f2",
+   "bytes": 5896
+  },
+  "sensitivity_extended_results.txt": {
+   "sha256": "b204dee3b450b805cc56ac33dd5f0715164f01b0b08bef1c7349740b876c3082",
+   "bytes": 6698
+  },
+  "sensitivity_weights.json": {
+   "sha256": "97701f8db07e8e90b31720ac6f9ae5c68a2408824598892ed5076f1422278253",
+   "bytes": 38322
+  },
+  "sensitivity_weights.py": {
+   "sha256": "45d3a005c085f37499d44d09f409b3ace00b523ed20b489ebd9f855cdcb5e320",
+   "bytes": 2639
+  },
+  "style.css": {
+   "sha256": "636ff9f2b58e9fd5dca676bb2e1cfb8ec778a67ac33d89420d18ef4281685810",
+   "bytes": 4996
+  },
+  "verify_fingerprints.py": {
+   "sha256": "0dabed349b36c21a835cdfaf48903d82af63abe98bac0c81a2c2794eb7c71ae2",
+   "bytes": 1598
+  }
+ },
+ "sources": {
+  "B19013B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013b.dat",
+   "sha256": "0d0ad5b366e22a2445516122612cc71b7feca316538c54389d59206d56d7b1ad",
+   "bytes": 11123180
+  },
+  "B17001B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001b.dat",
+   "sha256": "bf1fd896a64f9eacb80445a21a091049c4dc6073b3763b390bbd1c0be834393f",
+   "bytes": 101703096
+  },
+  "C23002B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c23002b.dat",
+   "sha256": "58fbfd0112ecb721e95fbebaf46921ec77bc50b5c1daafb563d3370ece9757e9",
+   "bytes": 52113290
+  },
+  "B25003B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003b.dat",
+   "sha256": "f8f741f2ecea583fac9435ada9a0544915096c888a4b94039d8af911968c5013",
+   "bytes": 20598921
+  },
+  "C15002B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c15002b.dat",
+   "sha256": "29b5db0cfba094dde41e4b80acfff7073178307a37d9b3587227ab680acf91ba",
+   "bytes": 25122766
+  },
+  "C27001B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c27001b.dat",
+   "sha256": "9531110e5a12bbd0f224dadaeff19c7fa7ad995158f077a1da60769de10f7ee6",
+   "bytes": 23571583
+  },
+  "B02001": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b02001.dat",
+   "sha256": "986de39e0b80716a925ee916db65bfd85efc62e0b532ea570c25bd1c3a074f8e",
+   "bytes": 54179219
+  },
+  "B02009": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b02009.dat",
+   "sha256": "c13447e13312db5013fa6457e1d2810037d3310b6e989c63785d88918ce8caa8",
+   "bytes": 14717601
+  },
+  "geos": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/Geos20245YR.txt",
+   "sha256": "b87a1d1a4db9f826d0d133d20cbf7d011932f9ec2cfa74eacf8c9cf387aea344",
+   "bytes": 90707242
+  },
+  "counties": {
+   "url": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx",
+   "sha256": "952c4b1e78acbb54e6ec9412434b7602fedacbf021736351a63c181bdb753629",
+   "bytes": 143798
+  },
+  "principal": {
+   "url": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list2_2023.xlsx",
+   "sha256": "1e1091de28d1ad1423cebf18e7cdb6db4fbf2204fd357bc68c24e8261dcce161",
+   "bytes": 79368
+  },
+  "metro_prices": {
+   "url": "https://apps.bea.gov/regional/zip/MARPP.zip",
+   "sha256": "0253318617e336a1c97278b309f8ecf01d2f11af99f68d32fc1286e736019a55",
+   "bytes": 152027
+  },
+  "state_prices": {
+   "url": "https://apps.bea.gov/regional/zip/PARPP.zip",
+   "sha256": "46e0d608b3927433435f818c61d3f82d1a638838f12a0ba6894d2096df5ca3a8",
+   "bytes": 40807
+  }
+ },
+ "jobs_margin_limit": {
+  "value": 21.49172027276991,
+  "rebuild": "python cutoff/reproduce_cutoff.py",
+  "raw_replies_with_published_margins": "Not saved and not included. See cutoff/source_manifest.json."
+ },
+ "rebuild": [
+  "python city_scores_correction_1.py score",
+  "python build_page.py",
+  "python verify_fingerprints.py index.html city_scores.csv"
+ ]
+}
