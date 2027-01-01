@@ -50,10 +50,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("explorer", type=Path)
     p.add_argument("manifest", type=Path)
+    p.add_argument("--any-python", action="store_true", help="try a different Python version than the release used")
     a = p.parse_args()
     manifest, answers = load(a.manifest)
-    if sys.version.split()[0] != manifest["python_version"]:
-        raise SystemExit(f"Use Python {manifest['python_version']}. This is {sys.version.split()[0]}.")
+    if sys.version.split()[0] != manifest["python_version"] and not a.any_python:
+        raise SystemExit(f"Use Python {manifest['python_version']}. This is {sys.version.split()[0]}. Add --any-python to try anyway.")
     for name, want in manifest["code"].items():
         if digest((a.explorer / name).read_bytes()) != want:
             raise SystemExit(f"{name} is not the file from release {manifest['release']}")
@@ -63,9 +64,10 @@ def main():
         for name in OUTPUTS:
             (work / name).unlink()  # so a match can only come from the rebuild
         real, sys.dont_write_bytecode = datetime.date, True
-        datetime.date, socket.socket = on(manifest["build_date"]), no_internet
+        datetime.date = on(manifest["build_date"])
         sys.path.insert(0, str(work))
         import build_index
+        socket.create_connection = socket.getaddrinfo = no_internet
 
         def saved(url, limit=None):
             if (url, limit) not in answers:

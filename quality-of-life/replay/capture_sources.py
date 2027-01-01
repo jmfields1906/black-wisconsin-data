@@ -3,7 +3,7 @@
 Run:  python capture_sources.py path/to/quality-of-life RELEASE_COMMIT BUILD_DATE path/to/new-folder
 It downloads, so run it on the day of a release. It stops if the result differs from the files in that release.
 """
-import datetime, json, shutil, sys, tempfile
+import datetime, json, re, shutil, sys, tempfile
 from pathlib import Path
 from replay_release import OUTPUTS, digest, on
 
@@ -26,7 +26,7 @@ def main(explorer, release, day, out):
             r = {"url": url, "limit": limit, "status": "unavailable" if data is None else "ok"}
             if data is not None:
                 h = digest(data)
-                r.update(file=f"sources/{h[:16]}{'' if limit is None else '.part'}", sha256=h, bytes=len(data))
+                r.update(file=f"sources/{h[:8]}-{re.sub(r'[^A-Za-z0-9._-]+', '_', url.split('?')[0].rstrip('/').rsplit('/', 1)[1])}{'' if limit is None else f'.first{limit}'}", sha256=h, bytes=len(data))
                 (out / r["file"]).write_bytes(data)
             if requests.setdefault((url, limit), r) != r:
                 raise SystemExit(f"{url} changed during the run")
