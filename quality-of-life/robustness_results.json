@@ -137,19 +137,11 @@
    "at_100": []
   },
   "homicide": {
-   "at_0": [
-    "MO"
-   ],
+   "at_0": [],
    "at_100": []
   },
   "prison": {
-   "at_0": [
-    "ID",
-    "MT",
-    "OK",
-    "WI",
-    "WY"
-   ],
+   "at_0": [],
    "at_100": []
   },
   "voted": {
@@ -234,32 +226,32 @@
   "HI_first_share": 0.9922,
   "combined": {
    "MD": "1 to 1",
-   "NJ": "2 to 4",
-   "DE": "2 to 5",
+   "NJ": "2 to 3",
+   "DE": "2 to 6",
    "MA": "2 to 5",
-   "VA": "4 to 6",
-   "NY": "5 to 6",
-   "GA": "7 to 8",
-   "CA": "7 to 9",
+   "VA": "3 to 5",
+   "NY": "5 to 7",
+   "GA": "6 to 8",
+   "CA": "7 to 8",
    "NC": "9 to 10",
-   "FL": "10 to 12",
-   "DC": "9 to 14",
-   "TX": "11 to 13",
-   "CT": "9 to 18",
-   "SC": "13 to 16",
-   "PA": "13 to 17",
-   "MS": "13 to 18",
-   "NV": "15 to 18",
+   "TX": "10 to 12",
+   "FL": "10 to 13",
+   "PA": "12 to 16",
+   "SC": "12 to 16",
+   "CT": "10 to 21",
+   "DC": "10 to 21",
+   "MS": "12 to 18",
+   "NV": "14 to 17",
+   "KS": "16 to 20",
    "IL": "17 to 21",
-   "KS": "18 to 21",
    "MI": "18 to 21",
-   "OH": "18 to 23",
-   "TN": "19 to 23",
-   "AL": "22 to 24",
-   "MO": "22 to 24",
+   "OH": "17 to 22",
+   "TN": "20 to 23",
+   "AL": "22 to 23",
+   "MO": "23 to 27",
+   "KY": "24 to 27",
+   "LA": "24 to 27",
    "IN": "25 to 27",
-   "KY": "25 to 27",
-   "LA": "25 to 27",
    "AR": "28 to 28"
   },
   "MD_combined_first_share": 1.0
@@ -287,24 +279,24 @@
    "no",
    "yes"
   ],
-  "WI_combined": 27.202564497417065,
+  "WI_combined": 28.75821551080559,
   "WI_rank": 33,
   "first": [
-   "MD 62.6",
-   "NJ 57.0",
-   "DE 55.7",
-   "VA 54.4",
-   "MN 54.3"
+   "MD 61.4",
+   "NJ 56.4",
+   "DE 54.3",
+   "VA 53.9",
+   "NY 52.7"
   ],
   "last": [
-   "LA 36.5",
-   "OK 31.8",
-   "AR 28.9",
-   "WI 27.2"
+   "LA 37.8",
+   "OK 33.4",
+   "AR 31.5",
+   "WI 28.8"
   ],
   "largest_rank_change_same_states": [
-   5,
-   "CT"
+   4,
+   "TN"
   ],
   "median_margin_before": 7.5,
   "median_margin_after": 4.7

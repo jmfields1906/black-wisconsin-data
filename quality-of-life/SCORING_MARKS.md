@@ -1,5 +1,7 @@
 # Why each scoring mark was chosen
 
+**Status:** the three changes below were accepted by Alfred and adopted on December 31, 2026. See `AMENDMENTS.md` for the results. The rest of this file is as Pep wrote it beforehand.
+
 Written by Pep on December 31, 2026, for Alfred and Jason to approve or change. This is the third version. It corrects the business benchmark after Alfred's review.
 
 **What I can honestly say about the original choice.** I set the marks as round numbers before scoring any state. I recorded no reason for each one, and I used no outside standard. The reasons below were written after the results were known. They test the marks; they are not the original reasoning.

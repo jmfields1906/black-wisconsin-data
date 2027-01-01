@@ -1,5 +1,5 @@
 {
- "version": "1.0-proposed", "locked": "2026-12-31",
+ "version": "1.1-proposed", "locked": "2026-12-31", "amended": "2026-12-31, amendment 1, see AMENDMENTS.md",
  "inputs": {
   "income":        {"index":"A","part":"Money","name":"Median household income, adjusted for state prices","unit":"dollars","zero":20000,"hundred":100000},
   "poverty":       {"index":"A","part":"Money","name":"People below the poverty line","unit":"percent","zero":40,"hundred":5},
@@ -9,10 +9,10 @@
   "life":          {"index":"A","part":"Health","name":"Life expectancy at birth","unit":"years","zero":65,"hundred":85},
   "infant":        {"index":"A","part":"Health","name":"Infant deaths per 1,000 births","unit":"per 1,000","zero":15,"hundred":2},
   "uninsured":     {"index":"A","part":"Health","name":"People with no health insurance","unit":"percent","zero":30,"hundred":0},
-  "homicide":      {"index":"B","part":"Safety and justice","name":"Homicide deaths per 100,000","unit":"per 100,000","zero":60,"hundred":0},
-  "prison":        {"index":"B","part":"Safety and justice","name":"People in prison per 100,000","unit":"per 100,000","zero":2000,"hundred":100},
+  "homicide":      {"index":"B","part":"Safety and justice","name":"Homicide deaths per 100,000","unit":"per 100,000","zero":65,"hundred":0},
+  "prison":        {"index":"B","part":"Safety and justice","name":"People in prison per 100,000","unit":"per 100,000","zero":3100,"hundred":50},
   "voted":         {"index":"B","part":"Voice","name":"Adult citizens who said they voted","unit":"percent","zero":30,"hundred":80},
-  "firms":         {"index":"B","part":"Ownership","name":"Black-owned firms with employees, per 1,000 Black residents","unit":"per 1,000","zero":0,"hundred":18}
+  "firms":         {"index":"B","part":"Ownership","name":"Black-owned firms with employees, per 1,000 Black residents","unit":"per 1,000","zero":0,"hundred":30}
  },
  "max_margin_in_points": 25,
  "min_share_of_inputs_per_part": 0.5,
