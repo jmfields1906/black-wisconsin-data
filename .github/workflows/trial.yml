@@ -1,0 +1,33 @@
+name: Trial, two-election turnout, full run
+on:
+  push:
+    branches: [trial-turnout-run]
+permissions:
+  contents: read
+env:
+  TZ: America/Chicago
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Full run
+        run: |
+          cd quality-of-life
+          python build_index.py
+          python -W ignore -m unittest test_all
+          python - <<'X'
+          import build_index as b
+          R=b.json.load(open('rules.json'))
+          for y,u in R['turnout_tables'].items():
+              for r in b.sheet(b.get(u)):
+                  a=(r.get('A') or '')
+                  if len(a)>40 or 'Margin' in r.get('N','') or 'ALABAMA' in a.upper(): print('NOTE',y,a[:600],r.get('M'),r.get('N'),r.get('B'))
+              t=b.voting_table(u,y)
+              print('TAB',y,b.json.dumps(t))
+          X
+          sha256sum state_scores.csv state_inputs.csv world_measures.csv places.json data/releases.json rules.json
+          tar czf - state_scores.csv state_inputs.csv world_measures.csv places.json data/releases.json | base64 -w 1000 | sed 's/^/PACK:/'
