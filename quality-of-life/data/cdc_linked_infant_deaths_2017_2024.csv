@@ -1,0 +1,52 @@
+state,code,black_deaths,black_births,black_rate_per_1000,black_margin_90,black_status,white_deaths,white_births,white_rate_per_1000,white_margin_90,years,race_definition,source,retrieved_utc
+Alabama,AL,1549,134330,11.5313,0.4820,Scored,1436,268162,5.3550,0.2325,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Alaska,AK,17,2092,8.1262,3.2421,Not scored: fewer than 20 deaths,159,38109,4.1722,0.5443,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Arizona,AZ,360,35066,10.2664,0.8901,Scored,1200,250314,4.7940,0.2277,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Arkansas,AR,701,52946,13.2399,0.8226,Scored,1230,182944,6.7234,0.3154,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+California,CA,1416,166944,8.4819,0.3708,Scored,2832,920582,3.0763,0.0951,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Colorado,CO,219,24134,9.0743,1.0087,Scored,1080,284309,3.7987,0.1901,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Connecticut,CT,288,33653,8.5579,0.8295,Scored,427,147124,2.9023,0.2310,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Delaware,DE,258,22086,11.6816,1.1964,Scored,150,39858,3.7634,0.5055,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+District of Columbia,DC,319,30584,10.4303,0.9607,Scored,48,22560,2.1277,0.5052,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Florida,FL,4012,372068,10.7830,0.2800,Scored,3468,737453,4.7027,0.1314,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Georgia,GA,3456,338643,10.2054,0.2856,Scored,2121,433318,4.8948,0.1748,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Hawaii,HI,37,2924,12.6539,3.4221,Not scored: margin too wide,96,24516,3.9158,0.6574,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Idaho,ID,22,2141,10.2756,3.6038,Not scored: margin too wide,578,134944,4.2833,0.2931,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Illinois,IL,2132,171078,12.4622,0.4440,Scored,2393,570070,4.1977,0.1412,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Indiana,IN,969,80537,12.0317,0.6358,Scored,2665,454413,5.8647,0.1869,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Iowa,IA,223,21233,10.5025,1.1569,Scored,937,225355,4.1579,0.2234,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Kansas,KS,224,18827,11.8978,1.3077,Scored,1021,192477,5.3045,0.2731,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Kentucky,KY,400,40076,9.9810,0.8209,Scored,1839,331353,5.5500,0.2129,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Louisiana,LA,1873,167444,11.1858,0.4252,Scored,1229,231085,5.3184,0.2496,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Maine,ME,49,4965,9.8691,2.3192,Scored,443,83555,5.3019,0.4144,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Maryland,MD,1579,164739,9.5849,0.3968,Scored,866,222940,3.8845,0.2171,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Massachusetts,MA,393,56060,7.0103,0.5817,Scored,770,305646,2.5193,0.1493,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Michigan,MI,1992,148433,13.4202,0.4946,Scored,2682,571809,4.6904,0.1490,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Minnesota,MN,566,63066,8.9747,0.6206,Scored,1230,346007,3.5548,0.1667,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Mississippi,MS,1440,118130,12.1900,0.5284,Scored,923,143184,6.4463,0.3490,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Missouri,MO,899,77121,11.6570,0.6395,Scored,2123,408015,5.2032,0.1858,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Montana,MT,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,Not published by CDC,317,72070,4.3985,0.4064,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Nebraska,NE,157,12830,12.2369,1.6065,Scored,644,133238,4.8335,0.3133,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Nevada,NV,329,34974,9.4070,0.8531,Scored,406,93991,4.3196,0.3526,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+New Hampshire,NH,19,2091,9.0866,3.4292,Not scored: fewer than 20 deaths,270,82213,3.2842,0.3288,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+New Jersey,NJ,882,103114,8.5536,0.4738,Scored,928,367855,2.5227,0.1362,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+New Mexico,NM,36,3050,11.8033,3.2361,Scored,228,46890,4.8624,0.5297,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+New York,NY,2008,237976,8.4378,0.3098,Scored,2714,850412,3.1914,0.1008,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+North Carolina,NC,2577,213909,12.0472,0.3904,Scored,2510,499818,5.0218,0.1649,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+North Dakota,ND,36,4813,7.4797,2.0507,Scored,258,58610,4.4020,0.4508,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Ohio,OH,2271,169562,13.3933,0.4623,Scored,4028,743900,5.4147,0.1403,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Oklahoma,OK,406,30838,13.1656,1.0748,Scored,1305,214426,6.0860,0.2771,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Oregon,OR,65,8142,7.9833,1.6289,Scored,837,206569,4.0519,0.2304,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Pennsylvania,PA,1430,135085,10.5859,0.4605,Scored,3082,695081,4.4340,0.1314,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Rhode Island,RI,57,6386,8.9258,1.9448,Scored,137,45448,3.0144,0.4237,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+South Carolina,SC,1505,127118,11.8394,0.5020,Scored,1257,254682,4.9356,0.2290,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+South Dakota,SD,34,3079,11.0425,3.1153,Scored,376,65227,5.7645,0.4890,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Tennessee,TN,1399,120455,11.6143,0.5108,Scored,2339,422169,5.5404,0.1884,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Texas,TX,3773,376213,10.0289,0.2686,Scored,4437,981089,4.5225,0.1117,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Utah,UT,46,4748,9.6883,2.3498,Scored,1294,266826,4.8496,0.2218,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Vermont,VT,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,Not published by CDC,152,38173,3.9819,0.5313,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Virginia,VA,1604,154560,10.3778,0.4263,Scored,1950,415962,4.6879,0.1746,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Washington,WA,255,30448,8.3749,0.8627,Scored,1476,368098,4.0098,0.1717,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+West Virginia,WV,58,4746,12.2208,2.6397,Scored,837,126745,6.6038,0.3755,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Wisconsin,WI,659,49485,13.3172,0.8534,Scored,1599,348158,4.5927,0.1889,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01
+Wyoming,WY,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,Not published by CDC,193,39068,4.9401,0.5850,2017-2024,"Mother single race alone, not Hispanic",https://wonder.cdc.gov/lbd-current-expanded.html,2027-01-01

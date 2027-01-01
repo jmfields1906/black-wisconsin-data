@@ -200,7 +200,7 @@ Launch the U.S. side first. Lead with outcomes for Black residents and compariso
 
 **Monthly updates:** add `python build_index.py` and `python -m unittest test_all` to the refresh that runs on the 5th, and include this folder in the review it opens. The script finds newer releases itself. If a source fails or returns an older release, it saves nothing and the last approved numbers stay. If a rule file changes without a new recorded fingerprint, it stops.
 
-**What will not update by itself:** the three County Health Rankings measures, because that program is ending, and the EU survey, which was typed by hand.
+**What will not update by itself:** infant deaths, which a person downloads from CDC each year (amendment 3); life expectancy and homicide from County Health Rankings, because that program is ending; and the EU survey, which was typed by hand.
 
 ## Review status
 

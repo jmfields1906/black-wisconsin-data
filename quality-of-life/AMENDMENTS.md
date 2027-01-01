@@ -110,3 +110,76 @@ Equal scores share a place. These come from a full run of `build_index.py` on fr
 - **It is not one larger survey.** It is two published rates averaged. People also tend to over-report voting.
 
 **Still missing a measure:** the other 21 places. Each one's missing measures are in `state_inputs.csv`.
+
+## Amendment 3, January 1, 2027
+
+Found and drafted by Pep. Alfred independently checked the Black rates and recommended the under-20 rule. Claude ran the before-and-after results a second time, and every table matched. Alfred then checked the White figures, and all 51 places matched. Approved by Jason M. Fields on January 1, 2027.
+
+**The change**
+
+1. **Source.** Infant deaths move from County Health Rankings, 2017 to 2023, to [CDC's linked birth and infant death records](https://wonder.cdc.gov/lbd-current-expanded.html), 2017 to 2024, for Black and White residents alike.
+2. **Race definition.** Babies whose mother is Black alone, not Hispanic. The White comparison uses mothers who are White alone, not Hispanic.
+3. **Small counts.** A rate based on fewer than 20 deaths is not scored. CDC marks those rates as unreliable.
+4. **Margin.** The 90 percent margin is 1.645 × rate ÷ √deaths.
+
+The scoring marks (15 and 2), the 25-point margin limit, the 12-measure rule and every other measure stay the same.
+
+**Why:** County Health Rankings divides deaths from [death records by births from birth records](https://www.countyhealthrankings.org/health-data/population-health-and-well-being/length-of-life/life-span/infant-mortality), and race can be recorded differently on the two. Linked records match each death to that baby's own birth record. [CDC says](https://www.ncbi.nlm.nih.gov/books/NBK623532/) they are more accurate for rates by race.
+
+**When this was decided:** we saw the results before writing this, including Wisconsin's. We tested 2017 to 2023 and 2017 to 2024, and reviewed both, before choosing. The under-20 rule was also added after seeing the rates. It follows CDC's existing standard. Wisconsin's score goes up.
+
+**Wisconsin**
+
+| | Before | After |
+|---|---|---|
+| Black infant deaths per 1,000 births | 15.0 (margin 1.0), 2017 to 2023 | 13.3 (margin 0.9), 2017 to 2024 |
+| Material score, Black residents | 31.8 | 33.2 |
+| Material score, White residents | 81.3 | 81.1 |
+| Gap | 49.5 | 47.9 |
+| Combined score | 28.7 (22.4 to 31.0) | 29.4 (22.9 to 31.7) |
+| Place | 30 of 30 | 30 of 30 |
+
+**The drop from 15.0 to 13.3 is a change of source. It is not an improvement in infant deaths and must never be shown as a trend.**
+
+| Place | Before | After | Change | Place before, of 30 | Place after, of 30 | Range after |
+|---|---|---|---|---|---|---|
+| Maryland | 61.5 | 61.7 | +0.2 | 1 | 1 | 60.0 to 63.2 |
+| New Jersey | 56.4 | 56.7 | +0.3 | 2 | 2 | 54.9 to 58.4 |
+| Virginia | 54.0 | 53.9 | -0.1 | 3 | 3 | 52.5 to 55.3 |
+| New York | 52.7 | 52.7 | +0.0 | 4 | 4 | 51.4 to 53.9 |
+| Minnesota | 52.6 | 52.6 | +0.0 | 5 | 5 | 49.6 to 55.4 |
+| Georgia | 51.6 | 51.9 | +0.3 | 7 | 6 | 50.8 to 52.9 |
+| Massachusetts | 51.8 | 51.8 | +0.0 | 6 | 7 | 48.9 to 54.5 |
+| California | 51.1 | 51.3 | +0.2 | 8 | 8 | 50.1 to 52.5 |
+| Washington | 50.9 | 51.3 | +0.4 | 9 | 8 | 47.2 to 55.2 |
+| Arizona | 50.5 | 50.4 | -0.1 | 10 | 10 | 47.2 to 53.5 |
+| North Carolina | 49.4 | 49.7 | +0.3 | 11 | 11 | 48.2 to 51.1 |
+| Texas | 47.7 | 48.0 | +0.3 | 13 | 12 | 46.8 to 49.1 |
+| Florida | 47.9 | 47.8 | -0.1 | 12 | 13 | 46.7 to 48.9 |
+| Pennsylvania | 45.1 | 45.8 | +0.7 | 14 | 14 | 43.9 to 47.6 |
+| Mississippi | 44.2 | 44.1 | -0.1 | 15 | 15 | 43.0 to 45.2 |
+| South Carolina | 44.0 | 44.1 | +0.1 | 16 | 15 | 42.6 to 45.6 |
+| Nevada | 43.8 | 43.8 | +0.0 | 17 | 17 | 41.2 to 46.3 |
+| Tennessee | 43.3 | 43.4 | +0.1 | 18 | 18 | 41.7 to 45.1 |
+| Illinois | 42.4 | 42.5 | +0.1 | 19 | 19 | 40.8 to 44.1 |
+| Kansas | 42.2 | 42.2 | +0.0 | 20 | 20 | 38.4 to 45.6 |
+| Michigan | 41.8 | 41.7 | -0.1 | 21 | 21 | 40.2 to 43.2 |
+| Ohio | 40.9 | 41.6 | +0.7 | 22 | 22 | 40.0 to 43.0 |
+| Missouri | 40.1 | 40.4 | +0.3 | 23 | 23 | 38.0 to 42.6 |
+| Kentucky | 39.7 | 40.2 | +0.5 | 25 | 24 | 37.0 to 43.1 |
+| Alabama | 39.8 | 39.9 | +0.1 | 24 | 25 | 38.4 to 41.4 |
+| Indiana | 38.8 | 39.4 | +0.6 | 26 | 26 | 36.3 to 41.4 |
+| Louisiana | 37.8 | 38.0 | +0.2 | 27 | 27 | 36.5 to 39.3 |
+| Oklahoma | 33.4 | 33.7 | +0.3 | 28 | 28 | 29.9 to 37.2 |
+| Arkansas | 31.5 | 31.3 | -0.2 | 29 | 29 | 28.7 to 33.6 |
+| Wisconsin | 28.7 | 29.4 | +0.7 | 30 | 30 | 22.9 to 31.7 |
+
+Equal scores share a place. The same 30 places have a combined score. Places scored on infant deaths rise from 42 to 44, and places with all eight material measures from 41 to 43: South Dakota (50.4) and West Virginia (37.4) join. No shared score changes. Some of its ranges move by a few tenths because the random draws shift.
+
+**Not scored on infant deaths (7):** Montana, Vermont and Wyoming (not published by CDC); Alaska (17 deaths) and New Hampshire (19 deaths); Hawaii and Idaho (margin too wide).
+
+**How to get the same figures:** on the CDC request form, accept the data-use terms. Group by state. Under Mother's Single Race 6, choose Black or African American, then run it again with White. Under Mother's Hispanic Origin, choose Not Hispanic or Latino. Under Year of Death, select every year from 2017 to 2024, because the form starts on 2024 only. The rate is 1,000 × deaths ÷ births, not CDC's rounded rate.
+
+The results are in `data/cdc_linked_infant_deaths_2017_2024.csv`. SHA-256: `dee7f7e61c5d704c77c24106ff6bc3364d38dda458d544e8e676b33d7aae52ad`. The fingerprint is also in `rules.json`, and the build stops if the file changes. CDC does not allow counts of nine or fewer to be published. The file has none.
+
+**Limits:** it needs a manual download each year. The two sources cover different years, though Wisconsin's linked rate was 13.4 for 2017 to 2023, so nearly all of its change comes from the source. The margin covers chance variation only.

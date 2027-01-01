@@ -272,8 +272,8 @@ def quality():
     for r in rows:
         by.setdefault(r["code"], {})[key[r["measure"]]] = r
     first = next(iter(by.values()))
-    src = lambda k, u: "County Health Rankings" if "countyhealth" in u else "Bureau of Justice Statistics" if "bjs.ojp" in u else "Census Bureau, 2024; Census Bureau, 2020" if "; " in u else "Census Bureau" + (f", table {u.rsplit('.', 1)[1]}" if "data.census" in u else "")
-    note = {"prison": "Not comparable for Alaska, Connecticut, Delaware, D.C., Hawaii, Rhode Island and Vermont", "voted": "Some states have no reliable figure for both elections"}
+    src = lambda k, u: "CDC linked birth and infant death records" if "wonder.cdc" in u else "County Health Rankings" if "countyhealth" in u else "Bureau of Justice Statistics" if "bjs.ojp" in u else "Census Bureau, 2024; Census Bureau, 2020" if "; " in u else "Census Bureau" + (f", table {u.rsplit('.', 1)[1]}" if "data.census" in u else "")
+    note = {"prison": "Not comparable for Alaska, Connecticut, Delaware, D.C., Hawaii, Rhode Island and Vermont", "voted": "Some states have no reliable figure for both elections", "infant": "New source since January 2027. Do not compare with the figure shown here before"}
     n = lambda x: None if x in ("NOT AVAILABLE", "none published") else float(x)
     whole = lambda x: None if x is None else int(x) if x == int(x) and x >= 1000 else x
     places = []
@@ -296,7 +296,7 @@ def quality():
             "eu": sorted(([names[r["code"]], float(r["percent"]) if float(r["percent"]) % 1 else int(float(r["percent"])), names[r["code"]] in EU_CAREFUL] for r in eu), key=lambda x: (x[1], x[0]))}
 
 
-RELEASE = "2027-01-01.json"  # the newest release that can be rebuilt exactly, in quality-of-life/replay
+RELEASE = "2027-01-01-amendment-3.json"  # the newest release that can be rebuilt exactly, in quality-of-life/replay
 HOW = {  # how each Explorer figure is made, for the methodology page
     "income": "Median household income and its margin, divided by the state's {price} price level (all items, U.S. = 100), times 100. {bea}",
     "poverty": "People below the poverty level ÷ everyone whose poverty status is known.",
@@ -304,7 +304,7 @@ HOW = {  # how each Explorer figure is made, for the methodology page
     "homeowners": "Homes lived in by their owner ÷ all occupied homes.",
     "bachelors": "Adults 25 and over with a bachelor's degree or higher ÷ all adults 25 and over. Men and women are added.",
     "life": "Used as published for each state ({chr}).",
-    "infant": "Used as published for each state ({chr}). Infant deaths come from death records and births from birth records. The two are not CDC's linked records.",
+    "infant": "Infant deaths ÷ births, times 1,000, from counts in {cdc}. Rates based on fewer than 20 deaths are not scored. Margin: 1.645 × rate ÷ √deaths.",
     "uninsured": "People with no coverage, all ages added ÷ everyone in the table.",
     "homicide": "Used as published for each state ({chr}).",
     "prison": "Black, non-Hispanic people under the state's prison authority ÷ Black, non-Hispanic residents ({b03002}), times 100,000. The source gives no margin.",
@@ -321,7 +321,8 @@ def write_methodology(q, site):
     repo = "https://github.com/jmfields1906/black-wisconsin-data"
     M, acs = {m["k"]: m for m in q["measures"]}, next(m["u"] for m in q["measures"] if m["k"] == "income").rsplit(".", 1)[0]
     links = {"bea": link("https://apps.bea.gov/regional/zip/SARPP.zip", "Bureau of Economic Analysis price data"), "b03002": link(acs + ".B03002", "table B03002"), "b02009": link(acs + ".B02009", "table B02009"),
-             "chr": link(repo + "/blob/main/quality-of-life/data/county_health_rankings_states_final_edition.csv", "the saved file"), "price": M["income"]["when"][-4:]}
+             "chr": link(repo + "/blob/main/quality-of-life/data/county_health_rankings_states_final_edition.csv", "the saved file"), "price": M["income"]["when"][-4:],
+             "cdc": link(repo + "/blob/main/quality-of-life/data/cdc_linked_infant_deaths_2017_2024.csv", "the saved file")}
     source = {"voted": ", voting survey, Table 4b", "firms": ", Annual Business Survey"}
     show = lambda m, v: f"${v:,.0f}" if m["unit"] == "dollars" else f"{v:g}%" if m["unit"] == "percent" else f"{v:,g} years" if m["unit"] == "years" else f"{v:,g}"
     rows = "".join(f'<tr><td><strong>{esc(m["name"])}</strong></td><td>{esc(m["who"])}</td><td>{esc(m["when"])}</td><td>{show(m, m["zero"])} and {show(m, m["hundred"])}</td><td>{HOW[k].format(**links)}</td><td>{"<br>".join(link(u, t + source.get(k, "")) for u, t in zip(m["u"].split("; "), m["src"].split("; ")))}</td></tr>' for k, m in M.items())

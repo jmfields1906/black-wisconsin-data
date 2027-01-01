@@ -39,12 +39,12 @@ class Explorer(unittest.TestCase):
         self.assertIn('href="methodology/"', self.page)
 
     def test_saved_release_is_described_correctly(self):
-        saved = json.load(open(os.path.join(build.QUALITY, "replay", "2027-01-01.json"), encoding="utf-8"))
+        saved = json.load(open(os.path.join(build.QUALITY, "replay", build.RELEASE), encoding="utf-8"))
         now = all(hashlib.sha256(open(os.path.join(build.QUALITY, n), "rb").read()).hexdigest() == h for n, h in saved["expected"].items())
         page = open(os.path.join(build.QUALITY, "site", "methodology", "index.html"), encoding="utf-8").read()
-        self.assertEqual("are the January 1, 2027 release" in page, now)
+        self.assertEqual(f"are the {saved['name']} release" in page, now)
         self.assertEqual(saved["build_date"], "2026-12-31")
-        for text in ("33 combined scores and 51 material scores", "30 and 41", "÷ 100 ×", "normal curve", "2024 price level"):
+        for text in ("33 combined scores and 51 material scores", "30 and 43", "÷ 100 ×", "normal curve", "2024 price level"):
             self.assertIn(text, page)
 
     def test_turnout_averages_two_elections(self):
@@ -60,13 +60,29 @@ class Explorer(unittest.TestCase):
         self.assertFalse(b.too_wide(rules, "voted", b.average((50, 15), (50, 20))[1]))  # exactly 12.5
         self.assertTrue(b.too_wide(rules, "voted", b.average((50, 15), (50, 20.001))[1]))
         places = {p["code"]: p for p in self.q["places"]}
-        self.assertEqual(places["WI"]["c"][0], 28.7)
+        self.assertEqual(places["WI"]["c"][0], 29.4)
         self.assertIsNotNone(places["IA"]["m"]["voted"][2])  # Iowa clears turnout but has no firms figure
         self.assertEqual((places["IA"]["n"], places["IA"]["m"]["firms"][2]), (11, None))
         self.assertEqual({c for c in ("CO", "OR") if places[c]["m"]["voted"][2] is not None}, set())
         self.assertEqual(sum(p["n"] == 12 for p in places.values()), 30)
         self.assertIn("Likely too high", self.page)
         self.assertIn("assumes the two surveys are unrelated", self.page)
+
+    def test_infant_deaths_come_from_cdc_linked_records(self):
+        rules = json.load(open(os.path.join(build.QUALITY, "rules.json"), encoding="utf-8"))["infant_deaths"]
+        raw = open(os.path.join(build.QUALITY, "data", rules["file"]), "rb").read()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), rules["sha256"])
+        places = {p["code"]: p["m"]["infant"] for p in self.q["places"]}
+        for r in csv.DictReader(io.StringIO(raw.decode("utf-8"))):
+            value, margin, points, note, _ = places[r["code"]]
+            if r["black_deaths"] == "NOT AVAILABLE":
+                self.assertIsNone(value)
+                continue
+            self.assertGreaterEqual(int(r["black_deaths"]), 10)  # CDC does not allow smaller counts to be published
+            self.assertAlmostEqual(value, 1000 * int(r["black_deaths"]) / int(r["black_births"]), delta=.051)
+            self.assertEqual(points is not None, r["black_status"] == "Scored", r["code"])
+        self.assertIn("20 deaths", places["AK"][3])
+        self.assertEqual(sum(v[2] is not None for v in places.values()), 44)
 
     def test_world_averages_are_not_on_the_page(self):
         world = json.load(open(os.path.join(build.QUALITY, "places.json"), encoding="utf-8"))["world"]

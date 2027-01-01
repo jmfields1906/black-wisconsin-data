@@ -7,7 +7,7 @@ import datetime, json, re, shutil, sys, tempfile
 from pathlib import Path
 from replay_release import OUTPUTS, digest, on
 
-CODE = ["build_index.py", "rules.json", "rules_world.json", "data/county_health_rankings_states_final_edition.csv", "data/fra_black_residents_2022.csv"]
+CODE = ["build_index.py", "rules.json", "rules_world.json", "data/county_health_rankings_states_final_edition.csv", "data/fra_black_residents_2022.csv", "data/cdc_linked_infant_deaths_2017_2024.csv"]
 
 
 def main(explorer, release, day, out):

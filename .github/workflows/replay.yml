@@ -34,3 +34,7 @@ jobs:
         run: |
           git worktree add -q "$RUNNER_TEMP/second" "$(git log -1 --no-merges --format=%h -- "$REPLAY/2027-01-01.json")"
           python "$REPLAY/replay_release.py" "$RUNNER_TEMP/second/quality-of-life" "$REPLAY/2027-01-01.json"
+      - name: January 1, 2027, amendment 3
+        run: |
+          git worktree add -q "$RUNNER_TEMP/third" "$(git log -1 --no-merges --format=%h -- "$REPLAY/2027-01-01-amendment-3.json")"
+          python "$REPLAY/replay_release.py" "$RUNNER_TEMP/third/quality-of-life" "$REPLAY/2027-01-01-amendment-3.json"
