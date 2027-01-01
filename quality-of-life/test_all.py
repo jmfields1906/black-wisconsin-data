@@ -26,6 +26,16 @@ class T(unittest.TestCase):
             if s["combined_50_50"] != b.NA:
                 self.assertAlmostEqual(float(s["combined_50_50"]), math.sqrt(float(s["index_a_material"]) * float(s["index_b_safety_voice_ownership"])), delta=.11)
 
+    def test_same_measure_score(self):
+        """All 51 use the identical measures, rebuilt here from printed points."""
+        R, pt = json.load(open(b.P("rules.json")))["inputs"], {}
+        for x in rd("state_inputs.csv"): pt[x["code"], x["measure"]] = x["points_0_to_100"]
+        S = rd("state_scores.csv"); self.assertEqual(len({s["same_measures_used"] for s in S}), 1)
+        for s in S:
+            parts = {}
+            for k in s["same_measures_used"].split("; "): parts.setdefault(R[k]["part"], []).append(float(pt[s["code"], R[k]["name"]]))
+            self.assertAlmostEqual(float(s["same_measures_score"]), sum(sum(v) / len(v) for v in parts.values()) / len(parts), delta=.11)
+
     def test_every_figure_has_source_period_population(self):
         for x in rd("state_inputs.csv"):
             self.assertTrue(x["link"].startswith("https://") and x["period"] and x["population"]); self.assertEqual(x["status"], "proposed")
@@ -47,14 +57,13 @@ class T(unittest.TestCase):
     def test_chooser(self):
         js = r"""const {choose}=require('./chooser.js'),a=require('assert'),D=require('./places.json');
 const M=(p,m=1)=>({points:p,margin:m}),P=[{name:'X',code:'X',measures:{a:M(80),b:M(20)}},{name:'Y',code:'Y',measures:{a:M(40),b:M(90)}},{name:'Z',code:'Z',measures:{a:M(99)}}];
-a.equal(choose(P,{a:3,b:0}).results[0].code,'Z');a.equal(choose(P,{a:1,b:3}).results[0].code,'Y');
-a.deepEqual(choose(P,{a:1,b:3}).notEnough.map(x=>x.code),['Z']);a.equal(choose(P,{}).results.length,0);
-a.deepEqual(choose(P,{a:3,b:1}).results.find(x=>x.code=='Z').missing,['b']);
-const G=[{name:'X',code:'X',measures:{a:M(50),b:M(50),c:M(50)}},{name:'Z',code:'Z',measures:{a:M(99),b:M(99),c:M(99),e:M(99),f:M(99),g:M(99),h:M(99)}}],g=choose([G[0],{...G[1]}].map(p=>p.code=='X'?{...p,measures:{...p.measures,d:M(50),e:M(50),f:M(50),g:M(50),h:M(50)}}:p),{a:2,b:2,c:2,d:3,e:2,f:2,g:2,h:2});
-a.deepEqual([g.results.map(x=>x.code),g.topGroup.map(x=>x.code),g.missingTop.map(x=>x.code),g.notEnough.length],[['X'],['X'],['Z'],0]);
-a.equal(D.us.places.length,51);a.ok(D.world.places.length>200);
-const w=choose(D.world.places,{w_discrimination:3});a.equal(w.results.length,13);
-const u=choose(D.us.places,{homeowners:3,life:3,homicide:2});a.ok(u.results.length>40&&u.topGroup.length>=1);"""
+let r=choose(P,{a:3,b:0});a.equal(r.results[0].code,'Z');
+r=choose(P,{a:1,b:3});a.equal(r.results[0].code,'Y');a.deepEqual(r.incomplete.map(x=>[x.code,x.missingTop[0]]),[['Z','b']]);
+r=choose(P,{a:3,b:1});a.ok(!r.results.some(x=>x.code=='Z')&&!r.topGroup.some(x=>x.code=='Z'));a.deepEqual(r.incomplete[0].missing,['b']);a.equal(r.incomplete[0].missingTop.length,0);
+a.equal(choose(P,{}).results.length,0);a.equal(D.us.places.length,51);a.ok(D.world.places.length>200);
+for(const k of Object.keys(D.us.measures)){const w=Object.fromEntries(Object.keys(D.us.measures).map(m=>[m,1]));w[k]=3;const q=choose(D.us.places,w);
+ a.equal(q.results.length+q.incomplete.length,51);for(const x of q.results)a.ok(D.us.places.find(p=>p.code==x.code).measures[k])}
+a.equal(choose(D.world.places,{w_discrimination:3}).results.length,13);"""
         subprocess.run(["node", "-e", js], cwd=H, check=True)
 
 

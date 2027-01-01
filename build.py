@@ -254,6 +254,7 @@ def write(data):
 
 
 QUALITY = os.path.join(HERE, "quality-of-life")
+SHARED = {"income": "income", "poverty": "poverty", "employment": "jobs", "homeowners": "homeownership", "bachelors": "bachelor's degrees", "life": "life expectancy", "infant": "infant deaths", "uninsured": "health insurance"}
 EU_CAREFUL = ("Luxembourg", "Sweden")  # the EU agency asks readers to take these two with caution
 
 
@@ -282,14 +283,15 @@ def quality():
             r, q = by[p["code"]][k], p["measures"].get(k)
             m[k] = [whole(n(r["value"])), whole(n(r["margin_of_error_90"])), q and q["points"], "" if q else r["note"], q and q["margin"]]
         t = lambda *c: [n(s[x]) for x in c]
-        places.append({"name": p["name"], "code": p["code"], "black": p["black_residents"], "note": p["note"], "n": int(s["inputs_scored"]), "w": n(s["index_a_white_residents"]), "m": m,
-                       "a": t("index_a_material", "a_low", "a_high"), "c": t("combined_50_50", "combined_low", "combined_high")})
+        places.append({"name": p["name"], "code": p["code"], "black": p["black_residents"], "note": p["note"], "n": int(s["inputs_scored"]), "m": m,
+                       "a": t("index_a_material", "a_low", "a_high"), "c": t("combined_50_50", "combined_low", "combined_high"),
+                       "s": n(s["same_measures_score"]), "sw": n(s["same_measures_white_residents"]), "sg": n(s["same_measures_gap"])})
     eu = quality_rows("data", "fra_black_residents_2022.csv")
     names = {p["code"]: p["name"] for p in P["world"]["places"]}
     return {"retrieved": datetime.date.fromisoformat(P["retrieved"]).strftime("%B %d, %Y").replace(" 0", " "),
             "measures": [{"k": k, "name": r["name"], "unit": r["unit"], "part": r["part"], "index": r["index"], "zero": r["zero"], "hundred": r["hundred"], "note": note.get(k, ""),
                           "who": first[k]["population"], "when": first[k]["period"], "u": first[k]["link"], "src": src(k, first[k]["link"])} for k, r in rules.items()],
-            "places": places, "euLink": "https://fra.europa.eu/en/publication/2023/being-black-eu",
+            "shared": ", ".join(SHARED[k] for k in next(iter(scores.values()))["same_measures_used"].split("; ")), "places": places, "euLink": "https://fra.europa.eu/en/publication/2023/being-black-eu",
             "eu": sorted(([names[r["code"]], float(r["percent"]) if float(r["percent"]) % 1 else int(float(r["percent"])), names[r["code"]] in EU_CAREFUL] for r in eu), key=lambda x: (x[1], x[0]))}
 
 
@@ -302,11 +304,15 @@ def write_quality():
     a, rest = page.split("/*QUALITY*/", 1)
     with open(os.path.join(site, "index.html"), "w", encoding="utf-8") as f:
         f.write(a + json.dumps(q).replace("</", "<\\/") + rest.split("/*ENDQUALITY*/", 1)[1])
+    eight = [m["k"] for m in q["measures"] if m["index"] == "A"]
+    full = {p["code"]: all(p["m"][k][2] is not None for k in eight) for p in q["places"]}
     for name in ("state_scores.csv", "state_inputs.csv"):
         rows = quality_rows(name)
         for r in rows:
             if name == "state_scores.csv" and r["inputs_scored"] != r["inputs_total"]:  # the page shows a combined score only when every measure is there
                 r.update({c: "NOT AVAILABLE" for c in r if c.startswith("combined")})
+            if name == "state_scores.csv" and not full[r["code"]]:
+                r.update({c: "NOT AVAILABLE" for c in r if c.startswith(("index_a", "a_"))})
         cols = [c for c in rows[0] if c not in ("status", "likely_rank_range_all_weights")]
         with open(os.path.join(site, name), "w", newline="", encoding="utf-8-sig") as f:
             w = csv.DictWriter(f, cols, extrasaction="ignore")

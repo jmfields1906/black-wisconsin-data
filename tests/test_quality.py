@@ -35,21 +35,27 @@ class Explorer(unittest.TestCase):
         self.assertEqual(len(self.q["eu"]), 13)
         self.assertIn("13 EU countries only, 2022", self.page)
 
-    def test_incomplete_states_are_kept_apart(self):
+    def test_scores_from_fewer_measures_are_never_shown(self):
         with open(os.path.join(build.QUALITY, "site", "state_scores.csv"), encoding="utf-8-sig", newline="") as f:
-            rows = list(csv.DictReader(f))
-        self.assertNotIn("likely_rank_range_all_weights", rows[0])
-        for r in rows:
-            if r["inputs_scored"] != r["inputs_total"]:
-                self.assertEqual(r["combined_50_50"], "NOT AVAILABLE", r["state"])
-        self.assertIn("Do not rank these against the states above", self.page)
+            rows = {r["code"]: r for r in csv.DictReader(f)}
+        self.assertNotIn("likely_rank_range_all_weights", rows["WI"])
+        for p in self.q["places"]:
+            scored = {k for k, v in p["m"].items() if v[2] is not None}
+            eight = {m["k"] for m in self.q["measures"] if m["index"] == "A"}
+            self.assertEqual(rows[p["code"]]["combined_50_50"] == "NOT AVAILABLE", len(scored) < 12, p["code"])
+            self.assertEqual(rows[p["code"]]["index_a_material"] == "NOT AVAILABLE", not eight <= scored, p["code"])
+        self.assertEqual(rows["HI"]["index_a_material"], "NOT AVAILABLE")
+
+    def test_shared_score_covers_every_place(self):
+        self.assertEqual(self.q["shared"], "income, poverty, jobs, homeownership, bachelor's degrees, health insurance")
+        for p in self.q["places"]:
+            self.assertAlmostEqual(p["sw"] - p["s"], p["sg"], delta=.11)
 
     @unittest.skipUnless(shutil.which("node"), "node not installed")
-    def test_a_state_without_the_top_priority_is_never_a_match(self):
+    def test_places_are_compared_only_on_everything_chosen(self):
         js = """const {choose}=require('./chooser.js'),a=require('assert'),P=require('./places.json').us.places;let apart=0;
-const K=Object.keys(require('./rules.json').inputs);for(const k of K)for(const j of K)if(j!==k)for(const w of [1,2,3]){const r=choose(P,{[k]:3,[j]:w,income:w,poverty:w,bachelors:w});
-const lacks=new Set(P.filter(p=>!p.measures[k]).map(p=>p.code));apart+=r.missingTop.length;
-a.ok([...r.results,...r.topGroup].every(x=>!lacks.has(x.code)));a.equal(r.results.length+r.missingTop.length+r.notEnough.length,51);}a.ok(apart>0);"""
+const K=Object.keys(require('./rules.json').inputs);for(const k of K)for(const j of K)if(j!==k)for(const w of [1,2,3]){const r=choose(P,{[k]:3,[j]:w}),lacks=new Set(P.filter(p=>!p.measures[k]||!p.measures[j]).map(p=>p.code));
+a.ok([...r.results,...r.topGroup].every(x=>!lacks.has(x.code)));a.equal(r.incomplete.length,lacks.size);a.equal(r.results.length+lacks.size,51);apart+=lacks.size;}a.ok(apart>0);"""
         subprocess.run(["node", "-e", js], cwd=build.QUALITY, check=True)
 
     def test_a_failed_source_keeps_every_old_file(self):

@@ -98,8 +98,8 @@ def longer(read):
         scores = inputs = []
     span = lambda r, a, lo, hi: f"{r[a]} ({r[lo]} to {r[hi]})"
     for r in scores:
-        put(out, "Quality of Life Explorer, scores", r["state"], {"material": span(r, "index_a_material", "a_low", "a_high"), "combined": span(r, "combined_50_50", "combined_low", "combined_high"),
-                                                                  "white residents": r["index_a_white_residents"], "measures scored": r["inputs_scored"], "note": r["note"]})
+        put(out, "Quality of Life Explorer, scores", r["state"], {"shared": f"{r.get('same_measures_score', '')}, gap {r.get('same_measures_gap', '')}", "material": span(r, "index_a_material", "a_low", "a_high"), "combined": span(r, "combined_50_50", "combined_low", "combined_high"),
+                                                                  "measures scored": r["inputs_scored"], "note": r["note"]})
     for r in inputs:
         put(out, "Quality of Life Explorer, figures", f"{r['measure']}, {r['state']}", {"figure, margin and years": f"{r['value']} ±{r['margin_of_error_90']}, {r['period']}", "points": r["points_0_to_100"], "note": r["note"], "link": r["link"]})
     for r in csv.DictReader(io.StringIO(read("sources.csv"))):  # the date of the last update always moves, so it is left out

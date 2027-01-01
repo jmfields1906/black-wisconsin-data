@@ -29,9 +29,9 @@ class Stop(Exception):
     pass
 
 
-def get(url, limit=None, tries=3):
+def get(url, limit=None):
     """Bytes, or None when the file is not published yet."""
-    for i in range(tries):
+    for i in range(3):
         try:
             h = dict(UA, **({"Range": f"bytes=0-{limit}"} if limit else {}))
             with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=180) as r:
@@ -163,19 +163,18 @@ def sheet(b):
 
 
 def voted():
-    # Each election report has its own page; look for the newest presidential one, so turnout is compared like with like
-    for n in range(625, 589, -1):
-        try:
-            page = get(f"https://www.census.gov/data/tables/time-series/demo/voting-and-registration/p20-{n}.html", tries=2)
-        except Stop:  # census.gov often answers 502 for a page that is not there. main() stops if this leads to an older election
-            page = None
-        m = page and re.search(rb'href="([^"]{0,200}/vote04b_(\d{4})\.xlsx)"', page)
+    # Look in the Census file server for the newest presidential election table, so turnout is compared like with like
+    base, b = "https://www2.census.gov/programs-surveys/cps/tables/p20/", None
+    listing = get(base)
+    for n in sorted({int(x) for x in re.findall(rb'href="(\d{3})/"', listing or b"")}, reverse=True):
+        m = re.search(rb'href="(vote04b_(\d{4})\.xlsx)"', get(f"{base}{n}/") or b"") if n > 585 else None
         if m and int(m[2]) % 4 == 0:
-            y, u = int(m[2]), re.sub(r"^(https?:)?//", "https://", m[1].decode())
+            y, u = int(m[2]), f"{base}{n}/{m[1].decode()}"
             b = get(u)
             if b and b[:2] == b"PK":
                 break
-    else:
+            b = None
+    if not b:
         raise Stop("no voting table found")
     d, st = {}, None
     for r in sheet(b):
@@ -287,7 +286,7 @@ def main():
     POP = dict.fromkeys(R["inputs"], "Black alone")
     POP.update(income="Households headed by someone Black alone", homeowners="Households headed by someone Black alone", life="Black, not Hispanic", infant="Babies of Black, not Hispanic, mothers",
                homicide="Black, not Hispanic", prison="Black, not Hispanic", voted="Black alone citizens age 18 and over", firms="Firms majority-owned by Black people, per Black residents alone or with another race")
-    B, W, inputs, used, flags, hi = {}, {}, [], {}, {}, {}
+    B, W, inputs, used, flags, hi, w_all = {}, {}, [], {}, {}, {}, {}
     for s in NAME:
         adj = lambda t: None if t is None else (t[0] / rpp[s] * 100, t[1] / rpp[s] * 100)
         b = dict(A["B"][s], **H[s]["B"]); b["income"] = adj(b["income"])
@@ -317,9 +316,15 @@ def main():
             f = (lambda x: f"{x:.0f}") if r["unit"] in ("dollars", "per 100,000") else (lambda x: f"{x:.1f}")
             inputs.append([NAME[s], s, f"Index {r['index']}", r["part"], r["name"], f(t[0]) if t else NA, "none published" if t and i == "prison" else f(t[1]) if t else NA, r["unit"], POP[i], *SRC[i],
                            f"{points(r, t[0]):.1f}" if ok else "NOT SCORED", note, today, "proposed"])
-        W[s] = index(R, "A", {i: v[0] for i, v in w.items() if v})
+        w_all[s] = {i: v[0] for i, v in w.items() if v}
+        W[s] = index(R, "A", {i: v for i, v in w_all[s].items() if used[s].get(i)})  # same measures as the Black score, so the gap compares like with like
         B[s] = {i: v[0] for i, v in used[s].items() if v}
     a, b = {s: index(R, "A", B[s]) for s in NAME}, {s: index(R, "B", B[s]) for s in NAME}
+    # Same-measure score: only the Index A measures every place has, so all 51 can be compared fairly
+    shared = [i for i, r in R["inputs"].items() if r["index"] == "A" and all(i in B[s] and i in w_all[s] for s in NAME)]
+    RS = dict(R, inputs={i: R["inputs"][i] for i in shared})
+    sb, sw = ({s: index(RS, "A", {i: d[s][i] for i in shared}) for s in NAME} for d in (B, w_all))
+    srank = {s: 1 + sum(sb[t] > sb[s] for t in NAME) for s in NAME}
     both = [s for s in NAME if a[s] is not None and b[s] is not None]
     rng, sim = random.Random(R["seed"]), {s: {"A": [], "B": [], "C": [], "rank": {w: [] for w in R["weights_shown"]}} for s in NAME}
     for _ in range(R["simulations"]):
@@ -343,7 +348,8 @@ def main():
         allr = sum((S["rank"][w] for w in R["weights_shown"]), []) if s in both else []
         out.append([NAME[s], s, f1(a[s]), *lohi(S["A"]), f1(b[s]), *lohi(S["B"]), *[f1(together(a[s], b[s], x)) for x in R["weights_shown"].values()], *lohi(S["C"]),
                     f"{min(q(S['rank'][w], .05) for w in S['rank'])} to {max(q(S['rank'][w], .95) for w in S['rank'])} of {len(both)}" if allr else NA,
-                    f1(W[s]), f1(None if W[s] is None or a[s] is None else W[s] - a[s]), sum(v is not None for v in used[s].values()), len(R["inputs"]), f"{pop[s]['any']:.0f}", flags[s], today, "proposed"])
+                    f1(W[s]), f1(None if W[s] is None or a[s] is None else W[s] - a[s]), sum(v is not None for v in used[s].values()), len(R["inputs"]), f"{pop[s]['any']:.0f}", flags[s], today, "proposed",
+                    f1(sb[s]), srank[s], f1(sw[s]), f1(sw[s] - sb[s]), "; ".join(shared)])
     G, world = globe(RW)
     us = [{"name": NAME[s], "code": s, "black_residents": round(pop[s]["any"]), "note": flags[s],
            "measures": {i: {"value": round(v[0], 1), "points": round(points(R["inputs"][i], v[0]), 1), "period": SRC[i][0],
@@ -353,7 +359,8 @@ def main():
     if any(rel[k] < old.get(k, 0) for k in rel):
         raise Stop("a source went back to an older release")
     files = {"state_scores.csv": (["state", "code", "index_a_material", "a_low", "a_high", "index_b_safety_voice_ownership", "b_low", "b_high", "combined_50_50", "combined_70_30", "combined_30_70",
-             "combined_low", "combined_high", "likely_rank_range_all_weights", "index_a_white_residents", "index_a_gap", "inputs_scored", "inputs_total", "black_residents_alone_or_with_another_race", "note", "retrieved", "status"], out),
+             "combined_low", "combined_high", "likely_rank_range_all_weights", "index_a_white_residents", "index_a_gap", "inputs_scored", "inputs_total", "black_residents_alone_or_with_another_race", "note", "retrieved", "status",
+             "same_measures_score", "same_measures_order_of_51", "same_measures_white_residents", "same_measures_gap", "same_measures_used"], out),
              "state_inputs.csv": (["state", "code", "index", "part", "measure", "value", "margin_of_error_90", "unit", "population", "period", "link", "points_0_to_100", "note", "retrieved", "status"], inputs),
              "world_measures.csv": (["country", "code", "region", "measure", "value", "unit", "year", "population", "link", "note", "status"], G)}
     for n, (h, rows) in files.items():

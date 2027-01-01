@@ -1,0 +1,22 @@
+{
+ "written": "2026-12-31, before any of these tests were run",
+ "reason": "Alfred's review: compare states on the same measures, test the fixed marks, and test pooled turnout",
+ "same_measures": {
+  "1_core": "Score all 51 on only the Index A measures that every one of the 51 has. Parts stay equal. A part with no such measure is dropped and named.",
+  "2_complete": "Score only the states that have all 8 Index A measures.",
+  "3_pairs": "Compare each pair of states on only the measures both have, with the published part rule. Count wins.",
+  "claim_rule": "A first or last claim may be published only if it holds in the original rules and in all three tests. Test 2 cannot support a claim about a state it leaves out."
+ },
+ "marks": {
+  "clipping": "Count states at 0 or 100 points on each measure.",
+  "observed_range": "Replace each mark with the lowest and highest state value.",
+  "middle_80": "Replace each mark with the 10th and 90th percentile state value.",
+  "shifted": "5,000 random draws, seed 20261231, moving each mark independently by up to 25 percent of the original span. Report the 5th to 95th percentile rank."
+ },
+ "turnout": {
+  "estimate": "Simple average of Black alone citizen turnout in November 2020 and November 2024.",
+  "margin": "Square root of the sum of squared 90 percent margins, divided by 2.",
+  "scored_if": "Same rule as now: margin of 25 points or less. Both elections must be published.",
+  "adoption": "Not adopted by this test. Report coverage, margins and rank changes for Alfred and Jason."
+ }
+}

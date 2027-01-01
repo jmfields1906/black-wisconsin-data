@@ -1,0 +1,312 @@
+{
+ "original": {
+  "first": [
+   "HI",
+   "MD",
+   "VT",
+   "MA",
+   "NH"
+  ],
+  "last": [
+   "OK",
+   "OH",
+   "AR",
+   "IA",
+   "WI"
+  ]
+ },
+ "1_core": {
+  "measures": [
+   "income",
+   "poverty",
+   "employment",
+   "homeowners",
+   "bachelors",
+   "uninsured"
+  ],
+  "parts_dropped": [],
+  "first": [
+   "MD 73.1",
+   "HI 71.0",
+   "DE 67.6",
+   "MA 67.2",
+   "VA 64.9"
+  ],
+  "last": [
+   "WI 46.7",
+   "IA 46.2",
+   "NE 46.1",
+   "ND 41.5",
+   "WY 41.3"
+  ]
+ },
+ "2_complete": {
+  "states": 41,
+  "left_out": [
+   "AK",
+   "HI",
+   "ID",
+   "MT",
+   "ND",
+   "NH",
+   "SD",
+   "VT",
+   "WV",
+   "WY"
+  ],
+  "first": [
+   "MD 64.9",
+   "MA 62.0",
+   "DE 57.6",
+   "CT 56.8",
+   "VA 56.7"
+  ],
+  "last": [
+   "OK 38.0",
+   "OH 37.9",
+   "AR 37.9",
+   "IA 37.8",
+   "WI 31.8"
+  ]
+ },
+ "3_pairs": {
+  "first": [
+   "HI 50.0",
+   "MD 49.0",
+   "MA 48.0",
+   "VT 47.0",
+   "DE 46.0"
+  ],
+  "last": [
+   "OH 4.0",
+   "AR 3.0",
+   "WV 3.0",
+   "IA 1.0",
+   "WI 0.0"
+  ]
+ },
+ "claims_that_hold": {
+  "first": null,
+  "last": null
+ },
+ "combined_places_with_all_12": 25,
+ "combined_missing": {
+  "CT": [
+   "prison"
+  ],
+  "DE": [
+   "prison"
+  ],
+  "DC": [
+   "prison"
+  ]
+ },
+ "clipping": {
+  "income": {
+   "at_0": [],
+   "at_100": []
+  },
+  "poverty": {
+   "at_0": [],
+   "at_100": []
+  },
+  "employment": {
+   "at_0": [],
+   "at_100": []
+  },
+  "homeowners": {
+   "at_0": [],
+   "at_100": []
+  },
+  "bachelors": {
+   "at_0": [],
+   "at_100": []
+  },
+  "life": {
+   "at_0": [],
+   "at_100": []
+  },
+  "infant": {
+   "at_0": [
+    "WI"
+   ],
+   "at_100": []
+  },
+  "uninsured": {
+   "at_0": [],
+   "at_100": []
+  },
+  "homicide": {
+   "at_0": [
+    "MO"
+   ],
+   "at_100": []
+  },
+  "prison": {
+   "at_0": [
+    "ID",
+    "MT",
+    "OK",
+    "WI",
+    "WY"
+   ],
+   "at_100": []
+  },
+  "voted": {
+   "at_0": [],
+   "at_100": []
+  },
+  "firms": {
+   "at_0": [],
+   "at_100": []
+  }
+ },
+ "observed_range": {
+  "A_first": [
+   "HI",
+   "MD",
+   "MA",
+   "VT",
+   "NH"
+  ],
+  "A_last": [
+   "AR",
+   "WV",
+   "WI"
+  ],
+  "combined_first": [
+   "MD",
+   "NJ",
+   "DE",
+   "MA",
+   "VA"
+  ],
+  "combined_last": [
+   "KY",
+   "LA",
+   "AR"
+  ],
+  "WI_A_rank": 51,
+  "HI_A_rank": 1
+ },
+ "middle_80": {
+  "A_first": [
+   "MD",
+   "HI",
+   "MA",
+   "VA",
+   "DE"
+  ],
+  "A_last": [
+   "IA",
+   "OK",
+   "WI"
+  ],
+  "combined_first": [
+   "MD",
+   "NJ",
+   "DE",
+   "VA",
+   "MA"
+  ],
+  "combined_last": [
+   "LA",
+   "KY",
+   "AR"
+  ],
+  "WI_A_rank": 51,
+  "HI_A_rank": 2
+ },
+ "shifted": {
+  "A": {
+   "HI": "1 to 1",
+   "MD": "2 to 3",
+   "VT": "2 to 5",
+   "MA": "3 to 5",
+   "NH": "3 to 5",
+   "OK": "45 to 50",
+   "OH": "44 to 49",
+   "AR": "47 to 50",
+   "IA": "46 to 50",
+   "WI": "51 to 51"
+  },
+  "WI_last_share": 1.0,
+  "HI_first_share": 0.9922,
+  "combined": {
+   "MD": "1 to 1",
+   "NJ": "2 to 4",
+   "DE": "2 to 5",
+   "MA": "2 to 5",
+   "VA": "4 to 6",
+   "NY": "5 to 6",
+   "GA": "7 to 8",
+   "CA": "7 to 9",
+   "NC": "9 to 10",
+   "FL": "10 to 12",
+   "DC": "9 to 14",
+   "TX": "11 to 13",
+   "CT": "9 to 18",
+   "SC": "13 to 16",
+   "PA": "13 to 17",
+   "MS": "13 to 18",
+   "NV": "15 to 18",
+   "IL": "17 to 21",
+   "KS": "18 to 21",
+   "MI": "18 to 21",
+   "OH": "18 to 23",
+   "TN": "19 to 23",
+   "AL": "22 to 24",
+   "MO": "22 to 24",
+   "IN": "25 to 27",
+   "KY": "25 to 27",
+   "LA": "25 to 27",
+   "AR": "28 to 28"
+  },
+  "MD_combined_first_share": 1.0
+ },
+ "turnout": {
+  "covered_before": 28,
+  "covered_after": 33,
+  "added": [
+   "AZ",
+   "MN",
+   "OK",
+   "WA",
+   "WI"
+  ],
+  "lost": [],
+  "WI": [
+   "Wisconsin",
+   "WI",
+   43.5,
+   12.0,
+   48.0,
+   15.5,
+   "45.8",
+   "9.8",
+   "no",
+   "yes"
+  ],
+  "WI_combined": 27.202564497417065,
+  "WI_rank": 33,
+  "first": [
+   "MD 62.6",
+   "NJ 57.0",
+   "DE 55.7",
+   "VA 54.4",
+   "MN 54.3"
+  ],
+  "last": [
+   "LA 36.5",
+   "OK 31.8",
+   "AR 28.9",
+   "WI 27.2"
+  ],
+  "largest_rank_change_same_states": [
+   5,
+   "CT"
+  ],
+  "median_margin_before": 7.5,
+  "median_margin_after": 4.7
+ }
+}

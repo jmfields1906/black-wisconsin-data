@@ -1,0 +1,52 @@
+state,code,turnout_2020,margin_2020,turnout_2024,margin_2024,pooled_test,pooled_margin,scored_now,scored_if_pooled
+Alaska,AK,NOT AVAILABLE,NOT AVAILABLE,48.8,23.0,NOT AVAILABLE,NOT AVAILABLE,no,no
+Alabama,AL,54.8,6.2,52.4,5.2,53.6,4.0,yes,yes
+Arkansas,AR,44.7,8.6,42.5,8.3,43.6,6.0,yes,yes
+Arizona,AZ,69.1,11.3,62.2,13.9,65.7,9.0,no,yes
+California,CA,64.0,4.4,63.5,5.2,63.8,3.4,yes,yes
+Colorado,CO,53.1,14.7,45.6,20.8,49.4,12.7,no,no
+Connecticut,CT,65.2,9.7,38.1,10.4,51.7,7.1,yes,yes
+District of Columbia,DC,79.3,4.0,70.0,5.5,74.7,3.4,yes,yes
+Delaware,DE,64.7,6.6,67.5,8.9,66.1,5.5,yes,yes
+Florida,FL,58.7,3.9,54.9,4.9,56.8,3.1,yes,yes
+Georgia,GA,64.0,3.8,61.2,4.4,62.6,2.9,yes,yes
+Hawaii,HI,NOT AVAILABLE,NOT AVAILABLE,26.6,21.4,NOT AVAILABLE,NOT AVAILABLE,no,no
+Iowa,IA,46.2,17.2,61.0,17.2,53.6,12.2,no,yes
+Idaho,ID,NOT AVAILABLE,NOT AVAILABLE,28.8,24.0,NOT AVAILABLE,NOT AVAILABLE,no,no
+Illinois,IL,63.8,5.3,61.3,8.2,62.5,4.9,yes,yes
+Indiana,IN,60.2,8.8,50.0,10.6,55.1,6.9,yes,yes
+Kansas,KS,61.0,16.3,62.4,12.0,61.7,10.1,yes,yes
+Kentucky,KY,62.5,12.7,48.0,10.8,55.2,8.3,yes,yes
+Louisiana,LA,57.9,5.7,53.4,4.9,55.6,3.8,yes,yes
+Massachusetts,MA,36.4,9.5,52.2,10.3,44.3,7.0,yes,yes
+Maryland,MD,75.3,4.8,70.5,7.4,72.9,4.4,yes,yes
+Maine,ME,NOT AVAILABLE,NOT AVAILABLE,31.9,26.0,NOT AVAILABLE,NOT AVAILABLE,no,no
+Michigan,MI,63.8,6.0,62.8,7.3,63.3,4.7,yes,yes
+Minnesota,MN,66.1,13.3,62.2,12.6,64.2,9.2,no,yes
+Missouri,MO,69.2,8.1,56.3,9.8,62.8,6.4,yes,yes
+Mississippi,MS,72.8,4.9,70.8,4.8,71.8,3.4,yes,yes
+Montana,MT,NOT AVAILABLE,NOT AVAILABLE,65.5,33.7,NOT AVAILABLE,NOT AVAILABLE,no,no
+North Carolina,NC,63.4,4.6,61.0,7.3,62.2,4.3,yes,yes
+North Dakota,ND,NOT AVAILABLE,NOT AVAILABLE,16.0,16.7,NOT AVAILABLE,NOT AVAILABLE,no,no
+Nebraska,NE,NOT AVAILABLE,NOT AVAILABLE,47.8,20.9,NOT AVAILABLE,NOT AVAILABLE,no,no
+New Hampshire,NH,NOT AVAILABLE,NOT AVAILABLE,70.8,40.5,NOT AVAILABLE,NOT AVAILABLE,no,no
+New Jersey,NJ,71.3,6.1,69.5,8.5,70.4,5.2,yes,yes
+New Mexico,NM,NOT AVAILABLE,NOT AVAILABLE,48.7,21.5,NOT AVAILABLE,NOT AVAILABLE,no,no
+Nevada,NV,58.5,10.0,57.1,10.5,57.8,7.2,yes,yes
+New York,NY,62.7,4.0,60.1,6.1,61.4,3.6,yes,yes
+Ohio,OH,65.1,5.8,67.3,7.5,66.2,4.7,yes,yes
+Oklahoma,OK,49.5,12.8,46.9,13.5,48.2,9.3,no,yes
+Oregon,OR,51.2,21.6,78.8,15.6,65.0,13.3,no,no
+Pennsylvania,PA,70.8,5.7,66.6,8.9,68.7,5.3,yes,yes
+Rhode Island,RI,NOT AVAILABLE,NOT AVAILABLE,42.9,14.5,NOT AVAILABLE,NOT AVAILABLE,no,no
+South Carolina,SC,53.9,6.1,55.8,6.1,54.8,4.3,yes,yes
+South Dakota,SD,NOT AVAILABLE,NOT AVAILABLE,17.2,16.6,NOT AVAILABLE,NOT AVAILABLE,no,no
+Tennessee,TN,69.4,6.2,51.5,7.5,60.5,4.9,yes,yes
+Texas,TX,60.8,3.9,57.7,5.3,59.2,3.3,yes,yes
+Utah,UT,NOT AVAILABLE,NOT AVAILABLE,67.6,26.1,NOT AVAILABLE,NOT AVAILABLE,no,no
+Virginia,VA,63.9,5.7,63.6,5.4,63.8,3.9,yes,yes
+Vermont,VT,NOT AVAILABLE,NOT AVAILABLE,52.9,28.8,NOT AVAILABLE,NOT AVAILABLE,no,no
+Washington,WA,61.9,13.2,49.2,17.3,55.5,10.9,no,yes
+Wisconsin,WI,43.5,12.0,48.0,15.5,45.8,9.8,no,yes
+West Virginia,WV,NOT AVAILABLE,NOT AVAILABLE,43.4,12.7,NOT AVAILABLE,NOT AVAILABLE,no,no
+Wyoming,WY,NOT AVAILABLE,NOT AVAILABLE,30.4,28.5,NOT AVAILABLE,NOT AVAILABLE,no,no
