@@ -272,8 +272,8 @@ def quality():
     for r in rows:
         by.setdefault(r["code"], {})[key[r["measure"]]] = r
     first = next(iter(by.values()))
-    src = lambda k, u: "County Health Rankings" if "countyhealth" in u else "Bureau of Justice Statistics" if "bjs.ojp" in u else "Census Bureau" + (f", table {u.rsplit('.', 1)[1]}" if "data.census" in u else "")
-    note = {"prison": "Not comparable for Alaska, Connecticut, Delaware, D.C., Hawaii, Rhode Island and Vermont", "voted": "One election only, so many states have no reliable figure"}
+    src = lambda k, u: "County Health Rankings" if "countyhealth" in u else "Bureau of Justice Statistics" if "bjs.ojp" in u else "Census Bureau, 2024; Census Bureau, 2020" if "; " in u else "Census Bureau" + (f", table {u.rsplit('.', 1)[1]}" if "data.census" in u else "")
+    note = {"prison": "Not comparable for Alaska, Connecticut, Delaware, D.C., Hawaii, Rhode Island and Vermont", "voted": "Some states have no reliable figure for both elections"}
     n = lambda x: None if x in ("NOT AVAILABLE", "none published") else float(x)
     whole = lambda x: None if x is None else int(x) if x == int(x) and x >= 1000 else x
     places = []
