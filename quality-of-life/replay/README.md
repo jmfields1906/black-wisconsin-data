@@ -4,17 +4,18 @@ This rebuilds every score, range and figure in a release from saved source files
 
 | Release | File | Code | What changed |
 |---|---|---|---|
+| January 1, 2027 (amendment 3) | `2027-01-01-amendment-3.json` | the commit that added this file | Infant deaths come from CDC linked records |
 | January 1, 2027 | `2027-01-01.json` | the commit that added this file | Turnout averages two elections (pull request #18) |
 | December 31, 2026 | `2026-12-31.json` | commit `2539500` | First release |
 
-Both use one [source archive](https://github.com/jmfields1906/black-wisconsin-data/releases/tag/explorer-sources-2026-12-31), `explorer-sources-2026-12-31.zip` (99 MB, SHA-256 `83a2a325616e493a74707407b98a78db3c5f40f6ff248d8fe82e255cee80aa8e`). The January 1 release needs one more file, the 2020 voting table, which is already in `sources`.
+All use one [source archive](https://github.com/jmfields1906/black-wisconsin-data/releases/tag/explorer-sources-2026-12-31), `explorer-sources-2026-12-31.zip` (99 MB, SHA-256 `83a2a325616e493a74707407b98a78db3c5f40f6ff248d8fe82e255cee80aa8e`). The January 1 releases need one more file, the 2020 voting table, which is already in `sources`. Amendment 3 also uses the CDC infant death file in `quality-of-life/data`, which a person downloaded by hand.
 
 ```bash
 git clone https://github.com/jmfields1906/black-wisconsin-data
 cd black-wisconsin-data
 # put the zip in the folder that holds black-wisconsin-data, then:
 unzip ../explorer-sources-2026-12-31.zip -d quality-of-life/replay
-python3.12 quality-of-life/replay/replay_release.py quality-of-life quality-of-life/replay/2027-01-01.json --any-python
+python3.12 quality-of-life/replay/replay_release.py quality-of-life quality-of-life/replay/2027-01-01-amendment-3.json --any-python
 ```
 
 You should see "IDENTICAL" three times. No other packages are needed. The releases were checked on Python 3.12.16. The first also matched on 3.14.4. Without `--any-python`, the command insists on 3.12.16.

@@ -13,6 +13,7 @@ P = lambda *a: os.path.join(HERE, *a)
 UA = {"User-Agent": "Mozilla/5.0 (Black Wisconsin Data Project)"}
 ACS = "https://www2.census.gov/programs-surveys/acs/summary_file"
 CHR = "https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation"
+LINKED = "https://wonder.cdc.gov/lbd-current-expanded.html"
 NA = "NOT AVAILABLE"
 THIS_YEAR = datetime.date.today().year
 AB = dict(zip("""Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware District_of_Columbia Florida Georgia Hawaii Idaho
@@ -125,10 +126,23 @@ def health():
     for r in csv.DictReader(open(P("data", "county_health_rankings_states_final_edition.csv"))):
         if r["state"] in NAME:
             for g, k in (("black", "B"), ("white", "H")):
-                for v, i in (("147", "life"), ("129", "infant"), ("015", "homicide")):
+                for v, i in (("147", "life"), ("015", "homicide")):
                     b = f"v{v}_race_{g}"
                     d.setdefault(r["state"], {}).setdefault(k, {})[i] = (float(r[b]), Z * (float(r[b + "_cihigh"]) - float(r[b + "_cilow"])) / 2) if r[b] else None
     return everyone(d, "health")
+
+
+def infant(R):
+    """CDC linked birth and infant death records, downloaded by hand because CDC's automated service has no state figures."""
+    f, d = R["infant_deaths"], {}
+    b = open(P("data", f["file"]), "rb").read()
+    if hashlib.sha256(b).hexdigest() != f["sha256"]:
+        raise Stop("the saved CDC infant death file changed without a new recorded fingerprint")
+    for r in csv.DictReader(io.StringIO(b.decode("utf-8-sig"))):
+        for g, k in (("black", "B"), ("white", "H")):
+            n, births = r[g + "_deaths"], r[g + "_births"]
+            d.setdefault(r["code"], {})[k] = (1000 * int(n) / int(births), 1.645 * 1000 * math.sqrt(int(n)) / int(births), int(n)) if n != NA else None
+    return everyone(d, "infant deaths")
 
 
 def prison():
@@ -283,23 +297,23 @@ def main():
             raise Stop(f"{n} changed without a new recorded fingerprint")
     R, RW = json.load(open(P("rules.json"))), json.load(open(P("rules_world.json")))
     y, A, pop = acs()
-    rpp, H = prices(y), health()
+    rpp, H, L = prices(y), health(), infant(R)
     py, pu, PR = prison()
     vy, vu, V = voted(R["turnout_tables"])
     fy, fu, F = firms()
     today = datetime.date.today().isoformat()
     acsrow = lambda t: (f"{y - 4}-{y}", f"https://data.census.gov/table/ACSDT5Y{y}.{t}")
     SRC = {"income": acsrow("B19013B"), "poverty": acsrow("B17001B"), "employment": acsrow("C23002B"), "homeowners": acsrow("B25003B"), "bachelors": acsrow("C15002B"),
-           "uninsured": acsrow("C27001B"), "life": ("2021-2023", CHR), "infant": ("2017-2023", CHR), "homicide": ("2017-2023", CHR),
+           "uninsured": acsrow("C27001B"), "life": ("2021-2023", CHR), "infant": (R["infant_deaths"]["years"], LINKED), "homicide": ("2017-2023", CHR),
            "prison": (f"December 31, {py}", pu), "voted": (f"November {" and ".join(sorted(R["turnout_tables"]))}, averaged", vu), "firms": (str(fy), fu)}
     POP = dict.fromkeys(R["inputs"], "Black alone")
-    POP.update(income="Households headed by someone Black alone", homeowners="Households headed by someone Black alone", life="Black, not Hispanic", infant="Black, not Hispanic, from separate death and birth records",
+    POP.update(income="Households headed by someone Black alone", homeowners="Households headed by someone Black alone", life="Black, not Hispanic", infant="Babies whose mother is Black alone, not Hispanic",
                homicide="Black, not Hispanic", prison="Black, not Hispanic", voted="Black alone citizens age 18 and over", firms="Firms majority-owned by Black people, per Black residents alone or with another race")
     B, W, inputs, used, flags, hi, w_all = {}, {}, [], {}, {}, {}, {}
     for s in NAME:
         adj = lambda t: None if t is None else (t[0] / rpp[s] * 100, t[1] / rpp[s] * 100)
-        b = dict(A["B"][s], **H[s]["B"]); b["income"] = adj(b["income"])
-        w = dict(A["H"][s], life=H[s]["H"]["life"], infant=H[s]["H"]["infant"]); w["income"] = adj(w["income"])
+        b = dict(A["B"][s], **H[s]["B"], infant=L[s]["B"] and L[s]["B"][:2]); b["income"] = adj(b["income"])
+        w = dict(A["H"][s], life=H[s]["H"]["life"], infant=L[s]["H"] and L[s]["H"][:2]); w["income"] = adj(w["income"])
         b["voted"] = V[s]
         b["firms"] = F[s] and (1000 * F[s][0] / pop[s]["any"], 1000 * F[s][1] / pop[s]["any"])
         why, b["prison"], hi[s], flags[s] = {}, None, 0, ""
@@ -319,6 +333,8 @@ def main():
                 note = "Not published for both elections." if i == "voted" else "Not published for this state."
             if ok and too_wide(R, i, t[1]):
                 ok, note = False, "Published, but the margin of error is too wide to score."
+            if t and i == "infant" and L[s]["B"][2] < R["infant_deaths"]["fewest_deaths_scored"]:
+                ok, note = False, f"Published, but based on fewer than {R['infant_deaths']['fewest_deaths_scored']} deaths, which CDC marks as unreliable."
             if ok and i == "prison":
                 note = flags[s]
             used[s][i] = t if ok else None
