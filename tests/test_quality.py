@@ -44,7 +44,7 @@ class Explorer(unittest.TestCase):
         page = open(os.path.join(build.QUALITY, "site", "methodology", "index.html"), encoding="utf-8").read()
         self.assertEqual(f"are the {saved['name']} release" in page, now)
         self.assertEqual(saved["build_date"], "2026-12-31")
-        for text in ("33 combined scores and 51 material scores", "30 and 41", "÷ 100 ×", "normal curve", "2024 price level"):
+        for text in ("33 combined scores and 51 material scores", "30 and 43", "÷ 100 ×", "normal curve", "2024 price level"):
             self.assertIn(text, page)
 
     def test_turnout_averages_two_elections(self):
