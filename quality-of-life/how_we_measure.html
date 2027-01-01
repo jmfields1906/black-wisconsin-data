@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="How we turn figures about Black residents into scores, in plain words. What we count, how we add it up, and what the scores can't tell you.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>How We Measure | The Fields Institute</title>
+<style>/*STYLE*/
+section{display:block;margin-bottom:46px}.top{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:15px}.lead{max-width:64ch}main li{margin:7px 0;max-width:68ch}main ul,main ol{padding-left:22px}
+.which{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.which a:hover{text-decoration:underline}.which a{text-decoration:none;border:1px solid #888e99;border-radius:10px;padding:8px 16px;background:#fff;font-weight:700;color:var(--mute)}.which .on{background:#000;border-color:#000;color:#fff}.which small{display:block;font-weight:400;font-size:13px}
+h3{margin:26px 0 6px}.wide table.src{min-width:620px}.slide{display:none}table.src tbody th{font-weight:700}.scroll{margin:14px 0}
+.note{background:#fff;border:2px solid var(--b);border-radius:10px;padding:14px 20px;margin:18px 0;max-width:72ch}.note p{margin:6px 0}.note h3{margin:0 0 4px}
+.mix{list-style:none;display:flex;gap:3px;margin:12px 0 6px;padding:0!important}.mix li{max-width:none;margin:0;padding:10px 8px;color:#fff;font-size:14px;line-height:1.35;min-width:0;overflow-wrap:anywhere}.mix li:first-child{border-radius:8px 0 0 8px}.mix li:last-child{border-radius:0 8px 8px 0}.mix strong{display:block}.m1{background:#14284b}.m2{background:#4a5470}.m3{background:#6b4c0c}
+.scale{max-width:560px;margin:18px 0 10px}.scale .line{position:relative;height:14px;border-radius:7px;background:var(--tint);border:1px solid #888e99}.scale .line i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--b)}.scale .ends{display:flex;justify-content:space-between;gap:14px;font-size:14px;margin-top:5px}.scale .ends span:last-child{text-align:right}
+.made{background:#f5efdf;border-left:5px solid var(--bright);padding:18px 22px;margin:18px 0}.made h3{margin-top:18px}.made .tag{display:inline-block;background:#111820;color:#fff;font-weight:700;padding:3px 12px;border-radius:300px;font-size:14px}.sum{font-size:18px;font-weight:700}
+.whys{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 28px;margin:10px 0;border:0}.whys div{display:block;padding:12px 0;border-top:1px solid var(--line);border-bottom:0;font-size:16px}.whys dt{font-weight:700}.whys dd{font-weight:400;white-space:normal}
+@media(max-width:620px){.mix{flex-direction:column}.mix li{flex:none!important}.mix li:first-child{border-radius:8px 8px 0 0}.mix li:last-child{border-radius:0 0 8px 8px}.made{padding:14px 14px}.scroll table.src td,.scroll table.src th{padding:9px 10px;font-size:14px}table.src td:first-child,table.src th:first-child{min-width:0}.wide table.src th:first-child{min-width:112px}.slide{display:block;font-size:14px;margin:10px 0 -8px;color:var(--mute)}}
+@media(max-width:360px){.made{padding:12px 8px}.made .scroll table.src td,.made .scroll table.src th{padding:8px 6px;font-size:13px}}
+</style></head><body>
+<header><div class="wrap"><a class="home" href="https://www.fieldsinstitute.org/">The Fields Institute</a><div class="brand">Black Wisconsin Data Project</div><nav class="top" aria-label="Page"><a href="../../">Back to Black Wisconsin data</a><a href="#views">Two views</a><a href="#sources">Sources</a><a href="#why">Why these</a><a href="#points">Points</a><a href="#weights">Weights</a><a href="#example">Example</a><a href="#missing">What's missing</a><a href="#limits">Limits</a><a href="#check">Check our work</a></nav></div></header>
+<main class="wrap">
+<section><nav class="which" aria-label="Choose a view"><a href="../">States <small>A separate view</small></a><a href="../cities/">Cities and metros <small>A separate view</small></a><a href="./" class="on" aria-current="page">How We Measure <small>You are here</small></a></nav>
+<h1>How We Measure</h1>
+<p class="lead">We take public figures about Black residents and turn them into scores. This page shows how, in plain words.</p>
+<ol><li><strong>We collect</strong> figures from official sources.</li><li><strong>We turn each one into points</strong> from 0 to 100.</li><li><strong>We average the points</strong> in groups, such as money or health.</li><li><strong>We average the groups</strong> to get a score.</li><li><strong>We show a range,</strong> because surveys are never exact.</li></ol>
+<p class="lead"><strong>What a score is for.</strong> It is a place to start asking questions. It is not a grade for the people who live there.</p></section>
+
+<section id="views"><h2>Two views that don't mix</h2>
+<p class="lead">States and cities are scored apart. You can't compare a state's score or rank with a city's.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="The two views side by side"><table class="src"><thead><tr><td></td><th scope="col">States</th><th scope="col">Cities and metros</th></tr></thead><tbody>
+<tr><th scope="row">Places</th><td>50 states and Washington, D.C.</td><td>{{CITY}} cities and towns, {{METRO}} metro areas and {{MICRO}} small-city areas</td></tr>
+<tr><th scope="row">Measures</th><td>Up to 12</td><td>6</td></tr>
+<tr><th scope="row">What you can do</th><td>Pick what matters to you, or see fixed scores</td><td>Look up a place and see its rank</td></tr>
+<tr><th scope="row">Full details</th><td><a href="../methodology/">State method page</a></td><td><a href="../cities/methodology/">Cities method page</a></td></tr></tbody></table></div>
+<h3>Three city lists</h3>
+<ul><li><strong>Cities and towns</strong> stop at the city line.</li><li><strong>Metro areas</strong> are a big city and the counties tied to it.</li><li><strong>Small-city areas</strong> are the same idea around a smaller city. The government calls them micropolitan areas.</li></ul>
+<p class="lead">Each list is ranked by itself. Milwaukee the city and Milwaukee the metro area are two different places here. Each has its own score.</p>
+<h3>The State scores</h3>
+<ul><li><strong>Shared score:</strong> the 6 measures every state has.</li><li><strong>Material score:</strong> those 6, plus length of life and baby deaths. That makes 8.</li><li><strong>Combined score:</strong> all 12 measures.</li></ul>
+<p class="lead">The city score uses the same 6 measures, points and weights as the State shared score. It still isn't the same thing, because the places are so different.</p></section>
+
+<section id="sources"><h2>Where the figures come from</h2>
+<p class="lead">All of them come from public sources. All 6 city measures and 6 of the 12 State measures come from the American Community Survey. The Census Bureau runs it every year. We use five years of answers together, 2020 to 2024.</p>
+<p class="slide">Slide the table sideways to see years and sources.</p>
+<div class="scroll wide" tabindex="0" role="region" aria-label="Sources for each measure"><table class="src"><thead><tr><th scope="col">What we count</th><th scope="col">Who is counted</th><th scope="col">Years</th><th scope="col">Source</th><th scope="col">Used for</th></tr></thead><tbody>
+<tr><th scope="row">Income</th><td>Homes headed by a Black person</td><td>2020-2024</td><td>{{T:B19013B}}</td><td>Both views</td></tr>
+<tr><th scope="row">Poverty</th><td>Black residents. People in prisons and college dorms are left out.</td><td>2020-2024</td><td>{{T:B17001B}}</td><td>Both views</td></tr>
+<tr><th scope="row">Jobs</th><td>Black residents ages 16 to 64</td><td>2020-2024</td><td>{{T:C23002B}}</td><td>Both views</td></tr>
+<tr><th scope="row">Owning a home</th><td>Homes headed by a Black person</td><td>2020-2024</td><td>{{T:B25003B}}</td><td>Both views</td></tr>
+<tr><th scope="row">College degrees</th><td>Black adults 25 and older</td><td>2020-2024</td><td>{{T:C15002B}}</td><td>Both views</td></tr>
+<tr><th scope="row">No health insurance</th><td>Black residents. People in the military, prisons and nursing homes are left out.</td><td>2020-2024</td><td>{{T:C27001B}}</td><td>Both views</td></tr>
+<tr><th scope="row">Length of life</th><td>Black, not Hispanic</td><td>2021-2023</td><td><a href="https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation">County Health Rankings</a></td><td>States</td></tr>
+<tr><th scope="row">Baby deaths</th><td>Babies whose mother is Black, not Hispanic</td><td>2017-2024</td><td><a href="https://wonder.cdc.gov/lbd-current-expanded.html">CDC</a></td><td>States</td></tr>
+<tr><th scope="row">Killings</th><td>People who were killed. Black, not Hispanic</td><td>2017-2023</td><td><a href="https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation">County Health Rankings</a></td><td>States</td></tr>
+<tr><th scope="row">Prison</th><td>Black, not Hispanic</td><td>End of 2023</td><td><a href="https://bjs.ojp.gov/document/p23st.zip">Bureau of Justice Statistics</a></td><td>States</td></tr>
+<tr><th scope="row">Voting</th><td>Black citizens 18 and older</td><td>2020 and 2024</td><td>Census voting survey: <a href="https://www2.census.gov/programs-surveys/cps/tables/p20/585/table04b.xlsx">2020</a>, <a href="https://www2.census.gov/programs-surveys/cps/tables/p20/587/vote04b_2024.xlsx">2024</a></td><td>States</td></tr>
+<tr><th scope="row">Black-owned firms with workers</th><td>Firms mostly owned by Black people, for every 1,000 Black residents. This one includes residents of two or more races.</td><td>2024</td><td><a href="https://www2.census.gov/programs-surveys/abs/data/2024/AB2400CSA01.zip">Census business survey</a></td><td>States</td></tr></tbody></table></div>
+<p class="lead"><strong>Who counts as Black here.</strong> For the 6 shared measures, it is people who marked Black as their only race. People who marked Black and another race are not in those figures. Other sources count a little differently, as the table shows.</p>
+<p class="lead"><strong>Income is made fair for prices.</strong> A dollar buys more in some places than in others. We adjust income with <a href="https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area">federal price data</a>.</p></section>
+
+<section id="why"><h2>Why we chose these measures</h2>
+<p class="lead">We looked for parts of daily life that are counted the same way in most places. The choice was ours. Other people could choose other things.</p>
+<dl class="whys">
+<div><dt>Income</dt><dd>It shows what homes have to live on.</dd></div><div><dt>Poverty</dt><dd>It shows who has too little for basic needs.</dd></div><div><dt>Jobs</dt><dd>It shows how many people of working age have a job. It doesn't show if the job is good.</dd></div><div><dt>Owning a home</dt><dd>For many families, a home is the biggest thing they own.</dd></div><div><dt>College degrees</dt><dd>A degree can open doors to some jobs. It isn't the only good path.</dd></div><div><dt>Health insurance</dt><dd>It helps people pay for care. It isn't the same as good health.</dd></div><div><dt>Length of life</dt><dd>It brings many parts of health into one number.</dd></div><div><dt>Baby deaths</dt><dd>It tells us about the health of mothers and babies.</dd></div><div><dt>Killings</dt><dd>It counts people who were killed. It doesn't say who did it.</dd></div><div><dt>Prison</dt><dd>It shows how many people are locked up. It doesn't show why.</dd></div><div><dt>Voting</dt><dd>It shows how many people said they voted.</dd></div><div><dt>Black-owned firms</dt><dd>It shows how many Black-owned firms have paid workers.</dd></div></dl>
+<p class="lead"><strong>What we couldn't find.</strong> No source we found shows how welcome Black people feel in every state. So that isn't in the scores.</p></section>
+
+<section id="points"><h2>Turning a figure into points</h2>
+<p class="lead">Each measure has two marks. One is worth 0 points. The other is worth 100. A figure halfway between them gets 50.</p>
+<div class="scale" role="img" aria-label="Income scale. $20,000 is 0 points, $100,000 is 100 points, and $60,000 is halfway, at 50 points."><div class="line"><i style="width:50%"></i></div><div class="ends"><span>$20,000<br>0 points</span><span>$60,000<br>50 points</span><span>$100,000<br>100 points</span></div></div>
+<p class="lead">For some things, less is better. With poverty, 40% gets 0 points and 5% gets 100. No figure can score below 0 or above 100.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="The 0 and 100 marks"><table class="src"><thead><tr><th scope="col">Measure</th><th scope="col">0 points</th><th scope="col">100 points</th></tr></thead><tbody>{{MARKS}}</tbody></table></div>
+<p class="lead"><strong>Where the marks came from.</strong> We chose round numbers. The top mark is near the best level White residents reach in any state. The bottom mark is at or past the worst figure for Black residents in any state. They are not health rules or goals. <a href="{{REPO}}SCORING_MARKS.md">Read the reason for each mark</a>.</p></section>
+
+<section id="weights"><h2>How much each measure counts</h2>
+<p class="lead">Measures sit in groups. Each group counts the same. So a measure that is alone in its group counts more.</p>
+<h3>City score and State shared score</h3>
+<ul class="mix" aria-label="Weights in the city score and State shared score"><li class="m1" style="flex:1"><strong>Money: one third</strong>Income, poverty and jobs. One ninth each.</li><li class="m2" style="flex:1"><strong>Home and school: one third</strong>Owning a home and college degrees. One sixth each.</li><li class="m3" style="flex:1"><strong>Health: one third</strong>Health insurance, alone.</li></ul>
+<div class="note"><h3>Health insurance counts for one third</h3><p>It is the only health measure we have for cities. So it counts three times as much as income. That was our choice, and it changes the ranks.</p><p>Here is what that does on the cities and towns list:</p><ul><li><strong>If all 6 measures counted the same,</strong> the typical city would move {{EQ}} spots. The biggest move would be {{EQMAX}}.</li><li><strong>With no insurance measure,</strong> the typical city would move {{NO}} spots. The biggest move would be {{NOMAX}}.</li></ul></div>
+<h3>State material score</h3>
+<ul class="mix" aria-label="Weights in the State material score"><li class="m1" style="flex:1"><strong>Money: one third</strong>Income, poverty and jobs. One ninth each.</li><li class="m2" style="flex:1"><strong>Home and school: one third</strong>Owning a home and college degrees. One sixth each.</li><li class="m3" style="flex:1"><strong>Health: one third</strong>Length of life, baby deaths and insurance. One ninth each.</li></ul>
+<h3>State safety, voice and ownership score</h3>
+<ul class="mix" aria-label="Weights in the State safety, voice and ownership score"><li class="m1" style="flex:1"><strong>Safety: one third</strong>Killings and prison. One sixth each.</li><li class="m2" style="flex:1"><strong>Voice: one third</strong>Voting, alone.</li><li class="m3" style="flex:1"><strong>Ownership: one third</strong>Black-owned firms, alone.</li></ul>
+<p class="lead"><strong>State combined score.</strong> We multiply the last two scores, then take the square root. A score below 1 would count as 1, but no score is that low. This way, a high score on one side can't fully make up for a low score on the other.</p>
+<p class="lead"><strong>Your own picks.</strong> On the States page, you can set the weights yourself. That result is yours. It doesn't change the fixed scores.</p></section>
+
+<section id="example"><h2>A made-up example</h2>
+<div class="made"><span class="tag">Not a real place</span>
+<p><strong>Sampleville is made up.</strong> So are all of its numbers. We picked them to make the math easy.</p>
+<h3>Step 1. Fix income for prices</h3><p>A typical home there earns $49,400. Prices are 5% lower than the U.S. average, so that money buys as much as $52,000 would in a typical place.</p>
+<h3>Step 2. Turn each figure into points</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Made-up example: points for each measure"><table class="src"><thead><tr><th scope="col">Measure</th><th scope="col">Made-up figure</th><th scope="col">Points</th><th scope="col">Group</th></tr></thead><tbody>{{EXAMPLE}}</tbody></table></div>
+<h3>Step 3. Average each group</h3><ul><li>Money: 40, 60 and 50 average to <strong>50</strong>.</li><li>Home and school: 50 and 40 average to <strong>45</strong>.</li><li>Health: <strong>60</strong>.</li></ul>
+<h3>Step 4. Average the groups</h3><p class="sum">50 + 45 + 60 = 155. Then 155 ÷ 3 = 51.7.</p>
+<p>If all 6 measures counted the same, the score would be 50.0. Nothing about the town changed. Only our choice did.</p></div></section>
+
+<section id="missing"><h2>Missing figures, margins and ranges</h2>
+<ul><li><strong>Missing is never zero.</strong> If we don't have a figure, we say so. We don't guess.</li><li><strong>Surveys have a margin of error.</strong> They ask some people, not everyone. So the true number could be a bit higher or lower.</li><li><strong>Some figures are too shaky to use.</strong> If the margin is worth more than 25 points, we leave the figure out.</li><li><strong>Very small counts are left out too.</strong> We don't score a baby death rate built on fewer than 20 deaths.</li><li><strong>A city needs all 6 figures to be ranked.</strong> It also needs 10,000 or more people who marked only Black.</li></ul>
+<h3>What the ranges mean</h3>
+<p class="lead">We let each figure move up or down at random. How far depends on its margin of error. Most moves stay inside the margin. About 1 in 10 goes past it. Then we score every place again. We do that 4,000 times. The range shows where most of the results land. We leave off the lowest 5% and the highest 5%.</p>
+<p class="lead"><strong>Look at the range before the rank.</strong> If two ranges overlap, the places may not be different at all.</p>
+<p class="lead"><strong>What the ranges leave out.</strong> They don't cover our choice of measures or weights, or errors in the price data. They treat survey errors as separate. If those errors move together, the true ranges may be wider.</p>
+<h3>How many places have a score</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="How many places have a score"><table class="src"><thead><tr><th scope="col">List</th><th scope="col">Places we looked at</th><th scope="col">Places with a score</th></tr></thead><tbody>
+<tr><th scope="row">States, shared score</th><td>51</td><td>{{SS}}</td></tr><tr><th scope="row">States, material score</th><td>51</td><td>{{SM}}</td></tr><tr><th scope="row">States, combined score</th><td>51</td><td>{{SC}}</td></tr>
+<tr><th scope="row">Cities and towns</th><td>{{CITYALL}}</td><td>{{CITY}}</td></tr><tr><th scope="row">Metro areas</th><td>{{METROALL}}</td><td>{{METRO}}</td></tr><tr><th scope="row">Small-city areas</th><td>{{MICROALL}}</td><td>{{MICRO}}</td></tr></tbody></table></div>
+<p class="lead">For the city lists, we looked only at places with 10,000 or more Black residents. Smaller places aren't ranked. In Wisconsin, that leaves out the cities of Kenosha and Beloit. The <a href="../cities/#held">list of places not ranked</a> gives the reason for each one. We also leave out townships, Puerto Rico, and communities with no city government of their own.</p></section>
+
+<section id="limits"><h2>What was our choice, and what the scores can't say</h2>
+<h3>Choices we made</h3>
+<ul><li>Which measures to use.</li><li>Where to set the marks for 0 and 100 points.</li><li>How much each group counts.</li><li>How big a place must be, and how shaky a figure can be.</li></ul>
+<p class="lead">Other fair choices would move some places up or down. In our city and metro weight tests, places near the top usually moved the least.</p>
+<h3>The same answer twice isn't proof</h3>
+<p class="lead">Anyone can run our steps and get the same scores. That shows we did the math the way we said. It doesn't prove the scores are the right way to measure a good life. No outside expert has reviewed the State method or the city method yet.</p>
+<h3>We saw test scores first</h3>
+<p class="lead">You should know the order things happened.</p>
+<ul><li><strong>Cities:</strong> We ran a test and saw city scores before the final rules were set. After the test, we chose to count only people who marked Black alone. That changed which places are ranked. <a href="../cities/methodology/#trial">Read the full story</a>.</li><li><strong>States:</strong> We set the marks before we scored any state. We wrote down the reasons later. After seeing results, we changed three marks. We also changed how we count voting and baby deaths. <a href="{{REPO}}AMENDMENTS.md">Read every change</a>.</li></ul>
+<h3>Please don't use the scores to say</h3>
+<ul><li><strong>"This place caused it."</strong> A score shows how things are. It doesn't show why.</li><li><strong>"Everyone there lives this way."</strong> An average hides big gaps between people and neighborhoods.</li><li><strong>"High means fair."</strong> A high score doesn't mean Black residents are treated the same as others.</li><li><strong>"It went up this year."</strong> These scores are one picture in time, not a trend.</li><li><strong>"Move here."</strong> This isn't advice about where to live.</li><li><strong>"Rank 40 beats rank 41."</strong> Places that close may be the same.</li></ul></section>
+
+<section id="next"><h2>What's next</h2>
+<div class="note"><p>The Census Bureau plans to put out new five-year figures on January 21, 2027. <strong>Health insurance won't be in them,</strong> because the survey question changed in 2025. The city score needs that figure. So do the State shared, material and combined scores. Our plan for now is to keep them all on 2020 to 2024. If that plan changes, we will say so here. <a href="https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2026-01.html">Read the Census Bureau's note</a>.</p></div></section>
+
+<section id="check"><h2>Check our work</h2>
+<div class="tiles"><a class="tile" href="../methodology/"><strong>State method page</strong><p>Every formula, source and limit for the State scores.</p></a><a class="tile" href="../cities/methodology/"><strong>Cities method page</strong><p>Every rule, test and limit for the city and metro scores.</p></a></div>
+<h3>Get the numbers</h3><ul><li><a href="../state_scores.csv">State scores</a> and <a href="../state_inputs.csv">every State figure</a></li><li><a href="../cities/city_scores.csv">City and metro scores, with every figure</a></li></ul>
+<h3>Run it yourself</h3><ul><li><a href="{{REPO}}replay/README.md">Steps to rebuild the State scores</a>, with no internet needed once you have the files</li><li><a href="{{REPO}}cities/README.md">Steps to rebuild the city and metro scores</a></li><li><a href="../cities/methodology/#check-limit">Check the jobs margin limit</a></li><li><a href="{{REPO}}cities/release_manifest.json">List of every city file, with fingerprints</a></li></ul>
+<p class="lead"><strong>Who made this, and was AI used?</strong> AI tools assisted with the analysis, software, and documentation. The Fields Institute reviews the methods and results and retains final approval over what is published.</p></section>
+</main><footer><div class="wrap">The Fields Institute, Black Wisconsin Data Project. Not endorsed or certified by the Census Bureau or any other agency.</div></footer></body></html>

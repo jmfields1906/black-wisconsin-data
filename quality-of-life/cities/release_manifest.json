@@ -52,12 +52,12 @@
  },
  "published_files": {
   "index.html": {
-   "sha256": "6882a4939c61e07fa6de96853b2f8b3ff1942262e83306c13eda20e0ad5c6216",
-   "bytes": 247659
+   "sha256": "8e370d1ccc14088d8c2b901151df913ae7cbe8dc0fe2c08b16e4d218f50babe2",
+   "bytes": 247744
   },
   "methodology/index.html": {
-   "sha256": "22552e685211452c503b6d6c951d2a9cd5a9f1b10200ebb8bf432d489cab855b",
-   "bytes": 31722
+   "sha256": "30c8a9845068add23138247f7c6fe09e6374a253525108036232fce3d8f8255a",
+   "bytes": 31844
   },
   "city_scores.csv": {
    "sha256": "65e882bcc8a48a5ada739d88f5911a8a0c3ea55af94c05539f327bea7626d220",
@@ -114,12 +114,12 @@
    "bytes": 13646
   },
   "methodology_template.html": {
-   "sha256": "7d2eeddfa5f1edc3aa0c434180675d009567c69567eb8066589bb9e21e6c77ff",
-   "bytes": 21629
+   "sha256": "fd8722c2cf63b7b6fdbae6bed11aa8638b88e31df937bdee51d732a848c431f8",
+   "bytes": 21751
   },
   "page_template.html": {
-   "sha256": "f2e332b3d1586efe1cc3da3e17b7cb4144e9492b0f2b9bb59c66c61e4998f750",
-   "bytes": 22780
+   "sha256": "3fbab6f170101520a8d9fdd1aaaeb47ca584475b6f892a39fea06d33c398b586",
+   "bytes": 22865
   },
   "sensitivity_extended.py": {
    "sha256": "238fd5a4e5ecc68e9925f10b41c63cc407fd525d81a76501ee044e8d13d765f2",
