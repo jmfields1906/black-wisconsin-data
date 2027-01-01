@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="How the cities and metros scores are calculated, who is counted, what the limits are, and how to rebuild them.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Method: Cities and Metros | Black Material Conditions Explorer</title>
+<style>/*STYLE*/
+section{display:block;margin-bottom:44px}.top{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:15px}.lead,.lim{max-width:74ch}.lim{padding-left:20px}.lim li{margin:8px 0}
+.which{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.which a{text-decoration:none;border:1px solid #888e99;border-radius:10px;padding:8px 16px;background:#fff;font-weight:700;color:var(--mute)}.which a:hover{text-decoration:underline}.which .on{background:#000;border-color:#000;color:#fff}.which small{display:block;font-weight:400;font-size:13px}
+h3{font-size:20px;margin:26px 0 8px}table.src td:first-child{min-width:150px}table.src td{overflow-wrap:break-word}.rec{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 20px 14px;max-width:80ch}.future{border:2px dashed #888e99;border-radius:10px;padding:10px 18px;max-width:80ch}pre{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;max-width:80ch;font-size:14px}code{font-family:ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}.hash{font-family:ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere;min-width:190px}.scroll{margin:12px 0 18px}
+</style></head><body>
+<header><div class="wrap"><a class="home" href="https://www.fieldsinstitute.org/">The Fields Institute</a><div class="brand">Black Wisconsin Data Project</div><nav class="top" aria-label="Page"><a href="../">Back to the rankings</a><a href="#who">Who is counted</a><a href="#score">The score</a><a href="#margin-decision">Margin decision</a><a href="#weights">Weights</a><a href="#uncertainty">Uncertainty</a><a href="#trial">Trial scores</a><a href="#gaps">Not in place yet</a><a href="#rebuild">Rebuild it</a></nav></div></header>
+<main class="wrap">
+<nav class="which" aria-label="Choose State or city rankings"><a href="../../">States <small>A separate view</small></a><a href="../">Cities and metros <small>This method is for these</small></a></nav>
+<section><h1>Method for Cities and Metros</h1>
+<p class="lead">This page covers the city, metro and micropolitan rankings only. The State rankings have <a href="../../methodology/">their own method page</a>.</p>
+<p class="lead"><strong>Method version {{VERSION}}.</strong> Release {{RELEASE}}. Scores were calculated January 1, 2027, from Census figures for 2020-2024.</p>
+<p class="lead"><strong>Correction 1, January 1, 2027.</strong> When cells with a zero count are added together, only the largest of their margins now counts, for every measure and not just jobs. This changed two displayed numbers: the low end of Bartlett, Tennessee's score range, from 80.3 to 80.4, and the health insurance margin for the Ozark, Alabama micropolitan area, from 2.2 to 2.1 points. No score or rank changed, and the same places are ranked.</p>
+<h3>What these scores are good for</h3>
+<ul class="lim"><li>Describing how Black residents are doing on six conditions</li><li>Comparing places whose score ranges are clearly apart</li><li>Starting a conversation, and finding the figures behind it</li></ul>
+<h3>What they can't support</h3>
+<ul class="lim"><li>Calling a place the best or worst</li><li>Treating close ranks as real differences</li><li>Deciding funding by rank, or judging a mayor or a program</li><li>Tracking change over time, or showing what caused a result</li></ul></section>
+<section id="who"><h2>Who is counted</h2>
+<p class="lead">All figures come from the Census Bureau's American Community Survey, five-year data for 2020-2024. The third column is the Census Bureau's own definition of the group each table covers.</p>
+<div class="scroll"><table class="src"><thead><tr><th scope="col">Measure</th><th scope="col">Table and lines</th><th scope="col">Census definition of the group</th><th scope="col">How we use it</th></tr></thead><tbody>
+<tr><td>Median household income</td><td><a href="https://data.census.gov/table/ACSDT5Y2024.B19013B">B19013B</a>, line 1</td><td>Households with a householder who is Black or African American alone</td><td>In 2024 dollars, divided by the local price level</td></tr>
+<tr><td>People below the poverty line</td><td><a href="https://data.census.gov/table/ACSDT5Y2024.B17001B">B17001B</a>, line 2 of line 1</td><td>Black or African American alone population for whom poverty status is determined</td><td>Leaves out people in institutions, military group quarters and college dorms</td></tr>
+<tr><td>People with a job</td><td><a href="https://data.census.gov/table/ACSDT5Y2024.C23002B">C23002B</a>, lines 5, 7, 18 and 20 of lines 3 and 16</td><td>Black or African American alone population 16 years and over</td><td>We use only ages 16 to 64. Armed forces count as having a job. People in institutions count as not having one</td></tr>
+<tr><td>Households that own their home</td><td><a href="https://data.census.gov/table/ACSDT5Y2024.B25003B">B25003B</a>, line 2 of line 1</td><td>Occupied housing units with a householder who is Black or African American alone</td><td>Owner-occupied homes as a share of all occupied homes</td></tr>
+<tr><td>Bachelor's degree or higher</td><td><a href="https://data.census.gov/table/ACSDT5Y2024.C15002B">C15002B</a>, lines 6 and 11 of line 1</td><td>Black or African American alone population 25 years and over</td><td>Men and women added together</td></tr>
+<tr><td>No health insurance</td><td><a href="https://data.census.gov/table/ACSDT5Y2024.C27001B">C27001B</a>, lines 4, 7 and 10 of line 1</td><td>Black or African American alone civilian noninstitutionalized population</td><td>Three age groups added together</td></tr>
+<tr><td>Who can be ranked</td><td><a href="https://data.census.gov/table/ACSDT5Y2024.B02001">B02001</a>, line 3</td><td>Total population</td><td>10,000 or more people who marked Black as their only race, Hispanic residents included</td></tr></tbody></table></div>
+<p class="lead">"Alone" means the person marked Black as their only race. People who marked Black and another race are not in these figures.</p>
+<h3>Which places</h3>
+<div class="scroll"><table class="src"><thead><tr><th scope="col">List</th><th scope="col">10,000 or more</th><th scope="col">Ranked</th><th scope="col">Not ranked</th></tr></thead><tbody>{{COHORTS}}</tbody></table></div>
+<p class="lead">The three lists are scored and ranked apart, for the 50 states and Washington, D.C. Cities are incorporated places, with boundaries from January 1, 2024. Metro and micropolitan areas use the federal list from July 21, 2023. Unincorporated communities, townships and Puerto Rico are left out. Nothing is estimated or filled in.</p></section>
+<section id="score"><h2>The score</h2>
+<p class="lead">Points = 100 × (figure − low mark) ÷ (high mark − low mark), never below 0 or above 100.</p>
+<div class="scroll"><table class="src"><thead><tr><th scope="col">Part</th><th scope="col">Measure</th><th scope="col">0 points</th><th scope="col">100 points</th><th scope="col">Share of the score</th></tr></thead><tbody>{{MARKS}}</tbody></table></div>
+<p class="lead">Measures count equally within a part, and the three parts count equally. The marks and the three parts match the State page's shared score. They are our judgment. Other reasonable choices would move some places.</p>
+<p class="lead"><strong>Ties.</strong> Places are ranked by the score as shown, to one decimal. Equal scores share a rank, and the next rank skips.</p>
+<h3>When a figure is not used</h3>
+<ul class="lim"><li>Its margin of error is missing, zero, or more than 25 points on its 0 to 100 scale. A place needs all six figures to be ranked.</li><li>The jobs figure has extra rules. See the <a href="#margin-decision">margin decision</a>.</li><li>When cells are added together, cells with a zero count add only their single largest margin.</li></ul>
+<h3>Local prices</h3>
+<p class="lead">Price levels are the Bureau of Economic Analysis figures for 2024. Metros use their own. Cities use their metro's. Micropolitan areas, and cities outside a metro, use their state's nonmetro level. No approved rule covers Phenix City, Alabama, or the Eufaula, LaGrange and Natchez micropolitan areas, which cross metro or state lines, so they are not ranked. Seaford, Delaware has no published price level.</p></section>
+<section id="margin-decision"><h2>Decision record: the jobs margin</h2>
+<div class="rec"><p><strong>Decision CM-1.</strong> Dated January 1, 2027. Applies to method version {{VERSION}}.</p>
+<p><strong>Question.</strong> The Census Bureau publishes no margin of error for the share of Black residents ages 16 to 64 with a job. Its detailed replicate tables don't include table C23002B either. How should we estimate it?</p>
+<p><strong>Decision.</strong> Calculate the margin two ways and use the larger:</p>
+<ol><li>The Census formula for a proportion, when the number under its square root is above zero: <code>√(Ma² − p²·Mb²) ÷ b</code></li><li>A formula using two groups that don't overlap, people with a job and people without: <code>√((1−p)²·Ma² + p²·Mc²) ÷ b</code></li></ol>
+<p class="small mute">Here a is people with a job, c is people without, b is everyone 16 to 64, p is a ÷ b, and M is the published margin of each.</p>
+<p>A place is not ranked if that margin:</p>
+<ul><li>is missing, zero or more than 25 points</li><li>is above 21.49172027276991 and up to 25 points, which is too close to call</li><li>could not use the first formula, and the Census fallback formula <code>√(Ma² + p²·Mb²) ÷ b</code> gives more than 25 points</li></ul>
+<p><strong>Why not the Census formula alone.</strong> It can come out far too small when two margins nearly cancel. An earlier calculation, no longer used, gave Greenacres, Florida a margin of 0.43 points.</p>
+<p><strong>Greenacres under the current rule.</strong> The number under the square root is below zero, so the first formula can't be used. The second gives 12.41 points. The Census fallback gives 31.78, which is more than 25, so Greenacres is not ranked. It was held back before Correction 1 too.</p>
+<p><strong>Evidence.</strong> The Census Bureau does publish this margin for ages 16 and over. We tested the rule there in 1,010 places. The middle result was 0.99 times the published margin, and nine in ten were between 0.86 and 1.22 times. The 21.49 limit is 25 points times the low end of that range, before rounding. <a href="#check-limit">Check the limit yourself</a>.</p>
+<p><strong>Which 1,010 places.</strong> 1,009 have 10,000 or more people who marked Black alone or with another race: 556 cities and towns, 94 unincorporated communities, 271 metros, 76 micropolitan areas and 12 places in Puerto Rico. The other is Beloit, Wisconsin, a smaller city we added by name. This is a wider group than the 781 places considered for ranking here. Without Beloit, the limit is exactly the same.</p>
+<p><strong>Limits of the evidence.</strong> The test covers ages 16 and over, not 16 to 64. We chose the rule using the same places we tested it on.</p>
+<p><strong>Effect.</strong> Seven places with 10,000 or more Black residents are held back by this rule. For three it is the only reason: Allen, Texas; Greenacres, Florida; and the Sebastian-Vero Beach, Florida metro. Allen and Greenacres are held back as a precaution, and their margins may be fine.</p></div>
+<h3>Future analysis, not part of this release</h3>
+<div class="future"><p>For poverty, health insurance and bachelor's degrees, the Census Bureau publishes its own margins for the percentages. This release uses margins we calculate from the published counts. Switching to the published ones has not been decided, run or used here. If it is adopted, it will be a new, dated method version.</p></div></section>
+<section id="weights"><h2>How much the weights matter</h2>
+<p class="lead">We ranked every place again with other weights, using the same data. The bigger the move, the more the rank depends on our choice and not on the place.</p>{{SENS}}
+<p class="lead"><strong>Health insurance is the weakest fit.</strong> It is a third of the score because it is the only health measure, but it barely follows the other five. Its correlation with their average is 0.15 for cities and 0.03 for metros, where 1 would be a perfect match.</p>
+<p class="lead"><strong>Marks.</strong> Moving the 0 and 100 marks at random by up to 20 percent moved the typical city about 5 places.</p></section>
+<section id="uncertainty"><h2>Uncertainty</h2>
+<p class="lead"><strong>What the ranges are.</strong> Each figure is redrawn 4,000 times within its margin of error, seed 20261231. Each list is scored and ranked again every time. The ranges leave out the lowest and highest 5 percent.</p>
+<ul class="lim"><li><strong>Broad differences hold up. Close ranks don't.</strong> 77 percent of all pairs of cities differ by more than survey error. Of the 446 pairs of cities next to each other in the list, 1 does.</li>
+<li><strong>The true ranges may be wider.</strong> We treat the six survey errors as unrelated, and we don't know how related they are. With a moderate link (a correlation of 0.3), the typical city's range would grow from 63 places to 92.</li>
+<li><strong>Weights add more.</strong> With survey error alone, Milwaukee's likely rank is 329 to 360. With random weights added, it is 257 to 389.</li>
+<li><strong>Price levels have no published margin,</strong> so the ranges leave that error out. City income uses a metro-wide price level, which can miss real differences between a city and its suburbs.</li>
+<li><strong>Two programs, one range method.</strong> Two separately written programs gave the same scores for all 750 places. Both used the same range method and seed, so that does not confirm the ranges.</li></ul></section>
+<section id="limits"><h2>What to keep in mind</h2>
+<ul class="lim"><li><strong>Repeatable is not the same as valid.</strong> Anyone can rebuild these numbers. That doesn't prove the six measures add up to one thing called material conditions. That is our judgment, and it has not been tested against an outside measure.</li>
+<li>There is no measure of life expectancy, infant deaths, safety, voting or business ownership.</li>
+<li>Smaller places, and places with less precise figures, are missing. The ranked places are not a sample of all places.</li>
+<li>Prisons, military bases and colleges can pull a place's figures up or down.</li>
+<li>A place average can hide big differences between neighborhoods.</li>
+<li>Trial scores were seen before the final rules were written. See <a href="#trial">the disclosure</a>.</li></ul></section>
+<section id="trial"><h2>Disclosure: trial scores were seen first</h2>
+<div class="rec"><p><strong>What happened.</strong> Before the final rules for cities and metros were written, an AI research tool on this project ran a trial scoring and saw the results.</p>
+<ul><li>The trial decided which places to include by counting people who marked Black alone or with another race.</li><li>It included 685 of the 750 places ranked here. All 685 have the same score in this release. These counts come from that tool's own check of its trial file. Claude, the tool that wrote the release code, has not seen that file.</li><li>The 0 and 100 marks and the weights came from the State rules. They were not chosen from the trial.</li><li>The final choice to count only people who marked Black alone came after the trial. It changed which places are ranked.</li><li>The tool that ran the trial also recommended the coverage rules, including the choice to count Black alone.</li></ul>
+<p><strong>Why it matters.</strong> The coverage rules can't be called blind. The reason recorded for counting Black alone is that all six measures describe people or households counted that way. Readers should still know the order in which things happened.</p>
+<p><strong>The tool that wrote the release code.</strong> A second AI tool, Claude, wrote the code for this release. By its own account, it did not run or see any city or metro score before the rules were first recorded, at 1:42 PM Central time on January 1, 2027. Its first scoring run started at 1:43 PM. It received the research tool's scores at 1:47 PM, after that run had finished. It knew a trial had been run. By then it had also seen which places passed each precision rule, how different rules changed that list, and the underlying figures for some places. So it was not fully blind either.</p>
+<p><strong>What backs up these times.</strong> GitHub's own run records show the rules in place at 1:42 PM, the first scoring run from 1:43 to 1:44 PM, and the correction at 1:51 PM. Those records are in a private project, so the public can't open them. The 1:47 PM time comes only from a file date. No record can prove what a tool had or hadn't seen, so that part rests on Claude's account.</p>
+<p><strong>Correction 1 came after the scores.</strong> It was written at 1:51 PM the same day, when both tools had seen the scores. It extended a rule already used for the jobs margin to the other measures. No score, rank or eligibility changed.</p></div></section>
+<section id="gaps"><h2>Not in place yet</h2>
+<p class="lead">These are gaps in how the work is overseen. They are separate from the calculations, and nobody should assume they exist.</p>
+<ul class="lim"><li><strong>Outside review.</strong> No outside expert has reviewed this method.</li><li><strong>Quality-review charter.</strong> There is no written charter setting out who checks the work, and how.</li><li><strong>Disclosure.</strong> No statement of funding or possible conflicts of interest has been published for this work.</li><li><strong>Funder independence.</strong> There is no written policy on keeping results independent of funders.</li></ul></section>
+<section id="rebuild"><h2>Rebuild it yourself</h2>
+<p class="lead">You need Python 3.12 and about 400 MB of space. No extra packages. Get the <a href="https://github.com/jmfields1906/black-wisconsin-data">project files</a>, open the <code>quality-of-life/cities</code> folder, and run:</p>
+<pre>python city_scores_correction_1.py score
+python build_page.py
+python verify_fingerprints.py index.html city_scores.csv</pre>
+<ol class="lim"><li>The first command downloads {{NSRC}} official files and stops if any differs from the recorded list. Then it calculates the scores.</li><li>The second makes the download, the weight tests, this page and the rankings page. It stops if the release ranks are not reproduced.</li><li>The third checks the fingerprints and compares all 750 places.</li></ol>
+<p class="lead">The finished files should match <code>release.sha256</code> exactly. If an agency replaces one of its files, the first command stops and does not use the new one. The random-weight and linked-error tests are in <code>sensitivity_extended.py</code>, which also needs numpy. We used version 2.5.3. Add <code>--check</code> to confirm that its results match ours byte for byte.</p>
+<h3 id="check-limit">Check the jobs-margin limit</h3>
+<p class="lead">Save these three files in one folder:</p>
+<ul class="lim"><li><a href="../cutoff/reproduce_cutoff.py" download>reproduce_cutoff.py</a>, the program</li><li><a href="../cutoff/cells.csv" download>cells.csv</a>, the Census Bureau's counts and margins for the 1,010 places</li><li><a href="../cutoff/employment-margin-test.csv" download>employment-margin-test.csv</a>, the original test results it must match</li></ul>
+<p class="lead">Then run this. It works offline and needs no extra packages:</p>
+<pre>python reproduce_cutoff.py</pre>
+<p class="lead">The <a href="../cutoff/source_manifest.json">source list</a> has the Census links and fingerprints. The original code is in <a href="../cutoff/employment_margin_rule.py" download>employment_margin_rule.py</a> and <a href="../cutoff/city_coverage_audit.py" download>city_coverage_audit.py</a>.</p>
+<p class="lead"><strong>What is missing.</strong> The published margins came from a Census web service. We kept the values, which are in cells.csv, but not the raw replies. Any replies fetched later are a separate check, kept apart from these files. They did not set the limit.</p>
+<h3>Files and fingerprints</h3>
+<p class="lead">The <a href="https://github.com/jmfields1906/black-wisconsin-data/blob/main/quality-of-life/cities/release_manifest.json">release manifest</a> lists every file, source and version. The main ones, in SHA-256:</p>
+<div class="scroll"><table class="src"><thead><tr><th scope="col">File</th><th scope="col">Fingerprint</th></tr></thead><tbody>{{FILES}}</tbody></table></div>
+<p class="lead">The rule and code files still say "private draft." They are kept exactly as recorded at 1:51 PM on January 1, 2027, so their fingerprints match.</p>
+<h3>Who made this, and was AI used?</h3><p class="lead">AI tools assisted with the analysis, software, and documentation. The Fields Institute reviews the methods and results and retains final approval over what is published.</p>
+<p class="lead">The Census Bureau and the Bureau of Economic Analysis do not endorse or certify these calculations.</p></section>
+</main><footer><div class="wrap">The Fields Institute, Black Wisconsin Data Project.</div></footer></body></html>

@@ -1,0 +1,74 @@
+{
+ "sources": {
+  "B19013B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013b.dat",
+   "sha256": "0d0ad5b366e22a2445516122612cc71b7feca316538c54389d59206d56d7b1ad",
+   "bytes": 11123180
+  },
+  "B17001B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001b.dat",
+   "sha256": "bf1fd896a64f9eacb80445a21a091049c4dc6073b3763b390bbd1c0be834393f",
+   "bytes": 101703096
+  },
+  "C23002B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c23002b.dat",
+   "sha256": "58fbfd0112ecb721e95fbebaf46921ec77bc50b5c1daafb563d3370ece9757e9",
+   "bytes": 52113290
+  },
+  "B25003B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003b.dat",
+   "sha256": "f8f741f2ecea583fac9435ada9a0544915096c888a4b94039d8af911968c5013",
+   "bytes": 20598921
+  },
+  "C15002B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c15002b.dat",
+   "sha256": "29b5db0cfba094dde41e4b80acfff7073178307a37d9b3587227ab680acf91ba",
+   "bytes": 25122766
+  },
+  "C27001B": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c27001b.dat",
+   "sha256": "9531110e5a12bbd0f224dadaeff19c7fa7ad995158f077a1da60769de10f7ee6",
+   "bytes": 23571583
+  },
+  "B02001": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b02001.dat",
+   "sha256": "986de39e0b80716a925ee916db65bfd85efc62e0b532ea570c25bd1c3a074f8e",
+   "bytes": 54179219
+  },
+  "B02009": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b02009.dat",
+   "sha256": "c13447e13312db5013fa6457e1d2810037d3310b6e989c63785d88918ce8caa8",
+   "bytes": 14717601
+  },
+  "geos": {
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/Geos20245YR.txt",
+   "sha256": "b87a1d1a4db9f826d0d133d20cbf7d011932f9ec2cfa74eacf8c9cf387aea344",
+   "bytes": 90707242
+  },
+  "counties": {
+   "url": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx",
+   "sha256": "952c4b1e78acbb54e6ec9412434b7602fedacbf021736351a63c181bdb753629",
+   "bytes": 143798
+  },
+  "principal": {
+   "url": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list2_2023.xlsx",
+   "sha256": "1e1091de28d1ad1423cebf18e7cdb6db4fbf2204fd357bc68c24e8261dcce161",
+   "bytes": 79368
+  },
+  "metro_prices": {
+   "url": "https://apps.bea.gov/regional/zip/MARPP.zip",
+   "sha256": "0253318617e336a1c97278b309f8ecf01d2f11af99f68d32fc1286e736019a55",
+   "bytes": 152027
+  },
+  "state_prices": {
+   "url": "https://apps.bea.gov/regional/zip/PARPP.zip",
+   "sha256": "46e0d608b3927433435f818c61d3f82d1a638838f12a0ba6894d2096df5ca3a8",
+   "bytes": 40807
+  }
+ },
+ "files": {
+  "city_method_correction_1.json": "1182a05b9e514756eea1418dc3440fe483e6f28358b866df1592888bc27e9a37",
+  "city_scores_correction_1.py": "20f6bc3745d476b5007f2c98cf5b1d1df96eadfe1a1d25df5bc0ba62fa52a1d1"
+ },
+ "frozen_at_utc": "2027-01-01T19:51:47+00:00"
+}

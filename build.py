@@ -358,6 +358,22 @@ def write_methodology(q, site):
         f.write(page)
 
 
+def write_cities(site):
+    """The cities and metros page is a fixed release. It is copied byte for byte, and only if it is exactly the reviewed file."""
+    import hashlib
+    here, there = os.path.join(QUALITY, "cities"), os.path.join(site, "cities")
+    os.makedirs(there, exist_ok=True)
+    for line in open(os.path.join(here, "release.sha256"), encoding="utf-8"):
+        want, name = line.split()
+        with open(os.path.join(here, name), "rb") as f:
+            page = f.read()
+        if hashlib.sha256(page).hexdigest() != want:
+            raise Problem(f"cities/{name} is not the reviewed release. Nothing was built.")
+        os.makedirs(os.path.dirname(os.path.join(there, name)), exist_ok=True)
+        with open(os.path.join(there, name), "wb") as f:
+            f.write(page)
+
+
 def write_quality():
     """The explorer page and its two downloads, in quality-of-life/site. Publishing copies that folder."""
     q, site = quality(), os.path.join(QUALITY, "site")
@@ -368,6 +384,7 @@ def write_quality():
     with open(os.path.join(site, "index.html"), "w", encoding="utf-8") as f:
         f.write(a + json.dumps(q).replace("</", "<\\/") + rest.split("/*ENDQUALITY*/", 1)[1])
     write_methodology(q, site)
+    write_cities(site)
     eight = [m["k"] for m in q["measures"] if m["index"] == "A"]
     full = {p["code"]: all(p["m"][k][2] is not None for k in eight) for p in q["places"]}
     for name in ("state_scores.csv", "state_inputs.csv"):

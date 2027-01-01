@@ -12,3 +12,8 @@ kit/data/churches_and_faiths.csv
 # the saved source files, except the small one the release archive does not hold
 quality-of-life/replay/sources/*
 !quality-of-life/replay/sources/15fbea6d-table04b.xlsx
+quality-of-life/cities/city_scores_draft_correction_1.csv
+quality-of-life/cities/city_eligibility_correction_1.csv
+quality-of-life/cities/sources/
+!quality-of-life/cities/index.html
+!quality-of-life/cities/methodology/index.html
