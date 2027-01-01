@@ -139,6 +139,8 @@ Prison needs the most attention: five states sit at zero. Wisconsin's infant dea
 
 ### Pooled turnout test
 
+**Update:** `AMENDMENTS.md` has a proposal to adopt this (amendment 2). The tables in this README still describe the scores before it. They will be updated if it is approved.
+
 This averages the November 2020 and November 2024 presidential elections. It is not adopted.
 
 | | One election (now) | Two elections (test) |
@@ -227,4 +229,4 @@ Launch the U.S. side first. Lead with outcomes for Black residents and compariso
 
 ## Files
 
-`state_scores.csv` and `state_inputs.csv` (states), `robustness.py`, `robustness_results.json`, `turnout_test.csv`, `test_plan.json`, `test_plan.sha256` (tests), `world_measures.csv` (countries), `places.json` (feeds the page), `chooser.js`, `build_index.py`, `test_all.py`, `rules.json`, `rules_world.json`, `rules.sha256`, `sources.csv`, `data/`.
+`state_scores.csv` and `state_inputs.csv` (states), `robustness.py`, `robustness_results.json`, `turnout_test.csv` (the saved first test), `test_plan.json`, `test_plan.sha256` (tests), `world_measures.csv` (countries), `places.json` (feeds the page), `chooser.js`, `build_index.py`, `test_all.py`, `rules.json`, `rules_world.json`, `rules.sha256`, `sources.csv`, `data/`.
