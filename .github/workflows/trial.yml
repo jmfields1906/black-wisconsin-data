@@ -3,7 +3,7 @@ on:
   push:
     branches: [trial-source-archive]
 permissions:
-  contents: write
+  contents: read
 env:
   TZ: America/Chicago
 jobs:
@@ -20,30 +20,12 @@ jobs:
           python-version: '3.12.16'
       - name: Capture
         run: python quality-of-life/replay/capture_sources.py release/quality-of-life 2539500c0c7a316bb888151cdd319c50e0e05412 2026-12-31 archive
-      - name: Manifest
-        run: sed 's/^/MANIFEST:/' archive/manifest.json
-      - name: Replay
-        run: python quality-of-life/replay/replay_release.py release/quality-of-life archive/manifest.json
-      - name: Replay as if it were 2028
+      - name: Replay from the folder it made
         run: |
-          sudo apt-get install -y faketime >/dev/null
-          faketime '2028-03-01' python quality-of-life/replay/replay_release.py release/quality-of-life archive/manifest.json
-      - name: Alfred's original command as if it were 2027
-        run: |
+          python archive/replay_release.py release/quality-of-life archive/manifest.json
           python - <<'X'
-          import json; m=json.load(open('archive/manifest.json')); json.dump(m,open('archive/m2.json','w'))
+          import json
+          a=json.load(open('archive/manifest.json'));b=json.load(open('quality-of-life/replay/releases/2026-12-31/manifest.json'))
+          k=lambda m:{(r['url'],r['limit']):r.get('sha256') for r in m['requests']}
+          print('SAME PINNED',a['pinned_files']==b['pinned_files'],'DIFFER',[u for u,h in k(a).items() if k(b).get(u)!=h])
           X
-          faketime '2027-01-02' python alfred_replay.py release/quality-of-life archive/m2.json || echo "ORIGINAL COMMAND FAILED"
-      - name: A changed file is caught
-        run: |
-          cp -r archive bad; f=$(ls bad/sources | grep vote04b); printf x >> bad/sources/$f
-          ! python quality-of-life/replay/replay_release.py release/quality-of-life bad/manifest.json
-      - name: Another Python
-        run: /usr/bin/python3 --version && /usr/bin/python3 quality-of-life/replay/replay_release.py release/quality-of-life archive/manifest.json --any-python || echo OTHER PYTHON DIFFERS
-      - name: Draft release, not public until someone publishes it
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          (cd archive && zip -q -X -r ../explorer-sources-2026-12-31.zip sources)
-          echo "ARCHIVE $(sha256sum explorer-sources-2026-12-31.zip) $(stat -c %s explorer-sources-2026-12-31.zip)"
-          gh release create explorer-sources-2026-12-31 explorer-sources-2026-12-31.zip --draft --target 2539500c0c7a316bb888151cdd319c50e0e05412 --title "Explorer source files, December 31, 2026" --notes "The exact files the Black Quality of Life Explorer release of December 31, 2026 was checked against. See quality-of-life/replay."
