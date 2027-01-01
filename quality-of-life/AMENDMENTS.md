@@ -48,9 +48,9 @@ Equal scores share a place. These come from a full run of `build_index.py` on fr
 
 **Robustness, 5,000 random changes of up to 25 percent of each scale:** Maryland stayed first on the combined score every time, as before. Arkansas stayed last in at least 9 of 10. Wisconsin stayed last on the material score every time. No place sits at 0 points on homicide or prison now. Wisconsin is still at 0 on infant deaths.
 
-## Amendment 2, PROPOSED, not adopted
+## Amendment 2, January 1, 2027
 
-Proposed by Alfred. Built by Claude for review. It needs Pep's check and Jason's approval. Nothing here is live until this is merged.
+Proposed by Alfred, built by Claude, approved by Jason M. Fields. Pep also tested three and four elections and found they give no more places than two.
 
 **The change:** turnout becomes the equal average of the November 2020 and November 2024 presidential elections, for Black alone citizens age 18 and over. The label is "Average reported turnout, 2020 and 2024 presidential elections." Both elections must be published. The 12-measure rule, the 12.5-point limit, the scoring marks and every other measure stay the same. The limit is checked before rounding.
 
@@ -58,7 +58,7 @@ Proposed by Alfred. Built by Claude for review. It needs Pep's check and Jason's
 
 **Result:** 30 places have all 12 measures, up from 25. Arizona, Minnesota, Oklahoma, Washington and Wisconsin join. None are lost. Iowa clears turnout and still has no firms figure.
 
-| Place | Now | Proposed | Change | Place now, of 25 | Place proposed, of 30 | Range proposed |
+| Place | Before | After | Change | Place before, of 25 | Place after, of 30 | Range after |
 |---|---|---|---|---|---|---|
 | Maryland | 60.6 | 61.5 | +0.9 | 1 | 1 | 59.9 to 63.1 |
 | New Jersey | 56.1 | 56.4 | +0.3 | 2 | 2 | 54.6 to 58.2 |
@@ -104,7 +104,7 @@ Equal scores share a place. These come from a full run of `build_index.py` on fr
 
 **What to weigh**
 
-- **Wisconsin's 28.7 is a ceiling.** Race was not recorded for 3,831 of 22,418 people in its prisons, so the true prison rate is likely higher and the score lower. Indiana has the same problem on a smaller scale. The preview says so beside both scores.
+- **Wisconsin's 28.7 is a ceiling.** Race was not recorded for 3,831 of 22,418 people in its prisons, so the true prison rate is likely higher and the score lower. Indiana has the same problem on a smaller scale. The page says so beside both scores.
 - **Wisconsin is lowest of 30, but not clearly apart.** Its range overlaps those of Arkansas and Oklahoma. Under one of the other sets of marks tested, Arkansas is lowest instead.
 - **An average can hide a real change.** Turnout moved by more than its margin of error between the two elections in Connecticut, D.C., Massachusetts, Missouri, Oregon and Tennessee. Massachusetts loses 3.0 points and Tennessee gains 3.2.
 - **It is not one larger survey.** It is two published rates averaged. People also tend to over-report voting.

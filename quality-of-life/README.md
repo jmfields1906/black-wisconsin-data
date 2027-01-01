@@ -139,7 +139,7 @@ Prison needs the most attention: five states sit at zero. Wisconsin's infant dea
 
 ### Pooled turnout test
 
-**Update:** `AMENDMENTS.md` has a proposal to adopt this (amendment 2). The tables in this README still describe the scores before it. They will be updated if it is approved.
+**Update, January 1, 2027:** adopted as amendment 2. See `AMENDMENTS.md` for every score before and after. The tables in this README describe the scores before it. Current scores are in `state_scores.csv`.
 
 This averages the November 2020 and November 2024 presidential elections. It is not adopted.
 
@@ -217,7 +217,7 @@ Launch the U.S. side first. Lead with outcomes for Black residents and compariso
 - [ ] Repeat the shared scores and the three same-measure tests independently.
 - [x] Record a reason for each scoring mark, or change it by dated amendment. Three marks changed on December 31, 2026: see `AMENDMENTS.md`.
 - [ ] Run the CDC WONDER comparison and settle life expectancy.
-- [ ] Adopt or reject pooled turnout, by dated amendment.
+- [x] Adopt or reject pooled turnout, by dated amendment. Adopted January 1, 2027.
 
 ## Limits
 
