@@ -1,0 +1,15 @@
+name: Trial, which cities have usable figures
+on:
+  push:
+    branches: [trial-cities]
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: cd quality-of-life && python city_coverage.py
