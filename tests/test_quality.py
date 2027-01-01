@@ -1,0 +1,77 @@
+"""Checks for the Black Quality of Life Explorer. Run: python -m unittest discover tests"""
+import contextlib, csv, io, json, os, re, shutil, subprocess, sys, unittest
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import build, review, update
+
+
+class Explorer(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        build.write_quality()
+        cls.q = build.quality()
+        cls.page = open(os.path.join(build.QUALITY, "site", "index.html"), encoding="utf-8").read()
+
+    def test_peps_own_tests(self):
+        self.assertEqual(subprocess.run([sys.executable, "-W", "ignore", "-m", "unittest", "test_all"], cwd=build.QUALITY, capture_output=True).returncode, 0)
+
+    def test_every_figure_has_its_years_group_and_source(self):
+        self.assertEqual((len(self.q["places"]), len(self.q["measures"])), (51, 12))
+        for m in self.q["measures"]:
+            self.assertTrue(m["who"] and m["when"] and m["src"] and m["u"].startswith("https://"), m["k"])
+            self.assertIn("Black", m["who"])
+        for p in self.q["places"]:
+            for k, (value, margin, points, note, _) in p["m"].items():
+                self.assertTrue(points is not None or note, (p["code"], k))  # anything not scored says why
+
+    def test_world_averages_are_not_on_the_page(self):
+        world = json.load(open(os.path.join(build.QUALITY, "places.json"), encoding="utf-8"))["world"]
+        for m in world["measures"].values():
+            if m["who"] != "black":
+                self.assertNotIn(m["name"] + '"', self.page.replace("Life expectancy at birth", "").replace("Infant deaths per 1,000 births", ""))
+        self.assertNotIn("Ghana", self.page)
+        self.assertNotIn("worldbank", self.page.lower())
+        self.assertEqual(len(self.q["eu"]), 13)
+        self.assertIn("13 EU countries only, 2022", self.page)
+
+    def test_incomplete_states_are_kept_apart(self):
+        with open(os.path.join(build.QUALITY, "site", "state_scores.csv"), encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertNotIn("likely_rank_range_all_weights", rows[0])
+        for r in rows:
+            if r["inputs_scored"] != r["inputs_total"]:
+                self.assertEqual(r["combined_50_50"], "NOT AVAILABLE", r["state"])
+        self.assertIn("Do not rank these against the states above", self.page)
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_a_state_without_the_top_priority_is_never_a_match(self):
+        js = """const {choose}=require('./chooser.js'),a=require('assert'),P=require('./places.json').us.places;let apart=0;
+const K=Object.keys(require('./rules.json').inputs);for(const k of K)for(const j of K)if(j!==k)for(const w of [1,2,3]){const r=choose(P,{[k]:3,[j]:w,income:w,poverty:w,bachelors:w});
+const lacks=new Set(P.filter(p=>!p.measures[k]).map(p=>p.code));apart+=r.missingTop.length;
+a.ok([...r.results,...r.topGroup].every(x=>!lacks.has(x.code)));a.equal(r.results.length+r.missingTop.length+r.notEnough.length,51);}a.ok(apart>0);"""
+        subprocess.run(["node", "-e", js], cwd=build.QUALITY, check=True)
+
+    def test_a_failed_source_keeps_every_old_file(self):
+        before, said = update.snapshot(), io.StringIO()
+
+        def breaks(*a, cwd=None, **k):
+            with open(os.path.join(cwd, "state_scores.csv"), "w") as f:
+                f.write("half a file")
+            open(os.path.join(cwd, "state_inputs.csv.new"), "w").close()
+            return 1
+        with mock.patch.object(update.subprocess, "call", breaks), mock.patch.object(sys, "argv", ["update.py", "quality"]), contextlib.redirect_stdout(said):
+            update.main()
+        self.assertIn("the old numbers were kept", said.getvalue())
+        self.assertEqual(update.snapshot(), before)
+
+    def test_a_changed_score_is_listed_for_review(self):
+        name = "quality-of-life/state_scores.csv"
+        new = lambda n: review.now(n).replace("Wisconsin,WI,", "Wisconsin,WI,9", 1) if n == name else review.now(n)
+        text = review.report(review.now, new, [name])
+        self.assertRegex(text, r"\| Quality of Life Explorer, scores \| Wisconsin \| material \| ([\d.]+) \(.*\| 9\1 ")
+        self.assertIn(" 1 changed, 0 added, 0 removed.", text.split("Longer tables")[1])
+
+
+if __name__ == "__main__":
+    unittest.main()

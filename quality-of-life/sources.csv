@@ -1,0 +1,9 @@
+feeds,source,link,period_now,next_update,terms_or_warning
+"income, poverty, jobs, homeowners, degrees, insurance",Census American Community Survey five-year tables,https://data.census.gov/table/ACSDT5Y2024.B19013B,2020-2024,January 21 2027 (2021-2025),U.S. government data
+state price levels,Bureau of Economic Analysis,https://apps.bea.gov/regional/zip/SARPP.zip,see state_inputs.csv,yearly,U.S. government data
+"life expectancy, infant deaths, homicide",County Health Rankings final edition (saved copy in data/),https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation,2021-2023 and 2017-2023,NONE: program funding ends December 2026,Needs a replacement; CDC WONDER is the candidate. Credit the source
+people in prison,Bureau of Justice Statistics Prisoners in 2023,https://bjs.ojp.gov/document/p23st.zip,December 31 2023,when the 2024 edition is released,Seven places combine jail and prison and are not scored
+turnout,Census voting supplement,https://www2.census.gov/programs-surveys/cps/tables/p20/587/vote04b_2024.xlsx,November 2024,after the November 2026 tables are released,Wide margins in many states
+Black-owned firms,Census Annual Business Survey,https://www2.census.gov/programs-surveys/abs/data/2024/AB2400CSA01.zip,see state_inputs.csv,yearly,U.S. government data
+six national measures for 217 countries and territories,World Bank,https://data.worldbank.org/summary-terms-of-use,latest year shown on each row,checked on every run,CC BY 4.0; everyone in the country and not a Black-only figure
+discrimination reported by Black residents (13 countries),EU Agency for Fundamental Rights: Being Black in the EU,https://fra.europa.eu/en/publication/2023/being-black-eu,2022 survey,no date announced,Credit required. Typed from Figure 8 on report page 36; needs a second check

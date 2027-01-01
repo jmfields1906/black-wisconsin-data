@@ -253,6 +253,67 @@ def write(data):
     return out
 
 
+QUALITY = os.path.join(HERE, "quality-of-life")
+EU_CAREFUL = ("Luxembourg", "Sweden")  # the EU agency asks readers to take these two with caution
+
+
+def quality_rows(*name):
+    with open(os.path.join(QUALITY, *name), encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def quality():
+    """Figures for the Black Quality of Life Explorer. World averages are left out: they are not about Black residents."""
+    load = lambda n: json.load(open(os.path.join(QUALITY, n), encoding="utf-8"))
+    rules, P = load("rules.json")["inputs"], load("places.json")
+    rows, by, key = quality_rows("state_inputs.csv"), {}, {r["name"]: k for k, r in rules.items()}
+    for r in rows:
+        by.setdefault(r["code"], {})[key[r["measure"]]] = r
+    first = next(iter(by.values()))
+    src = lambda k, u: "County Health Rankings" if "countyhealth" in u else "Bureau of Justice Statistics" if "bjs.ojp" in u else "Census Bureau" + (f", table {u.rsplit('.', 1)[1]}" if "data.census" in u else "")
+    note = {"prison": "Not comparable for Alaska, Connecticut, Delaware, D.C., Hawaii, Rhode Island and Vermont", "voted": "One election only, so many states have no reliable figure"}
+    n = lambda x: None if x in ("NOT AVAILABLE", "none published") else float(x)
+    whole = lambda x: None if x is None else int(x) if x == int(x) and x >= 1000 else x
+    places = []
+    scores = {r["code"]: r for r in quality_rows("state_scores.csv")}
+    for p in P["us"]["places"]:
+        s, m = scores[p["code"]], {}
+        for k in rules:
+            r, q = by[p["code"]][k], p["measures"].get(k)
+            m[k] = [whole(n(r["value"])), whole(n(r["margin_of_error_90"])), q and q["points"], "" if q else r["note"], q and q["margin"]]
+        t = lambda *c: [n(s[x]) for x in c]
+        places.append({"name": p["name"], "code": p["code"], "black": p["black_residents"], "note": p["note"], "n": int(s["inputs_scored"]), "w": n(s["index_a_white_residents"]), "m": m,
+                       "a": t("index_a_material", "a_low", "a_high"), "c": t("combined_50_50", "combined_low", "combined_high")})
+    eu = quality_rows("data", "fra_black_residents_2022.csv")
+    names = {p["code"]: p["name"] for p in P["world"]["places"]}
+    return {"retrieved": datetime.date.fromisoformat(P["retrieved"]).strftime("%B %d, %Y").replace(" 0", " "),
+            "measures": [{"k": k, "name": r["name"], "unit": r["unit"], "part": r["part"], "index": r["index"], "zero": r["zero"], "hundred": r["hundred"], "note": note.get(k, ""),
+                          "who": first[k]["population"], "when": first[k]["period"], "u": first[k]["link"], "src": src(k, first[k]["link"])} for k, r in rules.items()],
+            "places": places, "euLink": "https://fra.europa.eu/en/publication/2023/being-black-eu",
+            "eu": sorted(([names[r["code"]], float(r["percent"]) if float(r["percent"]) % 1 else int(float(r["percent"])), names[r["code"]] in EU_CAREFUL] for r in eu), key=lambda x: (x[1], x[0]))}
+
+
+def write_quality():
+    """The explorer page and its two downloads, in quality-of-life/site. Publishing copies that folder."""
+    q, site = quality(), os.path.join(QUALITY, "site")
+    os.makedirs(site, exist_ok=True)
+    text = lambda *p: open(os.path.join(*p), encoding="utf-8").read()
+    page = text(QUALITY, "template.html").replace("/*STYLE*/", text(HERE, "template.html").split("<style>", 1)[1].split("</style>", 1)[0]).replace("/*CHOOSER*/", text(QUALITY, "chooser.js"))
+    a, rest = page.split("/*QUALITY*/", 1)
+    with open(os.path.join(site, "index.html"), "w", encoding="utf-8") as f:
+        f.write(a + json.dumps(q).replace("</", "<\\/") + rest.split("/*ENDQUALITY*/", 1)[1])
+    for name in ("state_scores.csv", "state_inputs.csv"):
+        rows = quality_rows(name)
+        for r in rows:
+            if name == "state_scores.csv" and r["inputs_scored"] != r["inputs_total"]:  # the page shows a combined score only when every measure is there
+                r.update({c: "NOT AVAILABLE" for c in r if c.startswith("combined")})
+        cols = [c for c in rows[0] if c not in ("status", "likely_rank_range_all_weights")]
+        with open(os.path.join(site, name), "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, cols, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows)
+
+
 def data():
     d = census()
     return {"meta": {k: d[k] for k in ("year", "period", "prior", "loans", "loans_prior")}, "topics": TOPICS, "measures": MEASURES, "places": d["places"], "nation": d["nation"],
@@ -262,6 +323,7 @@ def data():
 def main():
     try:
         out = write(data())
+        write_quality()
     except (Problem, OSError) as e:
         print("\nStopped: " + str(e))
         return 1

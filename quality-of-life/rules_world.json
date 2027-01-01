@@ -1,0 +1,13 @@
+{
+ "version": "1.0-proposed", "locked": "2026-12-31", "oldest_year_used": 6,
+ "note": "World measures are never turned into a published score or rank. They only feed the visitor's own choices.",
+ "inputs": {
+  "w_life":     {"code":"SP.DYN.LE00.IN","name":"Life expectancy at birth","unit":"years","zero":50,"hundred":85,"who":"everyone"},
+  "w_infant":   {"code":"SP.DYN.IMRT.IN","name":"Infant deaths per 1,000 births","unit":"per 1,000","zero":60,"hundred":2,"who":"everyone"},
+  "w_mothers":  {"code":"SH.STA.MMRT","name":"Deaths of mothers per 100,000 births","unit":"per 100,000","zero":500,"hundred":0,"who":"everyone"},
+  "w_income":   {"code":"NY.GNP.PCAP.PP.CD","name":"National income per person, adjusted for prices","unit":"international dollars","zero":1000,"hundred":70000,"who":"everyone"},
+  "w_jobs":     {"code":"SL.EMP.TOTL.SP.ZS","name":"People age 15 and over with a job","unit":"percent","zero":40,"hundred":75,"who":"everyone"},
+  "w_homicide": {"code":"VC.IHR.PSRC.P5","name":"Homicides per 100,000","unit":"per 100,000","zero":30,"hundred":0,"who":"everyone"},
+  "w_discrimination": {"code":"FRA-2022-FIG8","name":"Black residents who felt racially discriminated against in the past 12 months","unit":"percent","zero":70,"hundred":0,"who":"black"}
+ }
+}
