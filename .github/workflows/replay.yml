@@ -6,7 +6,7 @@ on:
     paths: ['quality-of-life/replay/**', '.github/workflows/replay.yml']
 
 permissions:
-  contents: write   # only to read the source files while they are an unpublished draft; can be "read" after that
+  contents: write   # only to read the source archive while it is an unpublished draft; can be "read" after that
 
 jobs:
   replay:
@@ -22,11 +22,13 @@ jobs:
           path: release
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.12.16'
-      - name: Get the source files and check them
+          python-version: '3.12'
+      - name: Get the source archive and check it
         run: |
-          gh release download explorer-sources-2026-12-31 --pattern '*.zip' --output sources.zip
-          echo "$(jq -r .archive.sha256 "$SAVED/manifest.json")  sources.zip" | sha256sum --check
-          unzip -q sources.zip -d "$SAVED"
+          gh release download explorer-sources-2026-12-31 --pattern 'Black_Quality*.zip' --output archive.zip || { echo '::error::The source archive is not attached to the release yet.'; exit 1; }
+          echo "$(jq -r .sha256 "$SAVED/archive.json")  archive.zip" | sha256sum --check
+          unzip -q archive.zip -d archive
+          cmp archive/manifest.json "$SAVED/manifest.json"
+          cmp archive/replay_release.py quality-of-life/replay/replay_release.py
       - name: Replay
-        run: python quality-of-life/replay/replay_release.py release/quality-of-life "$SAVED/manifest.json"
+        run: python archive/replay_release.py release/quality-of-life archive/manifest.json

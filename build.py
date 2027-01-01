@@ -337,15 +337,14 @@ def write_methodology(q, site):
     add = lambda L: " + ".join(f"{x:.1f}" for x in L)
     text = (f'<ul><li><strong>Material score:</strong> ({add(side("A"))}) ÷ 3 = {a:.1f}</li><li><strong>Safety, voice and ownership score:</strong> ({add(side("B"))}) ÷ 3 = {b:.1f}</li>'
             f'<li><strong>Combined score:</strong> √({a:.1f} × {b:.1f}) = {(a * b) ** .5:.1f}. The published score is {ex["c"][0]:.1f}, with a range of {ex["c"][1]:.1f} to {ex["c"][2]:.1f}.</li></ul>')
-    with open(os.path.join(QUALITY, "replay", "releases", "2026-12-31", "manifest.json"), encoding="utf-8") as f:
-        saved = json.load(f)
+    saved, archive = (json.load(open(os.path.join(QUALITY, "replay", "releases", "2026-12-31", n), encoding="utf-8")) for n in ("manifest.json", "archive.json"))
     same = all(hashlib.sha256(open(os.path.join(QUALITY, n), "rb").read()).hexdigest() == h for n, h in saved["expected"].items())
-    status = ("<p><strong>The numbers now on the Explorer are the December 31, 2026 release.</strong> That release has been rebuilt exactly.</p>" if same else
+    status = ("<p><strong>The numbers now on the Explorer are the December 31, 2026 release.</strong> Every score, range and likely place in it, for all 51 places, has been rebuilt exactly.</p>" if same else
               "<p><strong>The Explorer has been updated since the last release that can be rebuilt exactly.</strong> The steps below rebuild the December 31, 2026 release, not the numbers now on the page.</p>")
     page = open(os.path.join(QUALITY, "methodology.html"), encoding="utf-8").read()
     fill = {"STYLE": open(os.path.join(HERE, "template.html"), encoding="utf-8").read().split("<style>", 1)[1].split("</style>", 1)[0], "REPO": repo + "/blob/main/quality-of-life/", "GIT": repo, "NSHARED": len(q["shared"].split(", ")),
             "SHARED": esc(q["shared"]), "NFULL": len(full), "RUNS": f'{q["runs"]:,}', "SEED": q["seed"], "RETRIEVED": q["retrieved"], "ROWS": rows, "EXNAME": esc(ex["name"]), "EXROWS": lines, "EXTEXT": text,
-            "STATUS": status, "COMMIT": saved["release"][:7], "ARCHIVE": saved["archive"]["url"], "MB": round(saved["archive"]["bytes"] / 1e6), "PY": saved["python_version"]}
+            "STATUS": status, "COMMIT": saved["commit"], "ARCHIVE": archive["url"], "MB": round(archive["bytes"] / 1e6), "SHA": archive["sha256"]}
     for k, v in fill.items():
         page = page.replace(f"/*{k}*/", str(v))
     os.makedirs(os.path.join(site, "methodology"), exist_ok=True)

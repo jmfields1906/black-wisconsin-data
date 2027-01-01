@@ -34,6 +34,7 @@ class Explorer(unittest.TestCase):
         self.assertEqual(set(build.HOW), {m["k"] for m in self.q["measures"]})
         worked, published = re.search(r"= ([\d.]+)\. The published score is ([\d.]+)", page).groups()
         self.assertAlmostEqual(float(worked), float(published), delta=.11)
+        self.assertIn("AI tools assisted with the analysis, software, and documentation.", page)
         self.assertIn('href="methodology/"', self.page)
 
     def test_saved_release_is_described_correctly(self):
