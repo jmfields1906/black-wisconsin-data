@@ -1,5 +1,6 @@
 {
  "name": "January 1, 2027",
+ "change": "Turnout averages the 2020 and 2024 presidential elections (amendment 2)",
  "build_date": "2026-12-31",
  "python_version": "3.12.16",
  "captured": "2027-01-01T05:53:05+00:00",
