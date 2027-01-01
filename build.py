@@ -285,7 +285,7 @@ def quality():
         t = lambda *c: [n(s[x]) for x in c]
         places.append({"name": p["name"], "code": p["code"], "black": p["black_residents"], "note": p["note"], "n": int(s["inputs_scored"]), "m": m,
                        "a": t("index_a_material", "a_low", "a_high"), "c": t("combined_50_50", "combined_low", "combined_high"),
-                       "s": n(s["same_measures_score"]), "sw": n(s["same_measures_white_residents"]), "sg": n(s["same_measures_gap"])})
+                       "s": n(s["same_measures_score"]), "sr": [n(s["same_measures_low"]), n(s["same_measures_high"])], "sw": n(s["same_measures_white_residents"]), "sg": n(s["same_measures_gap"])})
     eu = quality_rows("data", "fra_black_residents_2022.csv")
     names = {p["code"]: p["name"] for p in P["world"]["places"]}
     return {"retrieved": datetime.date.fromisoformat(P["retrieved"]).strftime("%B %d, %Y").replace(" 0", " "),

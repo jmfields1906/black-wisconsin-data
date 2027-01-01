@@ -116,7 +116,7 @@ By the rule set in advance, neither the "first" nor the "last" claim passed.
 
 ### Scoring marks
 
-The marks are round numbers I set before scoring. I have no outside standard behind them, so they stay provisional until the team records a reason for each. "At zero" lists places that hit the floor, where worse conditions no longer lower the score.
+The marks are round numbers I set before scoring. I have no outside standard behind them, so they stay provisional until the team records a reason for each. "At zero" lists places that hit the floor, where worse conditions no longer lower the score. The reasons and my keep-or-change recommendation for each are in `SCORING_MARKS.md`.
 
 | Measure | 0 points | 100 points | State range | At zero |
 |---|---|---|---|---|

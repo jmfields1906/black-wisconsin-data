@@ -50,6 +50,7 @@ class Explorer(unittest.TestCase):
         self.assertEqual(self.q["shared"], "income, poverty, jobs, homeownership, bachelor's degrees, health insurance")
         for p in self.q["places"]:
             self.assertAlmostEqual(p["sw"] - p["s"], p["sg"], delta=.11)
+            self.assertTrue(p["sr"][0] <= p["s"] <= p["sr"][1])
 
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_places_are_compared_only_on_everything_chosen(self):
