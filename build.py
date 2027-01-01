@@ -374,6 +374,41 @@ def write_cities(site):
             f.write(page)
 
 
+PLAIN = {"income": "Income", "poverty": "Poverty", "employment": "Jobs", "homeowners": "Owning a home", "bachelors": "College degrees", "uninsured": "No health insurance", "life": "Length of life",
+         "infant": "Baby deaths for every 1,000 births", "homicide": "Killings for every 100,000 people", "prison": "People in prison for every 100,000", "voted": "Voting", "firms": "Black-owned firms for every 1,000 residents"}
+MADE_UP = {"income": 52000, "poverty": 19, "employment": 62.5, "homeowners": 45, "bachelors": 23, "uninsured": 12}  # Sampleville is not a real place
+
+
+def write_how_we_measure(q, site):
+    """The plain-words page. Its marks and counts come from the same files as the two views, so they cannot drift apart. It calculates no real score."""
+    M, C = {m["k"]: m for m in q["measures"]}, os.path.join(QUALITY, "cities")
+    show = lambda m, v: f"${v:,.0f}" if m["unit"] == "dollars" else f"{v:g}%" if m["unit"] == "percent" else f"{v:g} years" if m["unit"] == "years" else f"{v:,g}"
+    have = lambda ks: sum(all(p["m"][k][2] is not None for k in ks) for p in q["places"])
+    with open(os.path.join(C, "city_scores.csv"), encoding="utf-8", newline="") as f:
+        cities = list(csv.DictReader(f))
+    with open(os.path.join(C, "sensitivity_weights.json"), encoding="utf-8") as f:
+        moves = json.load(f)["lists"]["city"]
+    n = lambda c, ranked: sum(r["cohort"] == c and (r["ranked"] == "yes" or not ranked) for r in cities)
+    points = {k: 100 * (v - M[k]["zero"]) / (M[k]["hundred"] - M[k]["zero"]) for k, v in MADE_UP.items()}
+    fill = {"MARKS": "".join(f'<tr><th scope="row">{PLAIN[k]}</th><td>{show(m, m["zero"])}</td><td>{show(m, m["hundred"])}</td></tr>' for k, m in M.items()),
+            "EXAMPLE": "".join(f'<tr><th scope="row">{PLAIN[k]}</th><td>{show(M[k], v)}</td><td>{points[k]:g}</td><td>{M[k]["part"]}</td></tr>' for k, v in MADE_UP.items()),
+            "SS": len(q["places"]), "SM": have([k for k, m in M.items() if m["index"] == "A"]), "SC": have(M), "REPO": "https://github.com/jmfields1906/black-wisconsin-data/blob/main/quality-of-life/",
+            "EQ": f'{moves["equal"]["typical_move"]:g}', "EQMAX": moves["equal"]["largest_move"], "NO": f'{moves["no_uninsured"]["typical_move"]:g}', "NOMAX": moves["no_uninsured"]["largest_move"],
+            **{c.upper(): n(c, True) for c in ("city", "metro", "micro")}, **{c.upper() + "ALL": n(c, False) for c in ("city", "metro", "micro")},
+            **{"T:" + t: f'<a href="https://data.census.gov/table/ACSDT5Y2024.{t}">Census table {t}</a>' for t in ("B19013B", "B17001B", "C23002B", "B25003B", "C15002B", "C27001B")}}
+    with open(os.path.join(QUALITY, "how_we_measure.html"), encoding="utf-8") as f, open(os.path.join(HERE, "template.html"), encoding="utf-8") as s:
+        page = f.read().replace("/*STYLE*/", s.read().split("<style>", 1)[1].split("</style>", 1)[0])
+    for k, v in fill.items():
+        if "{{" + k + "}}" not in page:
+            raise Problem(f"how_we_measure.html no longer uses {k}")
+        page = page.replace("{{" + k + "}}", str(v))
+    if "{{" in page:
+        raise Problem("how_we_measure.html has a blank that nothing fills")
+    os.makedirs(os.path.join(site, "how-we-measure"), exist_ok=True)
+    with open(os.path.join(site, "how-we-measure", "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+
+
 def write_quality():
     """The explorer page and its two downloads, in quality-of-life/site. Publishing copies that folder."""
     q, site = quality(), os.path.join(QUALITY, "site")
@@ -385,6 +420,7 @@ def write_quality():
         f.write(a + json.dumps(q).replace("</", "<\\/") + rest.split("/*ENDQUALITY*/", 1)[1])
     write_methodology(q, site)
     write_cities(site)
+    write_how_we_measure(q, site)
     eight = [m["k"] for m in q["measures"] if m["index"] == "A"]
     full = {p["code"]: all(p["m"][k][2] is not None for k in eight) for p in q["places"]}
     for name in ("state_scores.csv", "state_inputs.csv"):
