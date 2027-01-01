@@ -45,14 +45,14 @@ Ordered by the shared score: income, poverty, jobs, homeownership, bachelor's de
 | 2 | Hawaii | 71.0 | 13.9 | 71.9 (69.2 to 74.2) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 9 of 12 |
 | 3 | Delaware | 67.6 | 18.9 | 57.5 (56.1 to 58.9) | 52.2 | 54.8 | 2 to 8 of 28 | 11 of 12 |
 | 4 | Massachusetts | 67.3 | 25.8 | 62.0 (61.2 to 62.8) | 48.5 | 54.8 | 2 to 10 of 28 | 12 of 12 |
-| 5 | Virginia | 64.9 | 23.6 | 56.7 (56.2 to 57.2) | 51.3 | 53.9 | 3 to 8 of 28 | 12 of 12 |
+| 5 | Virginia | 64.9 | 23.6 | 56.7 (56.2 to 57.2) | 51.3 | 54.0 | 3 to 8 of 28 | 12 of 12 |
 | 6 | Vermont | 64.2 | 22.1 | 62.3 (57.4 to 67.0) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 9 of 12 |
-| 7 | Connecticut | 63.3 | 29.3 | 56.9 (55.9 to 57.9) | 35.1 | 44.6 | 7 to 25 of 28 | 11 of 12 |
+| 7 | Connecticut | 63.3 | 29.3 | 56.9 (55.9 to 57.9) | 35.0 | 44.6 | 7 to 25 of 28 | 11 of 12 |
 | 8 | Colorado | 62.1 | 27.6 | 56.5 (55.2 to 57.7) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 11 of 12 |
 | 9 | New Jersey | 61.6 | 30.7 | 55.5 (54.9 to 56.1) | 56.7 | 56.1 | 1 to 5 of 28 | 12 of 12 |
 | 10 | New Mexico | 61.3 | 20.1 | 53.0 (49.7 to 56.4) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 11 of 12 |
-| 11 | California | 60.9 | 26.2 | 52.2 (51.8 to 52.7) | 49.8 | 51.0 | 4 to 9 of 28 | 12 of 12 |
-| 12 | District of Columbia | 60.8 | 30.4 | 48.2 (47.0 to 49.4) | 41.4 | 44.7 | 11 to 21 of 28 | 11 of 12 |
+| 11 | California | 60.9 | 26.2 | 52.2 (51.8 to 52.7) | 49.7 | 51.0 | 4 to 9 of 28 | 12 of 12 |
+| 12 | District of Columbia | 60.8 | 30.4 | 48.2 (47.0 to 49.4) | 41.4 | 44.6 | 11 to 21 of 28 | 11 of 12 |
 | 13 | Washington | 60.7 | 23.3 | 54.3 (53.2 to 55.4) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 11 of 12 |
 | 14 | New Hampshire | 60.5 | 26.7 | 61.8 (58.4 to 65.1) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 9 of 12 |
 | 15 | Oregon | 60.2 | 19.6 | 50.4 (48.2 to 52.6) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 11 of 12 |
@@ -60,31 +60,31 @@ Ordered by the shared score: income, poverty, jobs, homeownership, bachelor's de
 | 17 | New York | 58.0 | 28.4 | 52.3 (52.0 to 52.7) | 52.2 | 52.3 | 3 to 8 of 28 | 12 of 12 |
 | 18 | Alaska | 57.6 | 24.1 | 57.7 (54.6 to 60.7) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 9 of 12 |
 | 19 | Arizona | 57.5 | 24.0 | 52.2 (51.2 to 53.3) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 11 of 12 |
-| 20 | Georgia | 57.4 | 21.8 | 52.7 (52.3 to 53.0) | 49.7 | 51.1 | 5 to 9 of 28 | 12 of 12 |
+| 20 | Georgia | 57.4 | 21.8 | 52.7 (52.3 to 53.0) | 49.6 | 51.1 | 5 to 9 of 28 | 12 of 12 |
 | 21 | North Carolina | 57.4 | 23.6 | 48.3 (47.9 to 48.8) | 49.7 | 49.0 | 5 to 12 of 28 | 12 of 12 |
 | 22 | Maine | 55.7 | 23.9 | 53.7 (50.3 to 57.3) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 11 of 12 |
 | 23 | Pennsylvania | 55.5 | 27.6 | 44.6 (44.0 to 45.2) | 44.2 | 44.4 | 9 to 20 of 28 | 12 of 12 |
 | 24 | Minnesota | 55.3 | 34.2 | 49.7 (48.8 to 50.6) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 11 of 12 |
 | 25 | Illinois | 54.3 | 32.5 | 43.1 (42.6 to 43.6) | 40.9 | 42.0 | 13 to 23 of 28 | 12 of 12 |
 | 26 | Idaho | 54.3 | 23.6 | 55.3 (50.9 to 59.7) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 9 of 12 |
-| 27 | South Carolina | 54.1 | 26.0 | 45.5 (44.9 to 46.1) | 43.1 | 44.3 | 11 to 20 of 28 | 12 of 12 |
+| 27 | South Carolina | 54.1 | 26.0 | 45.5 (44.9 to 46.1) | 43.2 | 44.3 | 11 to 20 of 28 | 12 of 12 |
 | 28 | Kentucky | 54.1 | 19.5 | 43.2 (42.1 to 44.3) | 31.6 | 37.0 | 19 to 28 of 28 | 12 of 12 |
 | 29 | Michigan | 53.6 | 28.1 | 40.4 (39.9 to 41.0) | 42.8 | 41.6 | 13 to 24 of 28 | 12 of 12 |
 | 30 | Utah | 53.1 | 32.9 | 50.2 (47.0 to 53.2) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 10 of 12 |
-| 31 | Tennessee | 52.9 | 22.7 | 44.3 (43.7 to 44.9) | 36.3 | 40.1 | 17 to 26 of 28 | 12 of 12 |
-| 32 | Florida | 52.8 | 24.8 | 49.7 (49.3 to 50.1) | 44.9 | 47.3 | 9 to 15 of 28 | 12 of 12 |
+| 31 | Tennessee | 52.9 | 22.7 | 44.3 (43.7 to 44.9) | 36.4 | 40.1 | 16 to 26 of 28 | 12 of 12 |
+| 32 | Florida | 52.8 | 24.8 | 49.7 (49.3 to 50.1) | 44.9 | 47.2 | 9 to 15 of 28 | 12 of 12 |
 | 33 | Texas | 52.8 | 28.8 | 50.2 (49.8 to 50.5) | 44.4 | 47.2 | 9 to 16 of 28 | 12 of 12 |
 | 34 | Indiana | 52.7 | 25.3 | 41.3 (40.5 to 42.2) | 32.9 | 36.9 | 21 to 28 of 28 | 12 of 12 |
-| 35 | Alabama | 51.4 | 25.2 | 43.0 (42.5 to 43.6) | 36.0 | 39.4 | 19 to 26 of 28 | 12 of 12 |
+| 35 | Alabama | 51.4 | 25.2 | 43.0 (42.5 to 43.6) | 36.0 | 39.3 | 19 to 26 of 28 | 12 of 12 |
 | 36 | Nevada | 51.1 | 25.1 | 44.6 (43.5 to 45.7) | 42.5 | 43.5 | 10 to 23 of 28 | 12 of 12 |
 | 37 | Missouri | 51.0 | 25.9 | 41.7 (41.0 to 42.5) | 34.3 | 37.8 | 19 to 27 of 28 | 12 of 12 |
 | 38 | Ohio | 50.9 | 28.3 | 37.9 (37.6 to 38.5) | 44.7 | 41.2 | 12 to 26 of 28 | 12 of 12 |
-| 39 | Kansas | 50.4 | 31.1 | 43.3 (41.9 to 44.8) | 41.7 | 42.5 | 10 to 24 of 28 | 12 of 12 |
+| 39 | Kansas | 50.4 | 31.1 | 43.3 (41.9 to 44.8) | 41.6 | 42.4 | 10 to 24 of 28 | 12 of 12 |
 | 40 | Louisiana | 50.3 | 27.8 | 39.6 (39.1 to 40.2) | 34.6 | 37.0 | 22 to 27 of 28 | 12 of 12 |
 | 41 | West Virginia | 49.6 | 20.4 | 40.3 (38.7 to 41.8) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 10 of 12 |
-| 42 | Arkansas | 49.1 | 23.6 | 37.9 (37.0 to 38.8) | 25.4 | 31.0 | 27 to 28 of 28 | 12 of 12 |
+| 42 | Arkansas | 49.1 | 23.6 | 37.9 (37.0 to 38.8) | 25.4 | 31.1 | 27 to 28 of 28 | 12 of 12 |
 | 43 | South Dakota | 49.1 | 32.8 | 54.5 (49.9 to 58.8) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 10 of 12 |
-| 44 | Mississippi | 47.7 | 25.5 | 39.9 (39.2 to 40.5) | 48.4 | 44.0 | 10 to 21 of 28 | 12 of 12 |
+| 44 | Mississippi | 47.7 | 25.5 | 39.9 (39.2 to 40.5) | 48.4 | 43.9 | 10 to 21 of 28 | 12 of 12 |
 | 45 | Oklahoma | 47.3 | 24.2 | 38.0 (37.0 to 39.2) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 11 of 12 |
 | 46 | Montana | 46.9 | 31.2 | 43.6 (38.4 to 48.7) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 9 of 12 |
 | 47 | Wisconsin | 46.7 | 37.1 | 31.8 (31.3 to 32.8) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | 11 of 12 |
