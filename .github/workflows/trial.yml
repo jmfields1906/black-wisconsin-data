@@ -1,0 +1,22 @@
+name: Trial, fetch one table
+on:
+  push:
+    branches: [trial-table-2020]
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          cd quality-of-life
+          python - <<'X'
+          import build_index as b, hashlib, base64
+          R=b.json.load(open('rules.json'));d=b.get(R['turnout_tables']['2020']);print('SHA',hashlib.sha256(d).hexdigest(),len(d))
+          e=base64.b64encode(d).decode()
+          for i in range(0,len(e),1000):print('PACK:'+e[i:i+1000])
+          X
