@@ -6,7 +6,7 @@ on:
     paths: ['quality-of-life/replay/**', '.github/workflows/replay.yml']
 
 permissions:
-  contents: write   # only to read the source archive while it is an unpublished draft; can be "read" after that
+  contents: read
 
 jobs:
   replay:
