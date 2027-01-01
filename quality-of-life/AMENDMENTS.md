@@ -113,7 +113,7 @@ Equal scores share a place. These come from a full run of `build_index.py` on fr
 
 ## Amendment 3, PROPOSED January 1, 2027, not adopted
 
-Found and drafted by Pep. Alfred independently checked the Black rates and recommended the under-20 rule. Claude ran the before-and-after results a second time, and every table matched. The White rates still need Alfred's check. Nothing here is live unless Jason M. Fields approves.
+Found and drafted by Pep. Alfred independently checked the Black rates and recommended the under-20 rule. Claude ran the before-and-after results a second time, and every table matched. Alfred then checked the White figures, and all 51 places matched. Nothing here is live unless Jason M. Fields approves.
 
 **The change**
 
