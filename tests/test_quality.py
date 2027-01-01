@@ -1,5 +1,5 @@
 """Checks for the Black Quality of Life Explorer. Run: python -m unittest discover tests"""
-import contextlib, csv, io, json, os, re, shutil, subprocess, sys, unittest
+import contextlib, csv, hashlib, io, json, os, re, shutil, subprocess, sys, unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -24,6 +24,24 @@ class Explorer(unittest.TestCase):
         for p in self.q["places"]:
             for k, (value, margin, points, note, _) in p["m"].items():
                 self.assertTrue(points is not None or note, (p["code"], k))  # anything not scored says why
+
+    def test_methodology_page(self):
+        page = open(os.path.join(build.QUALITY, "site", "methodology", "index.html"), encoding="utf-8").read()
+        self.assertEqual(re.findall(r"/\*[A-Z]+\*/", page), [])  # every blank is filled
+        for m in self.q["measures"]:
+            self.assertIn(build.html.escape(m["name"]), page)
+            self.assertIn(build.html.escape(m["u"]), page)
+        self.assertEqual(set(build.HOW), {m["k"] for m in self.q["measures"]})
+        worked, published = re.search(r"= ([\d.]+)\. The published score is ([\d.]+)", page).groups()
+        self.assertAlmostEqual(float(worked), float(published), delta=.11)
+        self.assertIn('href="methodology/"', self.page)
+
+    def test_saved_release_is_described_correctly(self):
+        saved = json.load(open(os.path.join(build.QUALITY, "replay", "releases", "2026-12-31", "manifest.json"), encoding="utf-8"))
+        now = all(hashlib.sha256(open(os.path.join(build.QUALITY, n), "rb").read()).hexdigest() == h for n, h in saved["expected"].items())
+        page = open(os.path.join(build.QUALITY, "site", "methodology", "index.html"), encoding="utf-8").read()
+        self.assertEqual("are the December 31, 2026 release" in page, now)
+        self.assertEqual(saved["build_date"], "2026-12-31")
 
     def test_world_averages_are_not_on_the_page(self):
         world = json.load(open(os.path.join(build.QUALITY, "places.json"), encoding="utf-8"))["world"]

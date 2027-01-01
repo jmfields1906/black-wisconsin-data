@@ -3,7 +3,7 @@
 Run:  python build.py          (add --no-open to skip opening it)
 To refresh the numbers from their sources first, run update.py. Needs only Python 3.8 or newer.
 """
-import csv, datetime, json, math, os, sys, webbrowser, re
+import csv, datetime, html, json, math, os, sys, webbrowser, re
 from decimal import Decimal, ROUND_HALF_UP
 
 # Change the platform name here. It appears everywhere on the page.
@@ -292,8 +292,65 @@ def quality():
     return {"retrieved": datetime.date.fromisoformat(P["retrieved"]).strftime("%B %d, %Y").replace(" 0", " "),
             "measures": [{"k": k, "name": r["name"], "unit": r["unit"], "part": r["part"], "index": r["index"], "zero": r["zero"], "hundred": r["hundred"], "note": note.get(k, ""),
                           "who": first[k]["population"], "when": first[k]["period"], "u": first[k]["link"], "src": src(k, first[k]["link"])} for k, r in rules.items()],
-            "wiPlace": [int(x) for x in re.match(r"(\d+) to (\d+) of", scores["WI"]["same_measures_likely_place"]).groups()], "runs": all_rules["simulations"], "shared": ", ".join(SHARED[k] for k in next(iter(scores.values()))["same_measures_used"].split("; ")), "places": places, "euLink": "https://fra.europa.eu/en/publication/2023/being-black-eu",
+            "wiPlace": [int(x) for x in re.match(r"(\d+) to (\d+) of", scores["WI"]["same_measures_likely_place"]).groups()], "runs": all_rules["simulations"], "seed": all_rules["seed"], "shared": ", ".join(SHARED[k] for k in next(iter(scores.values()))["same_measures_used"].split("; ")), "places": places, "euLink": "https://fra.europa.eu/en/publication/2023/being-black-eu",
             "eu": sorted(([names[r["code"]], float(r["percent"]) if float(r["percent"]) % 1 else int(float(r["percent"])), names[r["code"]] in EU_CAREFUL] for r in eu), key=lambda x: (x[1], x[0]))}
+
+
+HOW = {  # how each Explorer figure is made, for the methodology page
+    "income": "Median household income and its margin, divided by the state's price level (all items, U.S. = 100), times 100. {bea}",
+    "poverty": "People below the poverty level ÷ everyone whose poverty status is known.",
+    "employment": "People age 16 to 64 who are employed or in the armed forces ÷ all people age 16 to 64. Men and women are added.",
+    "homeowners": "Homes lived in by their owner ÷ all occupied homes.",
+    "bachelors": "Adults 25 and over with a bachelor's degree or higher ÷ all adults 25 and over. Men and women are added.",
+    "life": "Used as published for each state ({chr}).",
+    "infant": "Used as published for each state ({chr}).",
+    "uninsured": "People with no coverage, all ages added ÷ everyone in the table.",
+    "homicide": "Used as published for each state ({chr}).",
+    "prison": "Black, non-Hispanic people under the state's prison authority ÷ Black, non-Hispanic residents ({b03002}), times 100,000. The source gives no margin.",
+    "voted": "Percent of citizens age 18 and over who said they voted, used as published.",
+    "firms": "Firms with employees, all industries ÷ residents who are Black alone or with another race ({b02009}), times 1,000. The margin is 1.645 × the survey's published relative standard error.",
+}
+
+
+def write_methodology(q, site):
+    """The questions and answers page. Its figures, years and marks come from the same data as the Explorer, so they cannot drift apart."""
+    import hashlib
+    esc = lambda s: html.escape(str(s))
+    link = lambda u, t: f'<a href="{esc(u)}">{esc(t)}</a>'
+    repo = "https://github.com/jmfields1906/black-wisconsin-data"
+    M, acs = {m["k"]: m for m in q["measures"]}, next(m["u"] for m in q["measures"] if m["k"] == "income").rsplit(".", 1)[0]
+    links = {"bea": link("https://apps.bea.gov/regional/zip/SARPP.zip", "Bureau of Economic Analysis price data"), "b03002": link(acs + ".B03002", "table B03002"), "b02009": link(acs + ".B02009", "table B02009"),
+             "chr": link(repo + "/blob/main/quality-of-life/data/county_health_rankings_states_final_edition.csv", "the saved file")}
+    source = {"voted": ", voting survey, Table 4b", "firms": ", Annual Business Survey"}
+    show = lambda m, v: f"${v:,.0f}" if m["unit"] == "dollars" else f"{v:g}%" if m["unit"] == "percent" else f"{v:,g} years" if m["unit"] == "years" else f"{v:,g}"
+    rows = "".join(f'<tr><td><strong>{esc(m["name"])}</strong></td><td>{esc(m["who"])}</td><td>{esc(m["when"])}</td><td>{show(m, m["zero"])} and {show(m, m["hundred"])}</td><td>{HOW[k].format(**links)}</td><td>{link(m["u"], m["src"] + source.get(k, ""))}</td></tr>' for k, m in M.items())
+    full = [p for p in q["places"] if all(v[2] is not None for v in p["m"].values())]
+    ex, parts, lines = max(full, key=lambda p: p["black"]), {}, ""
+    for k, m in M.items():
+        parts.setdefault(m["part"], []).append(k)
+    mean = {t: sum(ex["m"][k][2] for k in ks) / len(ks) for t, ks in parts.items()}
+    for t, ks in parts.items():
+        for n, k in enumerate(ks):
+            lines += f'<tr><td>{esc(t) if not n else ""}</td><td>{esc(M[k]["name"])}</td><td class="n">{show(M[k], ex["m"][k][0])}</td><td class="n">{ex["m"][k][2]:.1f}</td><td class="n">{f"{mean[t]:.1f}" if not n else ""}</td></tr>'
+    side = lambda i: [mean[t] for t, ks in parts.items() if M[ks[0]]["index"] == i]
+    a, b = (sum(side(i)) / 3 for i in "AB")
+    add = lambda L: " + ".join(f"{x:.1f}" for x in L)
+    text = (f'<ul><li><strong>Material score:</strong> ({add(side("A"))}) ÷ 3 = {a:.1f}</li><li><strong>Safety, voice and ownership score:</strong> ({add(side("B"))}) ÷ 3 = {b:.1f}</li>'
+            f'<li><strong>Combined score:</strong> √({a:.1f} × {b:.1f}) = {(a * b) ** .5:.1f}. The published score is {ex["c"][0]:.1f}, with a range of {ex["c"][1]:.1f} to {ex["c"][2]:.1f}.</li></ul>')
+    with open(os.path.join(QUALITY, "replay", "releases", "2026-12-31", "manifest.json"), encoding="utf-8") as f:
+        saved = json.load(f)
+    same = all(hashlib.sha256(open(os.path.join(QUALITY, n), "rb").read()).hexdigest() == h for n, h in saved["expected"].items())
+    status = ("<p><strong>The numbers now on the Explorer are the December 31, 2026 release.</strong> That release has been rebuilt exactly.</p>" if same else
+              "<p><strong>The Explorer has been updated since the last release that can be rebuilt exactly.</strong> The steps below rebuild the December 31, 2026 release, not the numbers now on the page.</p>")
+    page = open(os.path.join(QUALITY, "methodology.html"), encoding="utf-8").read()
+    fill = {"STYLE": open(os.path.join(HERE, "template.html"), encoding="utf-8").read().split("<style>", 1)[1].split("</style>", 1)[0], "REPO": repo + "/blob/main/quality-of-life/", "GIT": repo, "NSHARED": len(q["shared"].split(", ")),
+            "SHARED": esc(q["shared"]), "NFULL": len(full), "RUNS": f'{q["runs"]:,}', "SEED": q["seed"], "RETRIEVED": q["retrieved"], "ROWS": rows, "EXNAME": esc(ex["name"]), "EXROWS": lines, "EXTEXT": text,
+            "STATUS": status, "COMMIT": saved["release"][:7], "ARCHIVE": saved["archive"]["url"], "MB": round(saved["archive"]["bytes"] / 1e6), "PY": saved["python_version"]}
+    for k, v in fill.items():
+        page = page.replace(f"/*{k}*/", str(v))
+    os.makedirs(os.path.join(site, "methodology"), exist_ok=True)
+    with open(os.path.join(site, "methodology", "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
 
 
 def write_quality():
@@ -305,6 +362,7 @@ def write_quality():
     a, rest = page.split("/*QUALITY*/", 1)
     with open(os.path.join(site, "index.html"), "w", encoding="utf-8") as f:
         f.write(a + json.dumps(q).replace("</", "<\\/") + rest.split("/*ENDQUALITY*/", 1)[1])
+    write_methodology(q, site)
     eight = [m["k"] for m in q["measures"] if m["index"] == "A"]
     full = {p["code"]: all(p["m"][k][2] is not None for k in eight) for p in q["places"]}
     for name in ("state_scores.csv", "state_inputs.csv"):

@@ -1,0 +1,32 @@
+name: Replay the Explorer release
+# Rebuilds a published release from its saved source files and fails if anything differs. It changes nothing.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['quality-of-life/replay/**', '.github/workflows/replay.yml']
+
+permissions:
+  contents: write   # only to read the source files while they are an unpublished draft; can be "read" after that
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SAVED: quality-of-life/replay/releases/2026-12-31
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: 2539500c0c7a316bb888151cdd319c50e0e05412
+          path: release
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.16'
+      - name: Get the source files and check them
+        run: |
+          gh release download explorer-sources-2026-12-31 --pattern '*.zip' --output sources.zip
+          echo "$(jq -r .archive.sha256 "$SAVED/manifest.json")  sources.zip" | sha256sum --check
+          unzip -q sources.zip -d "$SAVED"
+      - name: Replay
+        run: python quality-of-life/replay/replay_release.py release/quality-of-life "$SAVED/manifest.json"
