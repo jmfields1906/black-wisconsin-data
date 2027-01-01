@@ -42,12 +42,13 @@ class Page(unittest.TestCase):
             page.locator("#clear").click()
             pick("homeowners", 3)
             self.assertNotEqual(one, first())
-            order = lambda: page.locator("#results .fit h3").all_text_contents()
+            order = lambda: page.locator("#results .fit", has_text="Fit:").locator("h3").all_text_contents()  # ranked places only
             for n in (1, 3):  # the same importance for everything gives the same order, and the page says so
                 for m in q["measures"]:
                     pick(m["k"], n)
                 seen = (order(), seen)[0] if n == 1 else seen
             self.assertEqual(seen, order())
+            self.assertEqual(len(seen), sum(all(v[2] is not None for v in x["m"].values()) for x in q["places"]))
             self.assertIn("does not change the order", page.locator("#results").inner_text())
             self.assertIn("Seeing the same states?", page.locator("#results").inner_text())
             self.assertEqual(fixed, page.locator("#tables").inner_text())  # the fixed table never moves
