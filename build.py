@@ -3,6 +3,7 @@
 Run:  python build.py          (add --no-open to skip opening it)
 To refresh the numbers from their sources first, run update.py. Needs only Python 3.8 or newer.
 """
+import random
 import csv, datetime, json, math, os, sys, webbrowser, re
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -263,10 +264,27 @@ def quality_rows(*name):
         return list(csv.DictReader(f))
 
 
+def likely_places(rules, by, shared, runs=5000):
+    """Each place's likely position on the shared score: 5th to 95th percentile, moving every survey figure within its margin of error."""
+    R, rng = rules["inputs"], random.Random(rules["seed"])
+    parts = {}
+    for k in shared:
+        parts.setdefault(R[k]["part"], []).append(k)
+    figure = {(c, k): (float(r[k]["value"]), float(r[k]["margin_of_error_90"]) / 1.645) for c, r in by.items() for k in shared}
+    points = lambda k, v: max(0, min(100, 100 * (v - R[k]["zero"]) / (R[k]["hundred"] - R[k]["zero"])))
+    seen = {c: [] for c in by}
+    for _ in range(runs):
+        score = {c: sum(sum(points(k, rng.gauss(*figure[c, k])) for k in p) / len(p) for p in parts.values()) for c in by}
+        for n, c in enumerate(sorted(by, key=lambda c: -score[c]), 1):
+            seen[c].append(n)
+    return {c: [sorted(v)[int(.05 * runs)], sorted(v)[int(.95 * runs)]] for c, v in seen.items()}
+
+
 def quality():
     """Figures for the Black Quality of Life Explorer. World averages are left out: they are not about Black residents."""
     load = lambda n: json.load(open(os.path.join(QUALITY, n), encoding="utf-8"))
-    rules, P = load("rules.json")["inputs"], load("places.json")
+    all_rules, P = load("rules.json"), load("places.json")
+    rules = all_rules["inputs"]
     rows, by, key = quality_rows("state_inputs.csv"), {}, {r["name"]: k for k, r in rules.items()}
     for r in rows:
         by.setdefault(r["code"], {})[key[r["measure"]]] = r
@@ -291,7 +309,7 @@ def quality():
     return {"retrieved": datetime.date.fromisoformat(P["retrieved"]).strftime("%B %d, %Y").replace(" 0", " "),
             "measures": [{"k": k, "name": r["name"], "unit": r["unit"], "part": r["part"], "index": r["index"], "zero": r["zero"], "hundred": r["hundred"], "note": note.get(k, ""),
                           "who": first[k]["population"], "when": first[k]["period"], "u": first[k]["link"], "src": src(k, first[k]["link"])} for k, r in rules.items()],
-            "shared": ", ".join(SHARED[k] for k in next(iter(scores.values()))["same_measures_used"].split("; ")), "places": places, "euLink": "https://fra.europa.eu/en/publication/2023/being-black-eu",
+            "wiPlace": likely_places(all_rules, by, next(iter(scores.values()))["same_measures_used"].split("; "))["WI"], "shared": ", ".join(SHARED[k] for k in next(iter(scores.values()))["same_measures_used"].split("; ")), "places": places, "euLink": "https://fra.europa.eu/en/publication/2023/being-black-eu",
             "eu": sorted(([names[r["code"]], float(r["percent"]) if float(r["percent"]) % 1 else int(float(r["percent"])), names[r["code"]] in EU_CAREFUL] for r in eu), key=lambda x: (x[1], x[0]))}
 
 

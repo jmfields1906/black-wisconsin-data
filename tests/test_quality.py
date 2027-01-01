@@ -51,6 +51,9 @@ class Explorer(unittest.TestCase):
         for p in self.q["places"]:
             self.assertAlmostEqual(p["sw"] - p["s"], p["sg"], delta=.11)
             self.assertTrue(p["sr"][0] <= p["s"] <= p["sr"][1])
+        order = sorted(self.q["places"], key=lambda p: -p["s"])
+        place = 1 + [p["code"] for p in order].index("WI")
+        self.assertTrue(1 <= self.q["wiPlace"][0] <= place <= self.q["wiPlace"][1] <= 51)
 
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_places_are_compared_only_on_everything_chosen(self):
